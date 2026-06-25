@@ -4,7 +4,11 @@
   const headerHeight = header?.offsetHeight ?? 68;
 
   if (header) {
-    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+    const onScroll = () => {
+      const scrolled = window.scrollY > 8;
+      header.classList.toggle("is-scrolled", scrolled);
+      header.classList.toggle("is-compact", window.scrollY > 120);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
   }
@@ -41,12 +45,60 @@
     });
   });
 
-  const livingHero = document.querySelector("[data-living-hero]");
-  const routingVisual = document.querySelector("[data-routing-visual]");
+  const splitHeadline = (line: HTMLElement) => {
+    if (line.dataset.split === "true") return;
+
+    const fragments: Node[] = [];
+    let wordIndex = 0;
+
+    line.childNodes.forEach((node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const text = node.textContent ?? "";
+        text.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            fragments.push(document.createTextNode(part));
+            return;
+          }
+          const word = document.createElement("span");
+          word.className = "display-word";
+          word.style.setProperty("--word-i", String(wordIndex++));
+          word.textContent = part;
+          fragments.push(word);
+        });
+        return;
+      }
+
+      if (node instanceof HTMLElement) {
+        const word = document.createElement("span");
+        word.className = "display-word display-word--accent";
+        word.style.setProperty("--word-i", String(wordIndex++));
+        word.appendChild(node.cloneNode(true));
+        fragments.push(word);
+      }
+    });
+
+    line.replaceChildren(...fragments);
+    line.dataset.split = "true";
+    line.classList.add("is-split");
+  };
+
+  const livingHero = document.querySelector<HTMLElement>("[data-living-hero]");
+  const routingVisual = document.querySelector<HTMLElement>("[data-routing-visual]");
   const lanePills = document.querySelectorAll<HTMLButtonElement>(".lane-pill[data-lane]");
   const laneCards = document.querySelectorAll<HTMLElement>(".lane-card[data-lane]");
+  const livingFrame = livingHero?.querySelector<HTMLElement>(".visual-frame--living");
+
+  const pulseLaneVisual = () => {
+    if (!livingFrame || reduced) return;
+    livingFrame.classList.remove("is-lane-switching");
+    void livingFrame.offsetWidth;
+    livingFrame.classList.add("is-lane-switching");
+    window.setTimeout(() => livingFrame.classList.remove("is-lane-switching"), 520);
+  };
 
   const setActiveLane = (lane: string, scrollTarget?: string | null) => {
+    const previous = livingHero?.getAttribute("data-lane-active");
     livingHero?.setAttribute("data-lane-active", lane);
     routingVisual?.setAttribute("data-lane-active", lane);
 
@@ -60,10 +112,18 @@
       card.classList.toggle("is-lane-highlight", card.dataset.lane === lane);
     });
 
+    if (previous !== lane) pulseLaneVisual();
     if (scrollTarget) scrollToTarget(scrollTarget);
   };
 
   if (livingHero) {
+    const displayLine = livingHero.querySelector<HTMLElement>(".display-line");
+    if (displayLine && !reduced) splitHeadline(displayLine);
+
+    requestAnimationFrame(() => {
+      livingHero.classList.add("is-sequenced");
+    });
+
     setActiveLane("digital");
 
     lanePills.forEach((pill) => {
@@ -89,16 +149,41 @@
 
   const buildTrack = document.querySelector<HTMLElement>("[data-build-track]");
   const buildProgress = document.querySelector<HTMLElement>("[data-build-progress]");
+  const buildCards = buildTrack
+    ? Array.from(buildTrack.querySelectorAll<HTMLElement>("[data-build-card]"))
+    : [];
+
+  const updateBuildMap = () => {
+    if (!buildTrack || !buildProgress) return;
+
+    const maxScroll = buildTrack.scrollWidth - buildTrack.clientWidth;
+    const ratio = maxScroll > 0 ? buildTrack.scrollLeft / maxScroll : 1;
+    buildProgress.style.width = `${Math.max(8, ratio * 100)}%`;
+
+    if (!buildCards.length) return;
+
+    const focusX = buildTrack.getBoundingClientRect().left + buildTrack.clientWidth * 0.38;
+    let activeCard = buildCards[0];
+    let nearest = Number.POSITIVE_INFINITY;
+
+    buildCards.forEach((card) => {
+      const rect = card.getBoundingClientRect();
+      const cardCenter = rect.left + rect.width * 0.5;
+      const distance = Math.abs(cardCenter - focusX);
+      if (distance < nearest) {
+        nearest = distance;
+        activeCard = card;
+      }
+    });
+
+    buildCards.forEach((card) => {
+      card.classList.toggle("is-active", card === activeCard);
+    });
+  };
 
   if (buildTrack && buildProgress) {
-    const updateBuildProgress = () => {
-      const maxScroll = buildTrack.scrollWidth - buildTrack.clientWidth;
-      const ratio = maxScroll > 0 ? buildTrack.scrollLeft / maxScroll : 1;
-      buildProgress.style.width = `${Math.max(8, ratio * 100)}%`;
-    };
-
-    buildTrack.addEventListener("scroll", updateBuildProgress, { passive: true });
-    updateBuildProgress();
+    buildTrack.addEventListener("scroll", updateBuildMap, { passive: true });
+    updateBuildMap();
   }
 
   if (!reduced) {
