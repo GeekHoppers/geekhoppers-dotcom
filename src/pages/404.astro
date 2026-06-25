@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="The requested Geekhoppers page could not be found."
+  noFooterCta
+>
+  <section class="hero container">
+    <div>
+      <span class="hud-label">[ ROUTE_ERROR / 404 ]</span>
+      <h1 class="display" style="margin: 1.5rem 0 1.35rem;">This route has no signal.</h1>
+      <p class="subhead">
+        The page may have moved, or the path may be incomplete. Return to the system index
+        or start a project conversation.
+      </p>
+      <div class="hero-actions">
+        <Button href="/">Return Home</Button>
+        <Button href="/contact/" variant="secondary">Contact</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

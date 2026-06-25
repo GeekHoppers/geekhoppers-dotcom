@@ -1,0 +1,16 @@
+---
+interface Props {
+  label?: string;
+  title: string;
+  description?: string;
+  center?: boolean;
+}
+
+const { label, title, description, center = false } = Astro.props;
+---
+
+<div class:list={["section-intro", { "is-centered": center }]}>
+  {label && <span class="hud-label">{label}</span>}
+  <h2 class="headline" style="margin: 1.2rem 0 1rem;" set:html={title} />
+  {description && <p class="subhead">{description}</p>}
+</div>

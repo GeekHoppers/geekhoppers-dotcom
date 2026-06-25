@@ -1,0 +1,79 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionIntro from "../components/SectionIntro.astro";
+import { careerLanes } from "../data/site";
+---
+
+<BaseLayout
+  title="Careers"
+  description="Future role lanes at Geekhoppers for engineers, designers, AEM specialists, AI/data builders, and early-career talent."
+  active="company"
+>
+  <PageHero
+    label="[ CAREERS_PROTOCOL ]"
+    title="Build digital systems with care."
+    description="We are shaping a studio for people who like precise interfaces, clear thinking, reliable execution, and technical craft. Open roles are future-facing, but strong builders can stay visible."
+    primaryHref="#introduction"
+    primaryLabel="Register Interest"
+    secondaryHref="/contact/"
+    secondaryLabel="Talk to Us"
+    visual="image"
+  />
+
+  <section id="introduction" class="section container">
+    <SectionIntro
+      label="[ FUTURE_ROLE_LANES ]"
+      title="Future role lanes."
+      description="These lanes describe the kind of capability Geekhoppers expects to grow around. If one feels like your work, send a focused signal."
+    />
+    <div class="card-grid">
+      {careerLanes.map((lane) => (
+        <article class="capability-card">
+          <span class="article-meta">Status / Future</span>
+          <h3>{lane.title}</h3>
+          <p>{lane.summary}</p>
+          <details class="faq-item" style="margin-top: 1rem;">
+            <summary style="font-family: var(--font-body); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;">[ VIEW_LANE_DETAILS ]</summary>
+            <p>Useful skills: {lane.skills}</p>
+          </details>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section split-band">
+    <div class="container">
+      <SectionIntro
+        label="[ WORK_VALUES ]"
+        title="The kind of work we respect."
+        description="The culture signal is simple: craft over shortcuts, clear thinking, reliable execution, taste and restraint, and learning in public."
+      />
+      <div class="card-grid">
+        {["Craft over shortcuts", "Clear thinking", "Reliable execution", "Taste and restraint", "Learning in public"].map((value) => (
+          <div class="capability-card" style="background: transparent; border-color: rgba(255,255,255,.16);">
+            <h3 style="color: var(--inverse-ink); font-family: var(--font-body); font-size: 1rem; letter-spacing: .1em; text-transform: uppercase;">
+              {value}
+            </h3>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="grid-12" style="align-items: center;">
+      <div class="span-7">
+        <SectionIntro
+          label="[ STAY_VISIBLE ]"
+          title="No role yet? Stay visible."
+          description="Send a concise note with the lane that fits, a link to your best work, and the kind of systems you want to build."
+        />
+      </div>
+      <div class="span-5">
+        <Button href="mailto:info@geekhoppers.com">Email Your Signal</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,145 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../../components/Button.astro";
+import SectionIntro from "../../components/SectionIntro.astro";
+---
+
+<BaseLayout
+  title="Building Scalable Web Applications"
+  description="A practical Geekhoppers guide to scalable web application architecture, database design, frontend systems, backend services, and observability."
+  active="blog"
+>
+  <article>
+    <header class="section container">
+      <span class="hud-label">[ ARCHITECTURE_NOTE / 08_MIN_READ ]</span>
+      <h1 class="display" style="max-width: 980px; margin: 1.5rem 0 1.35rem;">
+        Building scalable web applications.
+      </h1>
+      <p class="subhead">
+        Scalability is not a button you press after launch. It is a sequence of product,
+        architecture, data, frontend, backend, and operating decisions that either make
+        growth manageable or make every new feature heavier than the last.
+      </p>
+      <div class="notice-row">
+        <span>Geekhoppers Engineering</span>
+        <span>Updated June 2026</span>
+        <span>Architecture</span>
+      </div>
+    </header>
+
+    <section class="section-tight container article-shell">
+      <div class="article-body">
+        <p>
+          A web application becomes difficult to scale long before traffic is a problem.
+          Teams usually feel it first in slower releases, fragile integrations, unclear
+          ownership, scattered state, and dashboards that no longer answer the questions
+          they were built to answer.
+        </p>
+        <p>
+          The most useful scalability work starts by asking what kind of pressure the
+          product is likely to face: more users, more data, more internal workflows, more
+          integrations, more permission rules, or more teams building in the same system.
+        </p>
+
+        <blockquote>
+          Scale is not just load. Scale is the cost of change after the product becomes important.
+        </blockquote>
+
+        <h2>Core principles of scalability</h2>
+        <p>
+          Strong systems separate concerns without scattering the product. The architecture
+          should make it clear where business rules live, how data moves, how the interface
+          consumes state, and how the team can observe failures before users report them.
+        </p>
+        <ul>
+          <li>Keep modules small enough to reason about, but connected by explicit contracts.</li>
+          <li>Design permissions, audit trails, and data boundaries before they become urgent.</li>
+          <li>Measure real user performance early instead of optimizing from theory.</li>
+          <li>Document the decisions that future engineers will need to revisit.</li>
+        </ul>
+
+        <h2>Microservices and modular architecture</h2>
+        <p>
+          Microservices can help when teams and deployment boundaries genuinely need separation.
+          They can also create operational overhead too early. For many growing products, a
+          modular monolith with clear domain boundaries is the better first move.
+        </p>
+        <p>
+          The goal is not to use the most distributed architecture. The goal is to keep
+          product behavior understandable while preserving a path to split high-pressure
+          areas when the business actually needs it.
+        </p>
+
+        <h2>Database design for growth</h2>
+        <p>
+          Data models tend to outlive interface trends. Treat schema decisions, indexing,
+          migrations, retention, and reporting requirements as product decisions. The
+          database should support operational workflows and future analytics without turning
+          every feature into a migration risk.
+        </p>
+
+        <h2>Frontend architecture</h2>
+        <p>
+          The frontend is where system complexity becomes visible. Scalable frontend work
+          means predictable component boundaries, accessible interaction states, stable
+          layout primitives, and a data-fetching model that does not bury business rules
+          across unrelated screens.
+        </p>
+
+        <h2>Backend systems</h2>
+        <p>
+          Backend scale depends on contracts, queues, caching, authorization, background
+          work, and failure handling. A system is easier to support when API shapes are
+          explicit, slow paths are known, and the logs tell a useful story.
+        </p>
+
+        <h2>Monitoring and observability</h2>
+        <p>
+          Observability should be present before launch, not added after the first incident.
+          Track performance, errors, business events, and background jobs in a way that
+          supports product decisions and operational response.
+        </p>
+
+        <h2>Final notes</h2>
+        <p>
+          A scalable application is a product that remains changeable as it becomes more
+          valuable. Start with the simplest architecture that exposes the right boundaries,
+          then strengthen the system where real pressure appears.
+        </p>
+      </div>
+
+      <aside class="article-aside" aria-label="Article summary">
+        <span class="hud-label">[ FIELD_SUMMARY ]</span>
+        <p style="color: var(--muted); margin-top: 1rem;">
+          Best for teams planning SaaS platforms, dashboards, portals, internal tools, or
+          AI-enabled workflow systems.
+        </p>
+        <Button href="/services/web-application-development/">Explore Service</Button>
+      </aside>
+    </section>
+  </article>
+
+  <section class="section container">
+    <SectionIntro
+      label="[ FURTHER_READING ]"
+      title="Related engineering directions."
+    />
+    <div class="article-grid">
+      <a class="article-card" href="/blog/#ai-operations">
+        <span class="article-meta">AI / operations</span>
+        <h3>How AI Is Transforming Small Business Operations</h3>
+        <p>Where AI workflows create leverage for small teams and where process design still matters.</p>
+      </a>
+      <a class="article-card" href="/blog/#security-essentials">
+        <span class="article-meta">Security / growth</span>
+        <h3>Cybersecurity Essentials for Growing Businesses</h3>
+        <p>The security practices that matter before a product grows into a more complex platform.</p>
+      </a>
+      <a class="article-card" href="/services/#aem">
+        <span class="article-meta">AEM / enterprise</span>
+        <h3>Adobe Experience Manager Engineering</h3>
+        <p>Implementation, migration, component governance, and delivery support for AEM teams.</p>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,16 @@
+{
+  "name": "Geekhoppers",
+  "short_name": "Geekhoppers",
+  "description": "Reliable digital systems for startups, growing teams, and enterprise AEM programs.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f9f9ff",
+  "theme_color": "#151c27",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "64x64",
+      "type": "image/svg+xml"
+    }
+  ]
+}

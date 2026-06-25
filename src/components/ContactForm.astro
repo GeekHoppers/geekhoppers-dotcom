@@ -1,0 +1,64 @@
+---
+import Button from "./Button.astro";
+---
+
+<form class="form-grid" action="mailto:info@geekhoppers.com" method="post" enctype="text/plain">
+  <div class="field">
+    <label for="full-name">[ FULL_NAME ]</label>
+    <input id="full-name" name="Full name" autocomplete="name" required placeholder="John Doe" />
+  </div>
+  <div class="field">
+    <label for="work-email">[ WORK_EMAIL ]</label>
+    <input id="work-email" name="Work email" type="email" autocomplete="email" required placeholder="john@company.com" />
+  </div>
+  <div class="field">
+    <label for="phone">[ PHONE_OPTIONAL ]</label>
+    <input id="phone" name="Phone" type="tel" autocomplete="tel" placeholder="+91 00000 00000" />
+  </div>
+  <div class="field">
+    <label for="company">[ COMPANY_OPTIONAL ]</label>
+    <input id="company" name="Company" autocomplete="organization" placeholder="Organization name" />
+  </div>
+  <div class="field">
+    <label for="service-lane">[ SERVICE_LANE ]</label>
+    <select id="service-lane" name="Service lane">
+      <option>Digital Engineering</option>
+      <option>Enterprise AEM</option>
+      <option>AI & Data</option>
+      <option>Not Sure Yet</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="project-type">[ PROJECT_TYPE ]</label>
+    <select id="project-type" name="Project type">
+      <option>New Website</option>
+      <option>Web Application / SaaS</option>
+      <option>AI Workflow / Automation</option>
+      <option>Data Dashboard</option>
+      <option>AEM Implementation</option>
+      <option>AEM Migration / Optimization</option>
+      <option>Maintenance & Support</option>
+      <option>Other</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="timeline">[ TIMELINE ]</label>
+    <select id="timeline" name="Timeline">
+      <option>Immediate (1-2 months)</option>
+      <option>Quarterly (3-6 months)</option>
+      <option>Exploratory</option>
+    </select>
+  </div>
+  <div class="field field-full">
+    <label for="project-brief">[ PROJECT_BRIEF ]</label>
+    <textarea
+      id="project-brief"
+      name="Project brief"
+      required
+      placeholder="Tell us about your objectives, scale, and specific technical requirements..."
+    ></textarea>
+  </div>
+  <div class="field-full">
+    <Button type="submit">Start the Conversation</Button>
+  </div>
+</form>

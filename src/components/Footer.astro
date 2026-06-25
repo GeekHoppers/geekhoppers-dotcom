@@ -1,0 +1,63 @@
+---
+import { navItems, site } from "../data/site";
+import Button from "./Button.astro";
+
+interface Props {
+  showCta?: boolean;
+}
+
+const { showCta = true } = Astro.props;
+---
+
+{showCta && (
+  <section class="section-tight">
+    <div class="container sharp-panel footer-cta-card">
+      <span class="hud-label">[ CONTACT_PROTOCOL ]</span>
+      <div class="grid-12" style="align-items: end; margin-top: 1.5rem;">
+        <div class="footer-cta-copy">
+          <h2 class="headline" style="margin-bottom: 1rem;">Tell us what you are trying to build.</h2>
+          <p class="subhead">
+            Send the rough version. We will help clarify whether you need a website,
+            application, AI workflow, data system, or specific AEM support.
+          </p>
+        </div>
+        <div class="footer-cta-action">
+          <Button href="/contact/">Start a Project</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="wordmark" href="/">Geekhoppers</a>
+      <p class="subhead" style="margin-top: 1.25rem;">
+        High-fidelity engineering for modern digital systems. Built from Noida for teams operating globally.
+      </p>
+    </div>
+    <div>
+      <h3>Navigate</h3>
+      <ul>
+        {navItems.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={site.phoneHref}>{site.phone}</a></li>
+        <li>{site.location}</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Legal</h3>
+      <ul>
+        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+        <li><a href="/terms-of-service/">Terms of Service</a></li>
+        <li><span class="hud-label">[ STATUS: ONLINE ]</span></li>
+      </ul>
+    </div>
+  </div>
+</footer>

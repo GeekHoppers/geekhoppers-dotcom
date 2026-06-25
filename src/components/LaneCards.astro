@@ -1,0 +1,16 @@
+---
+import { serviceLanes } from "../data/site";
+---
+
+<div class="lane-grid">
+  {serviceLanes.map((lane) => (
+    <a class="lane-card card" href={lane.href}>
+      <span class="hud-label">{lane.label}</span>
+      <h2>{lane.title}</h2>
+      <p>{lane.description}</p>
+      <div class="chip-row">
+        {lane.capabilities.map((capability) => <span class="chip">{capability}</span>)}
+      </div>
+    </a>
+  ))}
+</div>

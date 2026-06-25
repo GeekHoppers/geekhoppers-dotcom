@@ -1,0 +1,39 @@
+---
+import { navItems } from "../data/site";
+import Button from "./Button.astro";
+
+interface Props {
+  active?: string;
+}
+
+const { active = "" } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" href="/" aria-label="Geekhoppers home">Geekhoppers</a>
+    <nav id="site-nav" class="site-nav" data-site-nav aria-label="Primary navigation">
+      {navItems.map((item) => (
+        <a
+          class:list={["nav-link", { "is-active": active === item.id }]}
+          href={item.href}
+          aria-current={active === item.id ? "page" : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+      <Button href="/contact/" compact>Start a Project</Button>
+    </nav>
+    <button
+      class="menu-toggle"
+      type="button"
+      data-menu-toggle
+      aria-expanded="false"
+      aria-controls="site-nav"
+      aria-label="Open navigation"
+    >
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>

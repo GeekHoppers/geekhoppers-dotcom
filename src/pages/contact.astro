@@ -1,0 +1,93 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import ContactForm from "../components/ContactForm.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionIntro from "../components/SectionIntro.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout
+  title="Contact"
+  description="Contact Geekhoppers to discuss a website, web application, AI workflow, data dashboard, or Adobe Experience Manager project."
+  active="contact"
+  noFooterCta
+>
+  <PageHero
+    label="[ CONTACT_PROTOCOL ]"
+    title="Tell us what you are trying to build."
+    description="Share the project, platform, workflow, or AEM challenge you are thinking through. We will help turn it into a clear technical plan and next-step conversation."
+    primaryHref="#project-inquiry"
+    primaryLabel="Start Inquiry"
+    secondaryHref={`mailto:${site.email}`}
+    secondaryLabel="Email Geekhoppers"
+  />
+
+  <section class="section-tight container">
+    <div class="notice-row">
+      <span>Response within 24 business hours</span>
+      <span>NDA-friendly discovery</span>
+      <span>Noida, India</span>
+    </div>
+  </section>
+
+  <section id="project-inquiry" class="section container">
+    <div class="grid-12">
+      <div class="span-8 sharp-panel" style="padding: clamp(1.5rem, 4vw, 3rem);">
+        <span class="hud-label">[ STEP_01 / PROJECT_INQUIRY ]</span>
+        <h2 class="headline" style="margin: 1.2rem 0 2rem;">Project Inquiry</h2>
+        <ContactForm />
+      </div>
+      <aside class="span-4 stack">
+        <div class="contact-panel">
+          <span class="hud-label">[ DIRECT_CONTACT ]</span>
+          <div>
+            <p class="article-meta">Email</p>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </div>
+          <div>
+            <p class="article-meta">Phone</p>
+            <a href={site.phoneHref}>{site.phone}</a>
+          </div>
+          <div>
+            <p class="article-meta">Studio</p>
+            <p>{site.location}</p>
+          </div>
+        </div>
+        <div class="contact-panel">
+          <span class="hud-label">[ BEST_FIRST_SIGNAL ]</span>
+          <p style="color: var(--muted);">
+            A rough brief is enough. Send the desired outcome, known constraints,
+            timeline, and any existing documentation or design files.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section container">
+    <SectionIntro
+      label="[ ROUTE_SELECTOR ]"
+      title="Not sure which lane fits?"
+      description="Use the closest signal. The first conversation can correct the route."
+    />
+    <div class="card-grid">
+      <a class="article-card" href="/contact/#project-inquiry">
+        <span class="article-meta">Digital Engineering</span>
+        <h3>I need to launch a digital product from scratch.</h3>
+      </a>
+      <a class="article-card" href="/contact/#project-inquiry">
+        <span class="article-meta">Enterprise AEM</span>
+        <h3>We need to migrate or scale our Adobe ecosystem.</h3>
+      </a>
+      <a class="article-card" href="/contact/#project-inquiry">
+        <span class="article-meta">AI & Data</span>
+        <h3>I want to integrate AI into an existing workflow.</h3>
+      </a>
+      <a class="article-card" href="/contact/#project-inquiry">
+        <span class="article-meta">Exploratory</span>
+        <h3>I have a rough idea and need help shaping it.</h3>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

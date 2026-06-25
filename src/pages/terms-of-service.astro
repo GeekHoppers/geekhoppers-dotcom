@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const sections = [
+  ["Acceptance of Terms", "By accessing this website, visitors agree to use it lawfully and in accordance with these general website terms."],
+  ["Website use and permissions", "Visitors should not misuse the website, attempt unauthorized access, copy protected materials for commercial use, or submit harmful content."],
+  ["Our services", "Geekhoppers provides digital engineering, website, application, AI workflow, data, and Adobe Experience Manager services subject to separate project agreements."],
+  ["Project agreements", "Project-specific proposals, statements of work, service agreements, and NDAs override these general website terms where applicable."],
+  ["Payments and scope", "Fees, milestones, deliverables, timelines, and change requests are defined in the relevant project agreement."],
+  ["Intellectual property", "Ownership of custom project work is governed by the applicable agreement. Website content, brand materials, and reusable methods remain protected unless otherwise agreed."],
+  ["Confidentiality", "Confidential project information should be shared only through agreed channels and may be governed by a mutual NDA."],
+  ["Disclaimers", "Website content is provided for general informational purposes and does not guarantee specific project outcomes."],
+  ["Limitation of liability", "To the fullest extent permitted by law, Geekhoppers is not liable for indirect or consequential damages arising from website use."],
+  ["Termination", "Geekhoppers may restrict access to the website where misuse, security risk, or unlawful activity is suspected."],
+  ["Governing law", "Final governing law should be confirmed in production legal review and project agreements."],
+  ["Contact", "Questions about these terms can be sent to info@geekhoppers.com."],
+];
+---
+
+<BaseLayout
+  title="Terms of Service"
+  description="Terms of service draft for Geekhoppers website visitors and project inquiries."
+  active=""
+>
+  <section class="section container">
+    <span class="hud-label">[ LEGAL_PROTOCOL / TERMS ]</span>
+    <h1 class="display" style="margin: 1.5rem 0 1.35rem;">Terms of Service.</h1>
+    <p class="subhead">
+      These terms describe general website use and project inquiry expectations.
+      They should be reviewed by qualified counsel before production legal reliance.
+    </p>
+  </section>
+
+  <section class="section-tight container legal-layout">
+    <nav class="legal-nav" aria-label="Terms sections">
+      {sections.map(([title], index) => <a href={`#section-${index + 1}`}>{String(index + 1).padStart(2, "0")}. {title}</a>)}
+    </nav>
+    <div class="legal-content">
+      <div class="status-note">
+        <strong>Notice: Draft for review.</strong> This content is not legal advice and should be validated for the final jurisdiction, business model, and contract process.
+      </div>
+      {sections.map(([title, body], index) => (
+        <section id={`section-${index + 1}`}>
+          <h2>{title}</h2>
+          <p>{body}</p>
+        </section>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

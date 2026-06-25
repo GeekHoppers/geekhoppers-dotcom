@@ -1,0 +1,58 @@
+---
+import Button from "./Button.astro";
+import SignalDiagram from "./SignalDiagram.astro";
+
+interface Props {
+  label: string;
+  title: string;
+  description: string;
+  primaryHref?: string;
+  primaryLabel?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+  visual?: "signal" | "image" | "none";
+}
+
+const {
+  label,
+  title,
+  description,
+  primaryHref,
+  primaryLabel,
+  secondaryHref,
+  secondaryLabel,
+  visual = "signal",
+} = Astro.props;
+---
+
+<section class="hero container">
+  <div class="grid-12" style="align-items: center;">
+    <div class="hero-copy" data-entrance>
+      <span class="hud-label">{label}</span>
+      <h1 class="display" style="margin: 1.5rem 0 1.35rem;" set:html={title} />
+      <p class="subhead">{description}</p>
+      {(primaryHref || secondaryHref) && (
+        <div class="hero-actions">
+          {primaryHref && primaryLabel && <Button href={primaryHref}>{primaryLabel}</Button>}
+          {secondaryHref && secondaryLabel && <Button href={secondaryHref} variant="secondary">{secondaryLabel}</Button>}
+        </div>
+      )}
+    </div>
+    {visual !== "none" && (
+      <div class="hero-visual" data-entrance style="--delay: 120ms;">
+        {visual === "signal" ? (
+          <SignalDiagram />
+        ) : (
+          <div class="image-artifact" style="aspect-ratio: 1 / 1;">
+            <img
+              src="/assets/blueprint-team.png"
+              alt="Blueprint-style technical diagram representing a focused engineering team"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+        )}
+      </div>
+    )}
+  </div>
+</section>

@@ -1,0 +1,38 @@
+---
+interface Props {
+  label?: string;
+  caption?: string;
+}
+
+const {
+  label = "[ FIG: ROUTING_ARCH_01 ]",
+  caption = "type: sequential_signal_system",
+} = Astro.props;
+---
+
+<div class="signal-panel" aria-label="Technical routing diagram">
+  <div class="signal-panel-tag">{label}</div>
+  <svg class="signal-diagram" viewBox="0 0 420 420" role="img" aria-labelledby="signal-title">
+    <title id="signal-title">Animated routing map with digital engineering and AEM paths</title>
+    <path class="base" d="M48 212 H154 L260 104 H372" />
+    <path class="base" d="M154 212 L262 318 H372" />
+    <path class="base" d="M48 212 H154 L224 212 H308" />
+    <path class="active" d="M48 212 H154 L260 104 H372" />
+    <path class="active" d="M48 212 H154 L262 318 H372" style="animation-delay: -2.3s;" />
+    <circle class="node" cx="48" cy="212" r="6" />
+    <circle class="node node-hot" cx="154" cy="212" r="6" />
+    <circle class="node" cx="260" cy="104" r="6" />
+    <circle class="node" cx="262" cy="318" r="6" />
+    <circle class="node node-hot" cx="372" cy="104" r="6" style="animation-delay: -1.2s;" />
+    <circle class="node node-hot" cx="372" cy="318" r="6" style="animation-delay: -2s;" />
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1.1" fill="currentColor">
+      <rect x="252" y="78" width="132" height="28" fill="white" stroke="rgba(0,0,0,.12)" />
+      <text x="264" y="96" fill="#4b41e1">DIGITAL_ENG</text>
+      <rect x="252" y="322" width="132" height="28" fill="white" stroke="rgba(0,0,0,.12)" />
+      <text x="264" y="340" fill="#4b41e1">ENTERPRISE_AEM</text>
+      <rect x="36" y="186" width="104" height="28" fill="white" stroke="rgba(0,0,0,.12)" />
+      <text x="48" y="204" fill="#151c27">BRIEF_IN</text>
+    </g>
+  </svg>
+  <div class="signal-caption">{caption}</div>
+</div>
