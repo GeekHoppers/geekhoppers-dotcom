@@ -1,11 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
+import BuildMap from "../components/BuildMap.astro";
 import HeroVisual from "../components/HeroVisual.astro";
+import HomeHero from "../components/HomeHero.astro";
 import LaneCards from "../components/LaneCards.astro";
-import PageHero from "../components/PageHero.astro";
 import SectionIntro from "../components/SectionIntro.astro";
-import { getBlogPath, getInspirationPath, inspirations, posts, processSteps } from "../data/site";
+import { getBlogPath, getInspirationPath, inspirations, posts } from "../data/site";
 ---
 
 <BaseLayout
@@ -13,14 +14,9 @@ import { getBlogPath, getInspirationPath, inspirations, posts, processSteps } fr
   description="Geekhoppers designs and develops websites, web applications, AI workflows, data dashboards, and Adobe Experience Manager solutions for startups, growing teams, and enterprise programs."
   active=""
 >
-  <PageHero
+  <HomeHero
     title={"Reliable digital systems for teams that need <em>precision</em>."}
     description="We design and develop websites, web applications, AI workflows, data dashboards, and Adobe Experience Manager solutions for startups, growing teams, and enterprise programs."
-    primaryHref="/contact/"
-    primaryLabel="Start a project"
-    secondaryHref="/services/"
-    secondaryLabel="View services"
-    visual="routing"
   />
 
   <section class="proof-strip">
@@ -44,7 +40,7 @@ import { getBlogPath, getInspirationPath, inspirations, posts, processSteps } fr
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="lanes">
     <div class="container">
       <SectionIntro
         reveal
@@ -61,32 +57,9 @@ import { getBlogPath, getInspirationPath, inspirations, posts, processSteps } fr
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="grid-12 process-layout">
-        <div class="span-5" data-reveal>
-          <SectionIntro
-            title="From rough idea to running system."
-            description="Discovery reduces ambiguity before architecture, implementation, launch, and support."
-          />
-          <Button href="/contact/">Map your build</Button>
-        </div>
-        <ol class="span-7 process-list" data-reveal>
-          {processSteps.map((step, index) => (
-            <li class="process-step" data-reveal style={`--d: ${index * 70}ms`}>
-              <span class="step-index">{step.label}</span>
-              <div>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </div>
-  </section>
+  <BuildMap />
 
-  <section class="section split-band">
+  <section class="section split-band" id="aem-band">
     <div class="container grid-12 split-layout">
       <div class="span-6" data-reveal>
         <p class="section-label section-label--light">Enterprise AEM</p>

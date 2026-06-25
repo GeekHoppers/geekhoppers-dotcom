@@ -2,31 +2,32 @@
 interface Props {
   variant?: "routing" | "dashboard" | "stack" | "inquiry" | "journal" | "image" | "none";
   label?: string;
+  interactive?: boolean;
 }
 
-const { variant = "routing", label } = Astro.props;
+const { variant = "routing", label, interactive = false } = Astro.props;
 ---
 
 {variant === "routing" && (
-  <div class="visual-panel visual-routing" aria-hidden="true">
+  <div class="visual-panel visual-routing" data-routing-visual={interactive ? true : undefined} aria-hidden="true">
     {label && <span class="visual-tag">{label}</span>}
     <svg viewBox="0 0 420 420" role="img" aria-label="">
       <path class="trace ghost" d="M42 210 H142 L242 102 H374" />
       <path class="trace ghost" d="M142 210 L242 318 H374" />
       <path class="trace ghost" d="M42 210 H142 L242 210 H374" />
-      <path class="trace live one" d="M42 210 H142 L242 102 H374" />
-      <path class="trace live two" d="M42 210 H142 L242 318 H374" />
-      <path class="trace live three" d="M42 210 H142 L242 210 H374" />
+      <path class="trace live one" data-lane="digital" d="M42 210 H142 L242 102 H374" />
+      <path class="trace live two" data-lane="aem" d="M42 210 H142 L242 318 H374" />
+      <path class="trace live three" data-lane="core" d="M42 210 H142 L242 210 H374" />
       <circle class="node source" cx="42" cy="210" r="5" />
-      <circle class="node active" cx="142" cy="210" r="6" />
-      <circle class="node" cx="242" cy="102" r="5" />
-      <circle class="node" cx="242" cy="318" r="5" />
-      <circle class="node" cx="242" cy="210" r="5" />
-      <text x="262" y="91">DIGITAL_ENG</text>
-      <text x="262" y="199">SYSTEM_CORE</text>
-      <text x="262" y="307">ENTERPRISE_AEM</text>
+      <circle class="node active hub" data-lane="core" cx="142" cy="210" r="6" />
+      <circle class="node endpoint" data-lane="digital" cx="242" cy="102" r="5" />
+      <circle class="node endpoint" data-lane="aem" cx="242" cy="318" r="5" />
+      <circle class="node endpoint" data-lane="core" cx="242" cy="210" r="5" />
+      <text class="route-label" data-lane="digital" x="262" y="91">Digital products</text>
+      <text class="route-label" data-lane="core" x="262" y="199">System core</text>
+      <text class="route-label" data-lane="aem" x="262" y="307">Enterprise AEM</text>
     </svg>
-    <span class="visual-caption">routing / content / platform</span>
+    <span class="visual-caption">Select a lane — routes respond</span>
   </div>
 )}
 
@@ -83,7 +84,7 @@ const { variant = "routing", label } = Astro.props;
   <div class="visual-panel visual-inquiry" aria-hidden="true">
     {label && <span class="visual-tag">{label}</span>}
     <div class="inquiry-card">
-      <span>PROJECT_BRIEF</span>
+      <span>Project brief</span>
       <i></i>
       <i></i>
       <i></i>
@@ -101,7 +102,7 @@ const { variant = "routing", label } = Astro.props;
     <img
       src="/assets/blueprint-team.png"
       alt="Blueprint-style technical diagram representing a focused engineering team"
-      loading="eager"
+      loading="lazy"
       decoding="async"
     />
   </div>

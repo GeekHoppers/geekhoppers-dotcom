@@ -11,7 +11,10 @@ const { active = "" } = Astro.props;
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="wordmark" href="/" aria-label="Geekhoppers home">Geekhoppers</a>
+    <a class="brand" href="/" aria-label="Geekhoppers home">
+      <img class="brand-logo" src="/gh-logo.png" alt="" width="34" height="34" decoding="async" />
+      <span class="brand-name">Geekhoppers</span>
+    </a>
     <nav id="site-nav" class="site-nav" data-site-nav aria-label="Primary navigation">
       <a
         class:list={["nav-link", { "is-active": active === "work" }]}

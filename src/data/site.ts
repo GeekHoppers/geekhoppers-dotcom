@@ -421,7 +421,7 @@ export const services: Service[] = [
 
 export const serviceLanes = [
   {
-    label: "[ LANE: DIGITAL_ENGINEERING ]",
+    label: "Digital Engineering",
     title: "Agile Product & Technical Strategy",
     description:
       "For startups and growing teams that need a dedicated engineering arm for high-performance websites, SaaS products, custom AI workflows, dashboards, and support retainers.",
@@ -429,7 +429,7 @@ export const serviceLanes = [
     capabilities: ["Websites", "Web apps", "AI workflows", "Data dashboards", "Support"],
   },
   {
-    label: "[ LANE: ENTERPRISE_AEM ]",
+    label: "Enterprise AEM",
     title: "Enterprise Adobe Experience Manager",
     description:
       "For organizations that need specialized AEM implementation, migration, Cloud Service, Edge Delivery Services, DAM, Forms, Commerce, and ongoing platform support.",

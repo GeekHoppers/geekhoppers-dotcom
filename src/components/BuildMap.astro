@@ -1,0 +1,51 @@
+---
+import { processSteps } from "../data/site";
+
+const chapters = [
+  {
+    id: "signal",
+    label: "Signal",
+    title: "Every build starts with a rough brief.",
+    body: "Teams arrive with outcomes, constraints, and half-formed architecture. We reduce ambiguity before writing production code.",
+    meta: "Discovery · scope · constraints",
+  },
+  ...processSteps.map((step) => ({
+    id: step.label,
+    label: step.label,
+    title: step.title,
+    body: step.description,
+    meta: `Phase ${step.label}`,
+  })),
+  {
+    id: "launch",
+    label: "05",
+    title: "Systems that stay useful after launch.",
+    body: "Performance, accessibility, authoring flows, and support retainers keep the platform honest once it is live.",
+    meta: "Operate · measure · improve",
+  },
+];
+---
+
+<section class="build-map section" id="process" data-build-map aria-label="How we build">
+  <div class="container build-map-head" data-reveal>
+    <p class="section-label section-label--accent">Build map</p>
+    <h2 class="headline">From rough idea to running system — scroll the route.</h2>
+    <p class="subhead">Five connected phases. One engineering standard across digital products and AEM programs.</p>
+  </div>
+
+  <div class="build-map-viewport" data-reveal style="--d: 80ms;">
+    <div class="build-map-track" data-build-track tabindex="0" role="region" aria-label="Build phases scroll track">
+      {chapters.map((chapter, index) => (
+        <article class="build-map-card" data-build-card style={`--i: ${index}`}>
+          <span class="build-map-card__index">{chapter.label}</span>
+          <h3>{chapter.title}</h3>
+          <p>{chapter.body}</p>
+          <span class="build-map-card__meta">{chapter.meta}</span>
+        </article>
+      ))}
+    </div>
+    <div class="build-map-rail" aria-hidden="true">
+      <span class="build-map-rail__fill" data-build-progress></span>
+    </div>
+  </div>
+</section>

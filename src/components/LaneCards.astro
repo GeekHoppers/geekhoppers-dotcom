@@ -1,5 +1,7 @@
 ---
 import { serviceLanes } from "../data/site";
+
+const laneKeys = ["digital", "aem"] as const;
 ---
 
 <div class="lane-grid">
@@ -7,10 +9,12 @@ import { serviceLanes } from "../data/site";
     <a
       class="lane-card"
       href={lane.href}
+      data-lane={laneKeys[index]}
       data-reveal
       style={`--d: ${index * 90}ms`}
     >
       <span class="lane-index" aria-hidden="true">0{index + 1}</span>
+      <p class="lane-label">{lane.label}</p>
       <h2>{lane.title}</h2>
       <p>{lane.description}</p>
       <ul class="lane-tags">

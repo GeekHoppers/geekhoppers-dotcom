@@ -22,6 +22,14 @@
 
   document.querySelectorAll("[data-reveal], [data-reveal-group]").forEach((el) => reveal.observe(el));
 
+  const scrollToTarget = (selector: string) => {
+    const target = document.querySelector(selector);
+    if (!(target instanceof HTMLElement)) return;
+    const top = target.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
+    window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
+    history.pushState(null, "", selector);
+  };
+
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", (event) => {
       const href = anchor.getAttribute("href");
@@ -29,11 +37,69 @@
       const target = document.querySelector(href);
       if (!(target instanceof HTMLElement)) return;
       event.preventDefault();
-      const top = target.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
-      window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
-      history.pushState(null, "", href);
+      scrollToTarget(href);
     });
   });
+
+  const livingHero = document.querySelector("[data-living-hero]");
+  const routingVisual = document.querySelector("[data-routing-visual]");
+  const lanePills = document.querySelectorAll<HTMLButtonElement>(".lane-pill[data-lane]");
+  const laneCards = document.querySelectorAll<HTMLElement>(".lane-card[data-lane]");
+
+  const setActiveLane = (lane: string, scrollTarget?: string | null) => {
+    livingHero?.setAttribute("data-lane-active", lane);
+    routingVisual?.setAttribute("data-lane-active", lane);
+
+    lanePills.forEach((pill) => {
+      const isActive = pill.dataset.lane === lane;
+      pill.classList.toggle("is-active", isActive);
+      pill.setAttribute("aria-selected", String(isActive));
+    });
+
+    laneCards.forEach((card) => {
+      card.classList.toggle("is-lane-highlight", card.dataset.lane === lane);
+    });
+
+    if (scrollTarget) scrollToTarget(scrollTarget);
+  };
+
+  if (livingHero) {
+    setActiveLane("digital");
+
+    lanePills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const lane = pill.dataset.lane;
+        if (!lane) return;
+        setActiveLane(lane, pill.dataset.laneTarget ?? null);
+      });
+    });
+
+    laneCards.forEach((card) => {
+      card.addEventListener("mouseenter", () => {
+        const lane = card.dataset.lane;
+        if (lane) setActiveLane(lane);
+      });
+    });
+
+    livingHero.addEventListener("mouseleave", () => {
+      const activePill = document.querySelector<HTMLButtonElement>(".lane-pill.is-active[data-lane]");
+      if (activePill?.dataset.lane) setActiveLane(activePill.dataset.lane);
+    });
+  }
+
+  const buildTrack = document.querySelector<HTMLElement>("[data-build-track]");
+  const buildProgress = document.querySelector<HTMLElement>("[data-build-progress]");
+
+  if (buildTrack && buildProgress) {
+    const updateBuildProgress = () => {
+      const maxScroll = buildTrack.scrollWidth - buildTrack.clientWidth;
+      const ratio = maxScroll > 0 ? buildTrack.scrollLeft / maxScroll : 1;
+      buildProgress.style.width = `${Math.max(8, ratio * 100)}%`;
+    };
+
+    buildTrack.addEventListener("scroll", updateBuildProgress, { passive: true });
+    updateBuildProgress();
+  }
 
   if (!reduced) {
     document.documentElement.classList.add("motion-ready");
