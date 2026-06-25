@@ -54,7 +54,6 @@ const serviceJsonLd = {
     secondaryHref="/services/"
     secondaryLabel="All Services"
     visual={service.group === "Adobe Experience Manager" ? "stack" : "dashboard"}
-    visualLabel={`[ FIG: ${routeSlug.toUpperCase().replaceAll("-", "_")} ]`}
   />
 
   <section class="section-tight container">
@@ -69,7 +68,7 @@ const serviceJsonLd = {
     <div class="grid-12" style="align-items: start;">
       <div class="span-5">
         <SectionIntro
-          label="[ CAPABILITIES ]"
+          label="Capabilities"
           title="What this service includes."
           description={service.tagline}
         />
@@ -91,7 +90,7 @@ const serviceJsonLd = {
   <section class="section split-band">
     <div class="container grid-12" style="align-items: center;">
       <div class="span-5">
-        <span class="hud-label">[ TECHNOLOGY_STACK ]</span>
+        <span class="hud-label">Technology stack</span>
         <h2 class="headline" style="margin: 1.2rem 0 1rem;">Tools are chosen around the system, not the other way around.</h2>
         <p class="subhead">
           The stack below represents common tooling for this work. Final choices depend on the current platform,
@@ -108,14 +107,14 @@ const serviceJsonLd = {
 
   <section class="section container">
     <SectionIntro
-      label="[ DELIVERY_PROTOCOL ]"
+      label="Delivery process"
       title="How the engagement usually moves."
       description="The steps are intentionally explicit so project conversations start with sequence, ownership, and review points."
     />
     <div class="process-list">
       {service.process.map((step, index) => (
         <div class="process-step">
-          <span class="step-index">[{String(index + 1).padStart(2, "0")}]</span>
+          <span class="step-index">{String(index + 1).padStart(2, "0")}</span>
           <div>
             <h3>{step.title}</h3>
             <p>{step.description}</p>
@@ -128,7 +127,7 @@ const serviceJsonLd = {
   {relatedServices.length > 0 && (
     <section class="section-tight container">
       <SectionIntro
-        label="[ RELATED_ROUTES ]"
+        label="Related services"
         title="Nearby service paths."
         description="If this is close but not exact, these adjacent services may map better to the project."
       />
@@ -147,7 +146,7 @@ const serviceJsonLd = {
   <section class="section split-band">
     <div class="container grid-12" style="align-items: center;">
       <div class="span-7">
-        <span class="hud-label">[ START_HERE ]</span>
+        <span class="hud-label">Start here</span>
         <h2 class="headline" style="margin: 1.2rem 0 1rem;">Have a {service.title.toLowerCase()} project to plan?</h2>
         <p class="subhead">
           Send the rough version: current state, desired outcome, timeline, known constraints,

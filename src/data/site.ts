@@ -52,7 +52,7 @@ export const services: Service[] = [
     id: "website-design",
     slug: "website-design",
     group: "Digital Engineering",
-    eyebrow: "[ SERVICE / WEB_DESIGN ]",
+    eyebrow: "Website Design",
     title: "Website Designing",
     tagline: "Responsive marketing systems that feel precise, fast, and ownable.",
     description:
@@ -86,7 +86,7 @@ export const services: Service[] = [
     slug: "web-application-development",
     aliases: ["web-development"],
     group: "Digital Engineering",
-    eyebrow: "[ SERVICE / WEB_APP ]",
+    eyebrow: "Web Applications",
     title: "Web Application Development",
     tagline: "Scalable web applications for teams moving beyond templates.",
     description:
@@ -119,7 +119,7 @@ export const services: Service[] = [
     id: "ai-ml",
     slug: "ai-ml",
     group: "Digital Engineering",
-    eyebrow: "[ SERVICE / AI_ML ]",
+    eyebrow: "AI & Machine Learning",
     title: "AI & Machine Learning",
     tagline: "AI workflows that fit real operations instead of floating above them.",
     description:
@@ -152,7 +152,7 @@ export const services: Service[] = [
     id: "data-science",
     slug: "data-science",
     group: "Digital Engineering",
-    eyebrow: "[ SERVICE / DATA ]",
+    eyebrow: "Data Science",
     title: "Data Science & Analytics",
     tagline: "Dashboards, pipelines, and models that make decisions easier to see.",
     description:
@@ -186,7 +186,7 @@ export const services: Service[] = [
     slug: "maintenance",
     aliases: ["website-maintenance-support"],
     group: "Digital Engineering",
-    eyebrow: "[ SERVICE / SUPPORT ]",
+    eyebrow: "Maintenance & Support",
     title: "Website Maintenance & Support",
     tagline: "Keep live systems secure, fast, accessible, and ready for the next release.",
     description:
@@ -219,7 +219,7 @@ export const services: Service[] = [
     id: "aem-sites",
     slug: "aem-sites",
     group: "Adobe Experience Manager",
-    eyebrow: "[ SERVICE / AEM_SITES ]",
+    eyebrow: "AEM Sites",
     title: "AEM Sites Implementation",
     tagline: "Authorable enterprise websites with disciplined component architecture.",
     description:
@@ -253,7 +253,7 @@ export const services: Service[] = [
     slug: "aem-edge-delivery-services",
     aliases: ["aem-eds"],
     group: "Adobe Experience Manager",
-    eyebrow: "[ SERVICE / AEM_EDS ]",
+    eyebrow: "AEM Edge Delivery",
     title: "AEM Edge Delivery Services",
     tagline: "Document-based authoring and edge delivery for performance-sensitive pages.",
     description:
@@ -287,7 +287,7 @@ export const services: Service[] = [
     slug: "aem-digital-asset-management",
     aliases: ["aem-dam"],
     group: "Adobe Experience Manager",
-    eyebrow: "[ SERVICE / AEM_DAM ]",
+    eyebrow: "AEM Assets",
     title: "AEM Digital Asset Management",
     tagline: "A cleaner asset system for teams drowning in creative files.",
     description:
@@ -320,7 +320,7 @@ export const services: Service[] = [
     id: "aem-forms",
     slug: "aem-forms",
     group: "Adobe Experience Manager",
-    eyebrow: "[ SERVICE / AEM_FORMS ]",
+    eyebrow: "AEM Forms",
     title: "AEM Forms",
     tagline: "Adaptive forms and document workflows for complex digital processes.",
     description:
@@ -354,7 +354,7 @@ export const services: Service[] = [
     slug: "aem-commerce-integration",
     aliases: ["aem-commerce"],
     group: "Adobe Experience Manager",
-    eyebrow: "[ SERVICE / AEM_COMMERCE ]",
+    eyebrow: "AEM Commerce",
     title: "AEM Commerce Integration",
     tagline: "Content and commerce experiences that share one authoring model.",
     description:
@@ -388,7 +388,7 @@ export const services: Service[] = [
     slug: "aem-as-a-cloud-service",
     aliases: ["aem-cloud"],
     group: "Adobe Experience Manager",
-    eyebrow: "[ SERVICE / AEM_CLOUD ]",
+    eyebrow: "AEM Cloud Service",
     title: "AEM as a Cloud Service",
     tagline: "Migration, pipelines, and cloud-ready AEM engineering.",
     description:

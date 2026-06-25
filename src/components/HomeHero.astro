@@ -13,7 +13,6 @@ const { title, description } = Astro.props;
 <section class="hero hero--living" data-living-hero>
   <div class="hero-ambient" aria-hidden="true">
     <div class="hero-grid"></div>
-    <div class="hero-glow"></div>
   </div>
   <div class="container">
     <div class="grid-12 hero-layout">
@@ -45,11 +44,6 @@ const { title, description } = Astro.props;
       <div class="hero-visual" data-entrance style="--delay: 220ms;">
         <div class="visual-frame visual-frame--living">
           <HeroVisual variant="routing" interactive />
-          <div class="hero-visual-hud" aria-hidden="true">
-            <span data-hud="digital">Digital products</span>
-            <span data-hud="core">System core</span>
-            <span data-hud="aem">Enterprise AEM</span>
-          </div>
         </div>
       </div>
     </div>

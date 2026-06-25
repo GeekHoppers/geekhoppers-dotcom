@@ -12,7 +12,7 @@ import { careerLanes } from "../data/site";
   active="company"
 >
   <PageHero
-    label="[ CAREERS_PROTOCOL ]"
+    label="Careers"
     title="Build digital systems with care."
     description="We are shaping a studio for people who like precise interfaces, clear thinking, reliable execution, and technical craft. Open roles are future-facing, but strong builders can stay visible."
     primaryHref="#introduction"
@@ -20,12 +20,11 @@ import { careerLanes } from "../data/site";
     secondaryHref="/contact/"
     secondaryLabel="Talk to Us"
     visual="stack"
-    visualLabel="[ FIG: ROLE_LANES ]"
   />
 
   <section id="introduction" class="section container">
     <SectionIntro
-      label="[ FUTURE_ROLE_LANES ]"
+      label="Future roles"
       title="Future role lanes."
       description="These lanes describe the kind of capability Geekhoppers expects to grow around. If one feels like your work, send a focused signal."
     />
@@ -36,7 +35,7 @@ import { careerLanes } from "../data/site";
           <h3>{lane.title}</h3>
           <p>{lane.summary}</p>
           <details class="faq-item" style="margin-top: 1rem;">
-            <summary style="font-family: var(--font-body); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;">[ VIEW_LANE_DETAILS ]</summary>
+            <summary style="font-family: var(--font-body); font-size: .85rem; font-weight: 600;">View lane details</summary>
             <p>Useful skills: {lane.skills}</p>
           </details>
         </article>
@@ -47,14 +46,14 @@ import { careerLanes } from "../data/site";
   <section class="section split-band">
     <div class="container">
       <SectionIntro
-        label="[ WORK_VALUES ]"
+        label="Work values"
         title="The kind of work we respect."
         description="The culture signal is simple: craft over shortcuts, clear thinking, reliable execution, taste and restraint, and learning in public."
       />
       <div class="card-grid">
         {["Craft over shortcuts", "Clear thinking", "Reliable execution", "Taste and restraint", "Learning in public"].map((value) => (
           <div class="capability-card" style="background: transparent; border-color: rgba(255,255,255,.16);">
-            <h3 style="color: var(--inverse-ink); font-family: var(--font-body); font-size: 1rem; letter-spacing: .1em; text-transform: uppercase;">
+            <h3 style="color: var(--inverse-ink); font-family: var(--font-body); font-size: 1rem; font-weight: 600;">
               {value}
             </h3>
           </div>
@@ -67,7 +66,7 @@ import { careerLanes } from "../data/site";
     <div class="grid-12" style="align-items: center;">
       <div class="span-7">
         <SectionIntro
-          label="[ STAY_VISIBLE ]"
+          label="Stay visible"
           title="No role yet? Stay visible."
           description="Send a concise note with the lane that fits, a link to your best work, and the kind of systems you want to build."
         />

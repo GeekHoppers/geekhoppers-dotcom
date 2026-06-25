@@ -12,7 +12,7 @@ import { proofNotes } from "../data/site";
   active="work"
 >
   <PageHero
-    label="[ CLIENT_NOTES ]"
+    label="Client notes"
     title="Client notes and project proof, prepared carefully."
     description="The old website contained placeholder-style praise and unsourced metrics. This page keeps the route, but treats proof as something that should be verified before publishing."
     primaryHref="/contact/"
@@ -20,7 +20,7 @@ import { proofNotes } from "../data/site";
     secondaryHref="/inspirations/"
     secondaryLabel="View References"
     visual="journal"
-    visualLabel="[ FIG: PROOF_LEDGER ]"
+
   />
 
   <section class="section-tight container">
@@ -33,14 +33,14 @@ import { proofNotes } from "../data/site";
 
   <section class="section container">
     <SectionIntro
-      label="[ PROOF_STANDARD ]"
+      label="Proof standard"
       title="What will appear here."
       description="Client proof should be published only when names, companies, quotes, source links, and metrics are approved."
     />
     <div class="card-grid">
       {proofNotes.map((note) => (
         <article class="article-card">
-          <span class="article-meta">Proof protocol</span>
+          <span class="article-meta">Proof note</span>
           <h2>{note.title}</h2>
           <p>{note.description}</p>
         </article>
@@ -51,7 +51,7 @@ import { proofNotes } from "../data/site";
   <section class="section split-band">
     <div class="container grid-12" style="align-items: center;">
       <div class="span-7">
-        <span class="hud-label">[ EARLY_CONVERSATION ]</span>
+        <span class="hud-label">Early conversation</span>
         <h2 class="headline" style="margin: 1.2rem 0 1rem;">Want to talk before public case studies are ready?</h2>
         <p class="subhead">
           Send the project context. We can discuss relevant systems, process, and constraints

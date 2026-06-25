@@ -13,7 +13,7 @@ import { digitalServices, getServicePath, processSteps } from "../../data/site";
   active="services"
 >
   <PageHero
-    label="[ LANE: DIGITAL_ENGINEERING ]"
+    label="Digital Engineering"
     title="Product engineering for teams that need the system to work."
     description="This lane covers websites, web applications, AI workflows, data systems, and maintenance for teams launching, improving, or scaling digital products."
     primaryHref="/contact/?service=digital-engineering"
@@ -21,12 +21,11 @@ import { digitalServices, getServicePath, processSteps } from "../../data/site";
     secondaryHref="/services/"
     secondaryLabel="All Services"
     visual="dashboard"
-    visualLabel="[ FIG: DIGITAL_ENGINEERING ]"
   />
 
   <section class="section container">
     <SectionIntro
-      label="[ DIGITAL_SERVICE_MATRIX ]"
+      label="Service matrix"
       title="Five ways to engage the digital lane."
       description="Each route has its own detail page, capabilities, stack notes, process, and related services."
     />
@@ -44,14 +43,14 @@ import { digitalServices, getServicePath, processSteps } from "../../data/site";
   <section class="section split-band">
     <div class="container grid-12" style="align-items: center;">
       <div class="span-5">
-        <span class="hud-label">[ BUILD_PROTOCOL ]</span>
+        <span class="hud-label">Build process</span>
         <h2 class="headline" style="margin: 1.2rem 0 1rem;">A practical path from ambiguity to release.</h2>
         <p class="subhead">The same four-step rhythm carries the lane: clarify, architect, build, operate.</p>
       </div>
       <div class="span-7 process-list">
         {processSteps.map((step) => (
           <div class="process-step">
-            <span class="step-index">[{step.label}]</span>
+            <span class="step-index">{step.label}</span>
             <div>
               <h3 style="color: var(--inverse-ink);">{step.title}</h3>
               <p style="color: oklch(88% 0.02 275);">{step.description}</p>
@@ -66,14 +65,14 @@ import { digitalServices, getServicePath, processSteps } from "../../data/site";
     <div class="grid-12" style="align-items: center;">
       <div class="span-6">
         <SectionIntro
-          label="[ NEXT_ACTION ]"
+          label="Next step"
           title="Start with the closest digital signal."
           description="Even if the scope is not fully defined, the first inquiry can map the project into the right lane."
         />
         <Button href="/contact/?service=web-application-development">Start a Digital Inquiry</Button>
       </div>
       <div class="span-6">
-        <HeroVisual variant="stack" label="[ FIG: RELEASE_PATH ]" />
+        <HeroVisual variant="stack" />
       </div>
     </div>
   </section>
