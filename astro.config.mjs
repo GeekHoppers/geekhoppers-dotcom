@@ -1,9 +1,7 @@
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 
-const site =
-  process.env.SITE_URL ||
-  "https://punisher-approve-diligence.ngrok-free.dev";
+const site = process.env.SITE_URL || "https://geekhoppers.com";
 
 export default defineConfig({
   site,

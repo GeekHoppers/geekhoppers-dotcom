@@ -26,11 +26,11 @@ import { getBlogPath, getInspirationPath, inspirations, posts, processSteps } fr
   <section class="proof-strip">
     <div class="container proof-grid">
       <div class="proof-item" data-reveal style="--d: 0ms;">
-        <strong data-count="2">2</strong>
+        <strong>2</strong>
         <span>engineering lanes</span>
       </div>
       <div class="proof-item" data-reveal style="--d: 70ms;">
-        <strong data-count="24h">24h</strong>
+        <strong>24h</strong>
         <span>first response</span>
       </div>
       <div class="proof-item" data-reveal style="--d: 140ms;">
@@ -101,7 +101,7 @@ import { getBlogPath, getInspirationPath, inspirations, posts, processSteps } fr
         </div>
       </div>
       <div class="span-6" data-reveal style="--d: 100ms;">
-        <div class="visual-frame visual-frame--dark card-tilt">
+        <div class="visual-frame visual-frame--dark">
           <HeroVisual variant="stack" />
         </div>
       </div>
@@ -117,7 +117,7 @@ import { getBlogPath, getInspirationPath, inspirations, posts, processSteps } fr
       />
       <div class="card-grid">
         {inspirations.slice(0, 3).map((item, index) => (
-          <a class="article-card card-interactive card-tilt" href={getInspirationPath(item)} data-reveal style={`--d: ${index * 80}ms`}>
+          <a class="article-card card-interactive" href={getInspirationPath(item)} data-reveal style={`--d: ${index * 80}ms`}>
             <span class="article-meta">{item.type} · {item.category}</span>
             <h3>{item.title}</h3>
             <p>{item.summary}</p>
@@ -139,7 +139,7 @@ import { getBlogPath, getInspirationPath, inspirations, posts, processSteps } fr
       />
       <div class="article-grid">
         {posts.slice(0, 3).map((post, index) => (
-          <a class="article-card card-interactive card-tilt" href={getBlogPath(post)} data-reveal style={`--d: ${index * 80}ms`}>
+          <a class="article-card card-interactive" href={getBlogPath(post)} data-reveal style={`--d: ${index * 80}ms`}>
             <span class="article-meta">{post.category} · {post.readTime}</span>
             <h3>{post.title}</h3>
             <p>{post.description}</p>

@@ -39,7 +39,7 @@ import { getInspirationPath, getServicePath, inspirations, serviceLookup } from 
     />
     <div class="card-grid" data-reveal-group>
       {inspirations.map((item) => (
-        <a class="article-card card-tilt" href={getInspirationPath(item)}>
+        <a class="article-card" href={getInspirationPath(item)}>
           <span class="article-meta">{item.type} / {item.category}</span>
           <h2>{item.title}</h2>
           <p>{item.summary}</p>
@@ -62,7 +62,7 @@ import { getInspirationPath, getServicePath, inspirations, serviceLookup } from 
         {inspirations.slice(0, 4).map((item) => {
           const firstService = serviceLookup.get(item.serviceSlugs[0]);
           return firstService && (
-            <a class="article-card card-tilt" href={getServicePath(firstService)} style="background: transparent; border-color: rgba(255,255,255,.16);">
+            <a class="article-card" href={getServicePath(firstService)} style="background: transparent; border-color: rgba(255,255,255,.16);">
               <span class="article-meta">Related service</span>
               <h3 style="color: var(--inverse-ink);">{firstService.title}</h3>
             </a>

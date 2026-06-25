@@ -37,7 +37,7 @@ import { aemServices, digitalServices, getServicePath } from "../data/site";
     />
     <div class="card-grid" data-reveal-group>
       {digitalServices.map((service) => (
-        <a class="capability-card card-tilt" href={getServicePath(service)}>
+        <a class="capability-card" href={getServicePath(service)}>
           <span class="article-meta">Digital service</span>
           <h3>{service.title}</h3>
           <p>{service.description}</p>
@@ -59,13 +59,13 @@ import { aemServices, digitalServices, getServicePath } from "../data/site";
           We help teams implement, migrate, integrate, and support AEM systems without adding unnecessary ceremony.
         </p>
         <div class="hero-actions">
-          <Button href="/contact/">Start an AEM Inquiry</Button>
+          <Button href="/contact/" className="btn-on-dark">Start an AEM Inquiry</Button>
           <Button href="/faq/#aem" variant="secondary" className="btn-ghost-on-dark" showArrow>Read AEM FAQ</Button>
         </div>
       </div>
       <div class="span-7 card-grid" data-reveal-group>
         {aemServices.map((service) => (
-          <a class="capability-card card-tilt" href={getServicePath(service)} style="background: transparent; border-color: rgba(255,255,255,.16);">
+          <a class="capability-card" href={getServicePath(service)} style="background: transparent; border-color: rgba(255,255,255,.16);">
             <span class="article-meta">AEM capability</span>
             <h3 style="color: var(--inverse-ink);">{service.title}</h3>
             <p style="color: oklch(88% 0.02 275);">{service.tagline}</p>
@@ -86,7 +86,7 @@ import { aemServices, digitalServices, getServicePath } from "../data/site";
         <Button href="/services/digital-engineering/" showArrow>Digital Lane</Button>
       </div>
       <div class="span-6" data-reveal="right" style="--d: 100ms;">
-        <div class="visual-frame card-tilt">
+        <div class="visual-frame">
           <HeroVisual variant="dashboard" />
         </div>
       </div>
@@ -101,17 +101,17 @@ import { aemServices, digitalServices, getServicePath } from "../data/site";
       description="If the project is not fully defined yet, start with the closest signal. The first conversation is built to clarify the lane."
     />
     <div class="card-grid" data-reveal-group>
-      <a class="article-card card-tilt" href="/contact/">
+      <a class="article-card" href="/contact/">
         <span class="article-meta">I need to launch from scratch</span>
         <h3>Digital Product Build</h3>
         <p>Use this when the outcome is a website, app, dashboard, or AI workflow that does not exist yet.</p>
       </a>
-      <a class="article-card card-tilt" href="/contact/">
+      <a class="article-card" href="/contact/">
         <span class="article-meta">We need to migrate or scale</span>
         <h3>Enterprise AEM Program</h3>
         <p>Use this when the work touches AEM, content operations, authoring, DAM, forms, or cloud migration.</p>
       </a>
-      <a class="article-card card-tilt" href="/contact/">
+      <a class="article-card" href="/contact/">
         <span class="article-meta">We need steady improvement</span>
         <h3>Maintenance & Support</h3>
         <p>Use this when the platform is live but needs performance, security, accessibility, or feature support.</p>

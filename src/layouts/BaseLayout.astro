@@ -2,6 +2,8 @@
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import SiteMotion from "../components/SiteMotion.astro";
+import { site } from "../data/site";
+import "../styles/fonts.css";
 import "../styles/global.css";
 
 interface Props {
@@ -31,23 +33,50 @@ const {
 const pageTitle = title.includes("Geekhoppers") ? title : `${title} | Geekhoppers`;
 const canonical = new URL(canonicalPath || Astro.url.pathname, Astro.site);
 const image = new URL(ogImage, Astro.site);
+const siteUrl = Astro.site?.toString() ?? "https://geekhoppers.com";
+
 const organizationJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "ProfessionalService",
+  "@id": `${siteUrl}#organization`,
   name: "Geekhoppers",
-  url: Astro.site?.toString(),
+  url: siteUrl,
+  logo: new URL("/favicon.svg", Astro.site).toString(),
+  image: image.toString(),
+  description: site.description,
   email: "info@geekhoppers.com",
-  telephone: "+91 88403 14498",
+  telephone: "+91-88403-14498",
+  priceRange: "$$",
+  areaServed: "Worldwide",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Noida",
     addressRegion: "Uttar Pradesh",
+    postalCode: "201301",
     addressCountry: "IN",
   },
-  sameAs: [],
+  knowsAbout: [
+    "Web application development",
+    "Adobe Experience Manager",
+    "AI workflow engineering",
+    "Data dashboards",
+    "Website design",
+  ],
 };
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${siteUrl}#website`,
+  name: "Geekhoppers",
+  url: siteUrl,
+  description: site.description,
+  publisher: { "@id": `${siteUrl}#organization` },
+  inLanguage: "en",
+};
+
 const jsonLdItems = Array.isArray(jsonLd) ? jsonLd : [jsonLd];
-const structuredData = [organizationJsonLd, ...jsonLdItems.filter(Boolean)];
+const structuredData = [organizationJsonLd, websiteJsonLd, ...jsonLdItems.filter(Boolean)];
 ---
 
 <!doctype html>
@@ -62,7 +91,9 @@ const structuredData = [organizationJsonLd, ...jsonLdItems.filter(Boolean)];
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#151c27" />
+    <meta name="theme-color" content="#f8f9fc" />
+    <meta name="color-scheme" content="light" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Geekhoppers" />
     <meta property="og:title" content={pageTitle} />
@@ -73,17 +104,8 @@ const structuredData = [organizationJsonLd, ...jsonLdItems.filter(Boolean)];
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/schibsted-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     {structuredData.map((item) => (
       <script type="application/ld+json" set:html={JSON.stringify(item)}></script>
     ))}

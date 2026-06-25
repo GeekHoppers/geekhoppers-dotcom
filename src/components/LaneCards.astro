@@ -5,7 +5,7 @@ import { serviceLanes } from "../data/site";
 <div class="lane-grid">
   {serviceLanes.map((lane, index) => (
     <a
-      class="lane-card card-tilt"
+      class="lane-card"
       href={lane.href}
       data-reveal
       style={`--d: ${index * 90}ms`}
