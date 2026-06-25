@@ -3,14 +3,20 @@ import { serviceLanes } from "../data/site";
 ---
 
 <div class="lane-grid">
-  {serviceLanes.map((lane) => (
-    <a class="lane-card card" href={lane.href}>
-      <span class="hud-label">{lane.label}</span>
+  {serviceLanes.map((lane, index) => (
+    <a
+      class="lane-card card-tilt"
+      href={lane.href}
+      data-reveal
+      style={`--d: ${index * 90}ms`}
+    >
+      <span class="lane-index" aria-hidden="true">0{index + 1}</span>
       <h2>{lane.title}</h2>
       <p>{lane.description}</p>
-      <div class="chip-row">
-        {lane.capabilities.map((capability) => <span class="chip">{capability}</span>)}
-      </div>
+      <ul class="lane-tags">
+        {lane.capabilities.map((capability) => <li>{capability}</li>)}
+      </ul>
+      <span class="lane-arrow" aria-hidden="true">→</span>
     </a>
   ))}
 </div>

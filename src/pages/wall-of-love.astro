@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionIntro from "../components/SectionIntro.astro";
+import { proofNotes } from "../data/site";
+---
+
+<BaseLayout
+  title="Client Notes"
+  description="Geekhoppers client notes and project proof page, prepared without invented testimonials or unsupported metrics."
+  active="work"
+>
+  <PageHero
+    label="[ CLIENT_NOTES ]"
+    title="Client notes and project proof, prepared carefully."
+    description="The old website contained placeholder-style praise and unsourced metrics. This page keeps the route, but treats proof as something that should be verified before publishing."
+    primaryHref="/contact/"
+    primaryLabel="Discuss a Project"
+    secondaryHref="/inspirations/"
+    secondaryLabel="View References"
+    visual="journal"
+    visualLabel="[ FIG: PROOF_LEDGER ]"
+  />
+
+  <section class="section-tight container">
+    <div class="notice-row">
+      <span>No fake praise</span>
+      <span>No invented metrics</span>
+      <span>Proof pending approval</span>
+    </div>
+  </section>
+
+  <section class="section container">
+    <SectionIntro
+      label="[ PROOF_STANDARD ]"
+      title="What will appear here."
+      description="Client proof should be published only when names, companies, quotes, source links, and metrics are approved."
+    />
+    <div class="card-grid">
+      {proofNotes.map((note) => (
+        <article class="article-card">
+          <span class="article-meta">Proof protocol</span>
+          <h2>{note.title}</h2>
+          <p>{note.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section split-band">
+    <div class="container grid-12" style="align-items: center;">
+      <div class="span-7">
+        <span class="hud-label">[ EARLY_CONVERSATION ]</span>
+        <h2 class="headline" style="margin: 1.2rem 0 1rem;">Want to talk before public case studies are ready?</h2>
+        <p class="subhead">
+          Send the project context. We can discuss relevant systems, process, and constraints
+          without pretending placeholder testimonials are public proof.
+        </p>
+      </div>
+      <div class="span-5">
+        <Button href="/contact/">Start a Project Inquiry</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

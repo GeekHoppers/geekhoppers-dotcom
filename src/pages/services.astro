@@ -1,10 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
+import HeroVisual from "../components/HeroVisual.astro";
 import LaneCards from "../components/LaneCards.astro";
 import PageHero from "../components/PageHero.astro";
 import SectionIntro from "../components/SectionIntro.astro";
-import { aemCapabilities, digitalCapabilities } from "../data/site";
+import { aemServices, digitalServices, getServicePath } from "../data/site";
 ---
 
 <BaseLayout
@@ -13,13 +14,14 @@ import { aemCapabilities, digitalCapabilities } from "../data/site";
   active="services"
 >
   <PageHero
-    label="[ SERVICES_PROTOCOL_2.6 ]"
+    label="Services"
     title="Choose the engineering lane your project needs."
     description="From startup-ready web apps and AI workflows to enterprise Adobe Experience Manager platforms, we build and maintain reliable digital systems for teams at any scale."
     primaryHref="#digital-engineering"
     primaryLabel="Digital Engineering"
     secondaryHref="#aem"
     secondaryLabel="AEM Services"
+    visual="routing"
   />
 
   <section class="section-tight container">
@@ -28,15 +30,20 @@ import { aemCapabilities, digitalCapabilities } from "../data/site";
 
   <section id="digital-engineering" class="section container">
     <SectionIntro
-      label="[ DIGITAL_ENGINEERING ]"
+      reveal
+      label="Digital Engineering"
       title="Digital engineering for modern products and workflows."
       description="This lane is for teams that need practical product execution: fast marketing sites, web applications, AI-enabled workflows, dashboards, and durable support."
     />
-    <div class="card-grid">
-      {digitalCapabilities.map((capability) => (
-        <a class="capability-card" href={capability.href}>
-          <h3>{capability.title}</h3>
-          <p>{capability.description}</p>
+    <div class="card-grid" data-reveal-group>
+      {digitalServices.map((service) => (
+        <a class="capability-card card-tilt" href={getServicePath(service)}>
+          <span class="article-meta">Digital service</span>
+          <h3>{service.title}</h3>
+          <p>{service.description}</p>
+          <div class="chip-row">
+            {service.outcomes.slice(0, 3).map((outcome) => <span class="chip">{outcome}</span>)}
+          </div>
         </a>
       ))}
     </div>
@@ -44,8 +51,8 @@ import { aemCapabilities, digitalCapabilities } from "../data/site";
 
   <section id="aem" class="section split-band">
     <div class="container grid-12">
-      <div class="span-5">
-        <span class="hud-label">[ ENTERPRISE_AEM ]</span>
+      <div class="span-5" data-reveal="left">
+        <p class="section-label section-label--light">Enterprise AEM</p>
         <h2 class="headline" style="margin: 1.2rem 0 1rem;">Adobe Experience Manager engineering. Enterprise power, startup speed.</h2>
         <p class="subhead">
           AEM programs need disciplined engineering, content operations empathy, and performance-first delivery.
@@ -53,38 +60,58 @@ import { aemCapabilities, digitalCapabilities } from "../data/site";
         </p>
         <div class="hero-actions">
           <Button href="/contact/">Start an AEM Inquiry</Button>
-          <Button href="/faq/#aem" variant="secondary">Read AEM FAQ</Button>
+          <Button href="/faq/#aem" variant="secondary" className="btn-ghost-on-dark" showArrow>Read AEM FAQ</Button>
         </div>
       </div>
-      <div class="span-7 card-grid">
-        {aemCapabilities.map((item) => (
-          <div class="capability-card" style="background: transparent; border-color: rgba(255,255,255,.16);">
+      <div class="span-7 card-grid" data-reveal-group>
+        {aemServices.map((service) => (
+          <a class="capability-card card-tilt" href={getServicePath(service)} style="background: transparent; border-color: rgba(255,255,255,.16);">
             <span class="article-meta">AEM capability</span>
-            <h3 style="color: var(--inverse-ink);">{item}</h3>
-          </div>
+            <h3 style="color: var(--inverse-ink);">{service.title}</h3>
+            <p style="color: oklch(88% 0.02 275);">{service.tagline}</p>
+          </a>
         ))}
       </div>
     </div>
   </section>
 
   <section class="section container">
+    <div class="grid-12" style="align-items: center;">
+      <div class="span-6" data-reveal="left">
+        <SectionIntro
+          label="Service map"
+          title="Every service has a detail route."
+          description="The old content has been preserved as a clearer static service matrix: capabilities, tools, process, and related paths are available without hiding behind a single services block."
+        />
+        <Button href="/services/digital-engineering/" showArrow>Digital Lane</Button>
+      </div>
+      <div class="span-6" data-reveal="right" style="--d: 100ms;">
+        <div class="visual-frame card-tilt">
+          <HeroVisual variant="dashboard" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
     <SectionIntro
-      label="[ NEED_MAPPING ]"
+      reveal
+      label="Need mapping"
       title="Map your needs to the right expertise."
       description="If the project is not fully defined yet, start with the closest signal. The first conversation is built to clarify the lane."
     />
-    <div class="card-grid">
-      <a class="article-card" href="/contact/">
+    <div class="card-grid" data-reveal-group>
+      <a class="article-card card-tilt" href="/contact/">
         <span class="article-meta">I need to launch from scratch</span>
         <h3>Digital Product Build</h3>
         <p>Use this when the outcome is a website, app, dashboard, or AI workflow that does not exist yet.</p>
       </a>
-      <a class="article-card" href="/contact/">
+      <a class="article-card card-tilt" href="/contact/">
         <span class="article-meta">We need to migrate or scale</span>
         <h3>Enterprise AEM Program</h3>
         <p>Use this when the work touches AEM, content operations, authoring, DAM, forms, or cloud migration.</p>
       </a>
-      <a class="article-card" href="/contact/">
+      <a class="article-card card-tilt" href="/contact/">
         <span class="article-meta">We need steady improvement</span>
         <h3>Maintenance & Support</h3>
         <p>Use this when the platform is live but needs performance, security, accessibility, or feature support.</p>

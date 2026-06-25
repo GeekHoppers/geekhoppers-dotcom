@@ -1,6 +1,7 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import SiteMotion from "../components/SiteMotion.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -8,6 +9,10 @@ interface Props {
   description: string;
   active?: string;
   ogImage?: string;
+  ogType?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noFooterCta?: boolean;
 }
 
@@ -16,11 +21,15 @@ const {
   description,
   active = "",
   ogImage = "/og.svg",
+  ogType = "website",
+  canonicalPath,
+  noindex = false,
+  jsonLd = [],
   noFooterCta = false,
 } = Astro.props;
 
 const pageTitle = title.includes("Geekhoppers") ? title : `${title} | Geekhoppers`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const canonical = new URL(canonicalPath || Astro.url.pathname, Astro.site);
 const image = new URL(ogImage, Astro.site);
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -37,6 +46,8 @@ const organizationJsonLd = {
   },
   sameAs: [],
 };
+const jsonLdItems = Array.isArray(jsonLd) ? jsonLd : [jsonLd];
+const structuredData = [organizationJsonLd, ...jsonLdItems.filter(Boolean)];
 ---
 
 <!doctype html>
@@ -47,11 +58,12 @@ const organizationJsonLd = {
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex,follow" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#151c27" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Geekhoppers" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -64,26 +76,25 @@ const organizationJsonLd = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="application/ld+json" set:html={JSON.stringify(organizationJsonLd)}></script>
+    {structuredData.map((item) => (
+      <script type="application/ld+json" set:html={JSON.stringify(item)}></script>
+    ))}
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
     <Header active={active} />
-    <main id="content" class="site-main">
+    <main id="content" class="site-main" data-page-main>
       <slot />
     </main>
     <Footer showCta={!noFooterCta} />
-    <script>
-      const toggle = document.querySelector("[data-menu-toggle]");
-      const menu = document.querySelector("[data-site-nav]");
-      toggle?.addEventListener("click", () => {
-        const expanded = toggle.getAttribute("aria-expanded") === "true";
-        toggle.setAttribute("aria-expanded", String(!expanded));
-        menu?.classList.toggle("is-open", !expanded);
-      });
-    </script>
+    <SiteMotion />
   </body>
 </html>

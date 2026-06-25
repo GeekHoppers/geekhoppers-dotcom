@@ -1,47 +1,26 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import LegalDocument from "../components/LegalDocument.astro";
+import PageHero from "../components/PageHero.astro";
+import { legalDocs } from "../data/site";
 
-const sections = [
-  ["Overview", "This privacy policy explains how Geekhoppers may collect, use, and protect information submitted through this website or during project inquiries."],
-  ["Information we collect", "We may collect contact details, project information, company information, messages, and technical metadata needed to operate and improve the website."],
-  ["How we use information", "We use submitted information to respond to inquiries, evaluate project fit, prepare proposals, provide services, maintain records, and improve our communication process."],
-  ["Project confidentiality", "Sensitive project details can be discussed under a mutual NDA when appropriate. Do not submit confidential information through public channels unless an agreement is in place."],
-  ["Analytics and performance", "The site may use privacy-conscious analytics or server logs to understand traffic, performance, errors, and content quality."],
-  ["Data sharing", "We do not sell personal information. Limited information may be shared with service providers when needed for hosting, communication, security, or delivery of agreed services."],
-  ["Data retention", "We retain inquiry and project records only as long as needed for business, legal, and operational purposes."],
-  ["Your choices", "You may contact Geekhoppers to request access, correction, or deletion of personal information where applicable."],
-  ["Contact", "For privacy questions, email info@geekhoppers.com."],
-];
+const doc = legalDocs.privacy;
 ---
 
 <BaseLayout
-  title="Privacy Policy"
-  description="Privacy policy draft for Geekhoppers website visitors and project inquiries."
+  title={doc.title}
+  description={doc.description}
   active=""
+  canonicalPath={doc.canonicalPath}
+  noindex
 >
-  <section class="section container">
-    <span class="hud-label">[ LEGAL_PROTOCOL / PRIVACY ]</span>
-    <h1 class="display" style="margin: 1.5rem 0 1.35rem;">Privacy Policy.</h1>
-    <p class="subhead">
-      This page is a clear operational draft for website and inquiry privacy.
-      It should be reviewed by qualified counsel before production legal reliance.
-    </p>
-  </section>
-
-  <section class="section-tight container legal-layout">
-    <nav class="legal-nav" aria-label="Privacy sections">
-      {sections.map(([title], index) => <a href={`#section-${index + 1}`}>{String(index + 1).padStart(2, "0")}. {title}</a>)}
-    </nav>
-    <div class="legal-content">
-      <div class="status-note">
-        <strong>Notice: Draft for review.</strong> This content is not legal advice and should be validated for the final jurisdiction, business model, and data practices.
-      </div>
-      {sections.map(([title, body], index) => (
-        <section id={`section-${index + 1}`}>
-          <h2>{title}</h2>
-          <p>{body}</p>
-        </section>
-      ))}
-    </div>
-  </section>
+  <PageHero
+    label="[ LEGAL / PRIVACY_ALIAS ]"
+    title="Privacy Policy."
+    description={doc.description}
+    secondaryHref="/terms/"
+    secondaryLabel="Terms"
+    visual="none"
+  />
+  <LegalDocument doc={doc} relatedHref="/terms/" relatedLabel="Terms of Service" />
 </BaseLayout>

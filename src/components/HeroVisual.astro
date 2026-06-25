@@ -1,0 +1,108 @@
+---
+interface Props {
+  variant?: "routing" | "dashboard" | "stack" | "inquiry" | "journal" | "image" | "none";
+  label?: string;
+}
+
+const { variant = "routing", label } = Astro.props;
+---
+
+{variant === "routing" && (
+  <div class="visual-panel visual-routing" aria-hidden="true">
+    {label && <span class="visual-tag">{label}</span>}
+    <svg viewBox="0 0 420 420" role="img" aria-label="">
+      <path class="trace ghost" d="M42 210 H142 L242 102 H374" />
+      <path class="trace ghost" d="M142 210 L242 318 H374" />
+      <path class="trace ghost" d="M42 210 H142 L242 210 H374" />
+      <path class="trace live one" d="M42 210 H142 L242 102 H374" />
+      <path class="trace live two" d="M42 210 H142 L242 318 H374" />
+      <path class="trace live three" d="M42 210 H142 L242 210 H374" />
+      <circle class="node source" cx="42" cy="210" r="5" />
+      <circle class="node active" cx="142" cy="210" r="6" />
+      <circle class="node" cx="242" cy="102" r="5" />
+      <circle class="node" cx="242" cy="318" r="5" />
+      <circle class="node" cx="242" cy="210" r="5" />
+      <text x="262" y="91">DIGITAL_ENG</text>
+      <text x="262" y="199">SYSTEM_CORE</text>
+      <text x="262" y="307">ENTERPRISE_AEM</text>
+    </svg>
+    <span class="visual-caption">routing / content / platform</span>
+  </div>
+)}
+
+{variant === "dashboard" && (
+  <div class="visual-panel visual-dashboard" aria-hidden="true">
+    {label && <span class="visual-tag">{label}</span>}
+    <div class="mini-toolbar">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div class="mini-chart">
+      {[38, 66, 52, 78, 62, 86, 70, 92].map((height, index) => (
+        <i style={`--bar: ${height}%; --delay: ${index * 70}ms;`}></i>
+      ))}
+    </div>
+    <div class="mini-grid">
+      <span>conversion_path</span>
+      <span>risk_cluster</span>
+      <span>authoring_flow</span>
+      <span>release_signal</span>
+    </div>
+  </div>
+)}
+
+{variant === "stack" && (
+  <div class="visual-panel visual-stack" aria-hidden="true">
+    {label && <span class="visual-tag">{label}</span>}
+    {["DISCOVERY", "ARCHITECTURE", "BUILD", "QA", "LAUNCH"].map((item, index) => (
+      <div class="stack-row" style={`--delay: ${index * 80}ms;`}>
+        <span>{item}</span>
+        <i></i>
+      </div>
+    ))}
+  </div>
+)}
+
+{variant === "journal" && (
+  <div class="visual-panel visual-journal" aria-hidden="true">
+    {label && <span class="visual-tag">{label}</span>}
+    <div class="journal-page">
+      <i></i>
+      <i></i>
+      <i></i>
+      <strong></strong>
+      <i></i>
+      <i></i>
+      <i></i>
+    </div>
+  </div>
+)}
+
+{variant === "inquiry" && (
+  <div class="visual-panel visual-inquiry" aria-hidden="true">
+    {label && <span class="visual-tag">{label}</span>}
+    <div class="inquiry-card">
+      <span>PROJECT_BRIEF</span>
+      <i></i>
+      <i></i>
+      <i></i>
+    </div>
+    <div class="inquiry-path">
+      <b></b>
+      <b></b>
+      <b></b>
+    </div>
+  </div>
+)}
+
+{variant === "image" && (
+  <div class="image-artifact" style="aspect-ratio: 1 / 1;">
+    <img
+      src="/assets/blueprint-team.png"
+      alt="Blueprint-style technical diagram representing a focused engineering team"
+      loading="eager"
+      decoding="async"
+    />
+  </div>
+)}

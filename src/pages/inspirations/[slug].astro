@@ -1,0 +1,156 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../../components/Button.astro";
+import HeroVisual from "../../components/HeroVisual.astro";
+import PageHero from "../../components/PageHero.astro";
+import SectionIntro from "../../components/SectionIntro.astro";
+import { getInspirationPath, getServicePath, inspirations, serviceLookup, type Inspiration } from "../../data/site";
+
+export function getStaticPaths() {
+  return inspirations.map((inspiration) => ({
+    params: { slug: inspiration.slug },
+    props: { inspiration },
+  }));
+}
+
+const { inspiration } = Astro.props as { inspiration: Inspiration };
+const relatedServices = inspiration.serviceSlugs
+  .map((slug) => serviceLookup.get(slug))
+  .filter(Boolean);
+const nearby = inspirations
+  .filter((item) => item.slug !== inspiration.slug)
+  .filter((item) => item.category === inspiration.category || item.serviceSlugs.some((slug) => inspiration.serviceSlugs.includes(slug)))
+  .slice(0, 3);
+
+const creativeWorkJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  name: inspiration.title,
+  description: inspiration.summary,
+  creator: {
+    "@type": "Organization",
+    name: "Geekhoppers",
+  },
+};
+---
+
+<BaseLayout
+  title={inspiration.title}
+  description={inspiration.summary}
+  active="work"
+  canonicalPath={getInspirationPath(inspiration)}
+  jsonLd={creativeWorkJsonLd}
+>
+  <PageHero
+    label={`[ ${inspiration.type.toUpperCase().replaceAll(" ", "_")} / ${inspiration.category.toUpperCase().replaceAll(" ", "_")} ]`}
+    title={`${inspiration.title} <em>reference direction.</em>`}
+    description={inspiration.summary}
+    primaryHref={`/contact/?inspiration=${inspiration.slug}`}
+    primaryLabel="Use This Reference"
+    secondaryHref="/inspirations/"
+    secondaryLabel="All References"
+    visual={inspiration.category === "SaaS" || inspiration.category === "E-Commerce" ? "dashboard" : "stack"}
+    visualLabel={`[ FIG: ${inspiration.slug.toUpperCase().replaceAll("-", "_")} ]`}
+  />
+
+  <section class="section-tight container">
+    <div class="notice-row">
+      <span>{inspiration.type}</span>
+      <span>{inspiration.category}</span>
+      <span>Reference, not final scope</span>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="grid-12" style="align-items: start;">
+      <div class="span-5">
+        <SectionIntro
+          label="[ FIT ]"
+          title="Who this direction fits."
+          description={inspiration.fit}
+        />
+        <Button href={`/contact/?inspiration=${inspiration.slug}`}>Start With This</Button>
+      </div>
+      <div class="span-7 card-grid">
+        {inspiration.features.map((feature) => (
+          <div class="capability-card">
+            <span class="article-meta">Pattern</span>
+            <h3>{feature}</h3>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section split-band">
+    <div class="container grid-12" style="align-items: center;">
+      <div class="span-5">
+        <span class="hud-label">[ POSSIBLE_STACK ]</span>
+        <h2 class="headline" style="margin: 1.2rem 0 1rem;">The final stack follows the constraints.</h2>
+        <p class="subhead">
+          This is a reference stack, not a promise. Discovery decides what should be built,
+          integrated, migrated, or simplified.
+        </p>
+      </div>
+      <div class="span-7">
+        <div class="chip-row">
+          {inspiration.techStack.map((tech) => <span class="chip">{tech}</span>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {relatedServices.length > 0 && (
+    <section class="section container">
+      <SectionIntro
+        label="[ RELATED_SERVICES ]"
+        title="Service routes this reference touches."
+        description="Use these if you want to inspect the engineering capability behind this direction."
+      />
+      <div class="card-grid">
+        {relatedServices.map((service) => service && (
+          <a class="article-card" href={getServicePath(service)}>
+            <span class="article-meta">{service.group}</span>
+            <h3>{service.title}</h3>
+            <p>{service.tagline}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {nearby.length > 0 && (
+    <section class="section-tight container">
+      <SectionIntro
+        label="[ NEARBY_REFERENCES ]"
+        title="Explore nearby directions."
+        description="Similar concepts and service references that may map closer to your project."
+      />
+      <div class="card-grid">
+        {nearby.map((item) => (
+          <a class="article-card" href={getInspirationPath(item)}>
+            <span class="article-meta">{item.type} / {item.category}</span>
+            <h3>{item.title}</h3>
+            <p>{item.summary}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="section split-band">
+    <div class="container grid-12" style="align-items: center;">
+      <div class="span-7">
+        <span class="hud-label">[ START_WITH_REFERENCE ]</span>
+        <h2 class="headline" style="margin: 1.2rem 0 1rem;">Want to build from this direction?</h2>
+        <p class="subhead">
+          Send this reference with the actual business context. We will turn it into scope,
+          architecture, content needs, integrations, and a phased release plan.
+        </p>
+      </div>
+      <div class="span-5">
+        <Button href={`/contact/?inspiration=${inspiration.slug}`}>Start This Conversation</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

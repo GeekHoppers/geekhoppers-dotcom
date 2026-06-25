@@ -1,0 +1,136 @@
+<script>
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const header = document.querySelector(".site-header");
+  const headerHeight = header?.offsetHeight ?? 68;
+
+  if (header) {
+    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 6);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  const reveal = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-in");
+        reveal.unobserve(entry.target);
+      }
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+  );
+
+  document.querySelectorAll("[data-reveal], [data-reveal-group]").forEach((el) => reveal.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (event) => {
+      const href = anchor.getAttribute("href");
+      if (!href || href === "#") return;
+      const target = document.querySelector(href);
+      if (!(target instanceof HTMLElement)) return;
+      event.preventDefault();
+      const top = target.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
+      window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
+      history.pushState(null, "", href);
+    });
+  });
+
+  if (!reduced) {
+    document.documentElement.classList.add("motion-ready");
+    document.body.classList.add("page-entered");
+
+    document.querySelectorAll(".process-step").forEach((step) => {
+      step.addEventListener("mouseenter", () => {
+        step.closest(".process-list")?.querySelectorAll(".process-step").forEach((s) => s.classList.remove("is-active"));
+        step.classList.add("is-active");
+      });
+    });
+
+    document.querySelectorAll(".field").forEach((field) => {
+      const control = field.querySelector("input, select, textarea");
+      if (!control) return;
+
+      const sync = () => {
+        const filled =
+          control instanceof HTMLSelectElement
+            ? control.value !== ""
+            : Boolean(control.value?.trim());
+        field.classList.toggle("is-filled", filled);
+        field.classList.toggle("is-focused", document.activeElement === control);
+      };
+
+      control.addEventListener("focus", sync);
+      control.addEventListener("blur", sync);
+      control.addEventListener("input", sync);
+      sync();
+    });
+
+    document.querySelectorAll(".faq-item").forEach((item) => {
+      item.addEventListener("toggle", () => {
+        if (!item.open) return;
+        item.closest(".faq-group")?.querySelectorAll(".faq-item").forEach((other) => {
+          if (other !== item) other.open = false;
+        });
+      });
+    });
+
+    document.querySelectorAll("[data-count]").forEach((el) => {
+      const target = el.getAttribute("data-count");
+      if (!target) return;
+
+      const counter = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const node = entry.target;
+            const raw = node.getAttribute("data-count") || "";
+            const suffix = raw.replace(/[\d.]/g, "");
+            const value = Number.parseFloat(raw);
+            if (!Number.isFinite(value)) continue;
+
+            const start = performance.now();
+            const duration = 900;
+
+            const tick = (now) => {
+              const progress = Math.min((now - start) / duration, 1);
+              const eased = 1 - (1 - progress) ** 3;
+              const current = value * eased;
+              node.textContent =
+                Number.isInteger(value) ? `${Math.round(current)}${suffix}` : `${current.toFixed(1)}${suffix}`;
+              if (progress < 1) requestAnimationFrame(tick);
+            };
+
+            requestAnimationFrame(tick);
+            counter.unobserve(node);
+          }
+        },
+        { threshold: 0.6 }
+      );
+
+      counter.observe(el);
+    });
+
+    if (finePointer) {
+      document.querySelectorAll(".card-tilt").forEach((card) => {
+        card.addEventListener("mouseenter", () => {
+          card.style.willChange = "transform";
+        });
+
+        card.addEventListener("mousemove", (event) => {
+          const rect = card.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - 0.5;
+          const y = (event.clientY - rect.top) / rect.height - 0.5;
+          card.style.setProperty("--tilt-x", `${(y * -5).toFixed(2)}deg`);
+          card.style.setProperty("--tilt-y", `${(x * 5).toFixed(2)}deg`);
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.setProperty("--tilt-x", "0deg");
+          card.style.setProperty("--tilt-y", "0deg");
+          card.style.willChange = "";
+        });
+      });
+    }
+  }
+</script>

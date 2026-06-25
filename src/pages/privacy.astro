@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import LegalDocument from "../components/LegalDocument.astro";
+import PageHero from "../components/PageHero.astro";
+import { legalDocs } from "../data/site";
+
+const doc = legalDocs.privacy;
+---
+
+<BaseLayout
+  title={doc.title}
+  description={doc.description}
+  active=""
+  canonicalPath={doc.canonicalPath}
+>
+  <PageHero
+    label="[ LEGAL / PRIVACY ]"
+    title="Privacy Policy."
+    description={doc.description}
+    secondaryHref="/terms/"
+    secondaryLabel="Terms"
+    visual="none"
+  />
+  <LegalDocument doc={doc} relatedHref="/terms/" relatedLabel="Terms of Service" />
+</BaseLayout>

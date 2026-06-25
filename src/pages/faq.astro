@@ -3,12 +3,28 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
 import PageHero from "../components/PageHero.astro";
 import { faqGroups } from "../data/site";
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqGroups.flatMap((group) =>
+    group.items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  ),
+};
 ---
 
 <BaseLayout
   title="FAQ"
   description="Answers to common questions about Geekhoppers services, AEM work, process, pricing, support, privacy, and project inquiries."
   active=""
+  jsonLd={faqJsonLd}
 >
   <PageHero
     label="[ FAQ_PROTOCOL ]"
@@ -18,15 +34,17 @@ import { faqGroups } from "../data/site";
     primaryLabel="Contact Geekhoppers"
     secondaryHref="/services/"
     secondaryLabel="Explore Services"
+    visual="stack"
+    visualLabel="[ FIG: FAQ_PROTOCOL ]"
   />
 
   <section class="section container faq-layout">
-    <nav class="faq-nav" aria-label="FAQ categories">
+    <nav class="faq-nav" aria-label="FAQ categories" data-reveal="left">
       {faqGroups.map((group) => <a href={`#${group.id}`}>{group.title}</a>)}
     </nav>
-    <div>
+    <div data-reveal="right" style="--d: 80ms;">
       {faqGroups.map((group) => (
-        <section class="faq-group" id={group.id}>
+        <section class="faq-group" id={group.id} data-reveal>
           <h2>{group.title}</h2>
           {group.id === "aem" && (
             <div class="status-note" style="margin-bottom: 1rem;">
@@ -40,12 +58,14 @@ import { faqGroups } from "../data/site";
           {group.items.map((item) => (
             <details class="faq-item">
               <summary>{item.question}</summary>
-              <p>{item.answer}</p>
+              <div class="faq-answer">
+                <p>{item.answer}</p>
+              </div>
             </details>
           ))}
         </section>
       ))}
-      <div class="sharp-panel" style="padding: clamp(1.5rem, 4vw, 2.5rem);">
+      <div class="sharp-panel" data-reveal style="padding: clamp(1.5rem, 4vw, 2.5rem);">
         <h2 class="headline" style="margin-bottom: 1rem;">Still deciding what to ask?</h2>
         <p class="subhead">
           Send the rough version. We will help clarify whether you need a website,

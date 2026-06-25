@@ -14,17 +14,18 @@ import { site } from "../data/site";
   noFooterCta
 >
   <PageHero
-    label="[ CONTACT_PROTOCOL ]"
+    label="Contact"
     title="Tell us what you are trying to build."
     description="Share the project, platform, workflow, or AEM challenge you are thinking through. We will help turn it into a clear technical plan and next-step conversation."
     primaryHref="#project-inquiry"
     primaryLabel="Start Inquiry"
     secondaryHref={`mailto:${site.email}`}
     secondaryLabel="Email Geekhoppers"
+    visual="inquiry"
   />
 
   <section class="section-tight container">
-    <div class="notice-row">
+    <div class="notice-row" data-reveal-group>
       <span>Response within 24 business hours</span>
       <span>NDA-friendly discovery</span>
       <span>Noida, India</span>
@@ -33,14 +34,14 @@ import { site } from "../data/site";
 
   <section id="project-inquiry" class="section container">
     <div class="grid-12">
-      <div class="span-8 sharp-panel" style="padding: clamp(1.5rem, 4vw, 3rem);">
-        <span class="hud-label">[ STEP_01 / PROJECT_INQUIRY ]</span>
-        <h2 class="headline" style="margin: 1.2rem 0 2rem;">Project Inquiry</h2>
+      <div class="span-8 sharp-panel" data-reveal style="padding: clamp(1.5rem, 4vw, 3rem);">
+        <p class="section-label section-label--accent">Project inquiry</p>
+        <h2 class="headline" style="margin: 0 0 2rem;">Share your brief</h2>
         <ContactForm />
       </div>
-      <aside class="span-4 stack">
+      <aside class="span-4 stack" data-reveal="right" style="--d: 120ms;">
         <div class="contact-panel">
-          <span class="hud-label">[ DIRECT_CONTACT ]</span>
+          <p class="section-label">Direct contact</p>
           <div>
             <p class="article-meta">Email</p>
             <a href={`mailto:${site.email}`}>{site.email}</a>
@@ -53,9 +54,13 @@ import { site } from "../data/site";
             <p class="article-meta">Studio</p>
             <p>{site.location}</p>
           </div>
+          <div>
+            <p class="article-meta">Hours</p>
+            <p>{site.hours}</p>
+          </div>
         </div>
         <div class="contact-panel">
-          <span class="hud-label">[ BEST_FIRST_SIGNAL ]</span>
+          <p class="section-label">Best first signal</p>
           <p style="color: var(--muted);">
             A rough brief is enough. Send the desired outcome, known constraints,
             timeline, and any existing documentation or design files.
@@ -67,24 +72,25 @@ import { site } from "../data/site";
 
   <section class="section container">
     <SectionIntro
-      label="[ ROUTE_SELECTOR ]"
+      reveal
+      label="Route selector"
       title="Not sure which lane fits?"
       description="Use the closest signal. The first conversation can correct the route."
     />
-    <div class="card-grid">
-      <a class="article-card" href="/contact/#project-inquiry">
+    <div class="card-grid" data-reveal-group>
+      <a class="article-card card-tilt" href="/contact/#project-inquiry">
         <span class="article-meta">Digital Engineering</span>
         <h3>I need to launch a digital product from scratch.</h3>
       </a>
-      <a class="article-card" href="/contact/#project-inquiry">
+      <a class="article-card card-tilt" href="/contact/#project-inquiry">
         <span class="article-meta">Enterprise AEM</span>
         <h3>We need to migrate or scale our Adobe ecosystem.</h3>
       </a>
-      <a class="article-card" href="/contact/#project-inquiry">
+      <a class="article-card card-tilt" href="/contact/#project-inquiry">
         <span class="article-meta">AI & Data</span>
         <h3>I want to integrate AI into an existing workflow.</h3>
       </a>
-      <a class="article-card" href="/contact/#project-inquiry">
+      <a class="article-card card-tilt" href="/contact/#project-inquiry">
         <span class="article-meta">Exploratory</span>
         <h3>I have a rough idea and need help shaping it.</h3>
       </a>

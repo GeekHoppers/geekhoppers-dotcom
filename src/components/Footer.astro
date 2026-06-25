@@ -1,5 +1,5 @@
 ---
-import { navItems, site } from "../data/site";
+import { aemServices, digitalServices, getServicePath, navItems, site } from "../data/site";
 import Button from "./Button.astro";
 
 interface Props {
@@ -10,37 +10,42 @@ const { showCta = true } = Astro.props;
 ---
 
 {showCta && (
-  <section class="section-tight">
-    <div class="container sharp-panel footer-cta-card">
-      <span class="hud-label">[ CONTACT_PROTOCOL ]</span>
-      <div class="grid-12" style="align-items: end; margin-top: 1.5rem;">
-        <div class="footer-cta-copy">
-          <h2 class="headline" style="margin-bottom: 1rem;">Tell us what you are trying to build.</h2>
-          <p class="subhead">
-            Send the rough version. We will help clarify whether you need a website,
-            application, AI workflow, data system, or specific AEM support.
-          </p>
-        </div>
-        <div class="footer-cta-action">
-          <Button href="/contact/">Start a Project</Button>
-        </div>
+  <section class="cta-band">
+    <div class="container cta-inner" data-reveal>
+      <div class="cta-copy">
+        <h2 class="headline">Tell us what you are trying to build.</h2>
+        <p class="subhead">
+          Share the rough version. We will help clarify whether you need a website,
+          application, AI workflow, data system, or AEM support.
+        </p>
       </div>
+      <Button href="/contact/" showArrow>Start a project</Button>
     </div>
   </section>
 )}
 
 <footer class="footer">
-  <div class="container footer-grid">
+  <div class="container footer-grid" data-reveal-group>
     <div>
       <a class="wordmark" href="/">Geekhoppers</a>
-      <p class="subhead" style="margin-top: 1.25rem;">
-        High-fidelity engineering for modern digital systems. Built from Noida for teams operating globally.
+      <p class="footer-note">
+        Engineering for websites, web apps, AI workflows, and enterprise AEM — from Noida, for teams worldwide.
       </p>
     </div>
     <div>
       <h3>Navigate</h3>
       <ul>
         {navItems.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li><a href="/faq/">FAQ</a></li>
+        <li><a href="/wall-of-love/">Client notes</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Services</h3>
+      <ul>
+        {digitalServices.slice(0, 3).map((service) => <li><a href={getServicePath(service)}>{service.title}</a></li>)}
+        <li><a href="/services/adobe-experience-manager/">AEM services</a></li>
+        {aemServices.slice(0, 2).map((service) => <li><a href={getServicePath(service)}>{service.title}</a></li>)}
       </ul>
     </div>
     <div>
@@ -49,14 +54,8 @@ const { showCta = true } = Astro.props;
         <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
         <li><a href={site.phoneHref}>{site.phone}</a></li>
         <li>{site.location}</li>
-      </ul>
-    </div>
-    <div>
-      <h3>Legal</h3>
-      <ul>
-        <li><a href="/privacy-policy/">Privacy Policy</a></li>
-        <li><a href="/terms-of-service/">Terms of Service</a></li>
-        <li><span class="hud-label">[ STATUS: ONLINE ]</span></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
       </ul>
     </div>
   </div>

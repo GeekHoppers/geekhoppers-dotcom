@@ -1,12 +1,12 @@
 {
-  "name": "geekhoppers-agency-experience",
+  "name": "geekhoppers-web",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "ASTRO_DEV_BACKGROUND=0 ASTRO_TELEMETRY_DISABLED=1 astro dev --host 127.0.0.1",
+    "dev": "ASTRO_DEV_BACKGROUND=0 ASTRO_TELEMETRY_DISABLED=1 astro dev --host 0.0.0.0 --port 4321",
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
-    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview --host 127.0.0.1"
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview --host 0.0.0.0 --port 4321"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.3",

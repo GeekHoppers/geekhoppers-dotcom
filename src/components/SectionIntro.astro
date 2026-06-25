@@ -4,13 +4,17 @@ interface Props {
   title: string;
   description?: string;
   center?: boolean;
+  reveal?: boolean;
 }
 
-const { label, title, description, center = false } = Astro.props;
+const { label, title, description, center = false, reveal = false } = Astro.props;
 ---
 
-<div class:list={["section-intro", { "is-centered": center }]}>
-  {label && <span class="hud-label">{label}</span>}
-  <h2 class="headline" style="margin: 1.2rem 0 1rem;" set:html={title} />
+<div
+  class:list={["section-intro", { "is-centered": center }]}
+  {...(reveal ? { "data-reveal": true } : {})}
+>
+  {label && <p class="section-label">{label}</p>}
+  <h2 class="headline" set:html={title} />
   {description && <p class="subhead">{description}</p>}
 </div>

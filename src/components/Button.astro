@@ -4,6 +4,8 @@ interface Props {
   variant?: "primary" | "secondary";
   compact?: boolean;
   type?: "button" | "submit";
+  className?: string;
+  showArrow?: boolean;
 }
 
 const {
@@ -11,20 +13,23 @@ const {
   variant = "primary",
   compact = false,
   type = "button",
+  className = "",
+  showArrow = false,
 } = Astro.props;
 
-const className = variant === "secondary" ? "secondary-button" : "technical-button";
-const style = compact ? "padding-inline: 1rem; min-height: 2.45rem;" : undefined;
+const baseClass = variant === "secondary" ? "btn btn-secondary" : "btn btn-primary";
+const classList = [baseClass, className, showArrow ? "btn--arrow" : ""].filter(Boolean).join(" ");
+const style = compact ? "min-height: 2.5rem; padding-inline: 1rem; font-size: 0.9rem;" : undefined;
 ---
 
 {href ? (
-  <a class={className} style={style} href={href}>
-    <slot />
-    <span class="button-mark" aria-hidden="true">-&gt;</span>
+  <a class={classList} style={style} href={href}>
+    <span class="btn-label"><slot /></span>
+    {showArrow && <span class="btn-arrow" aria-hidden="true">→</span>}
   </a>
 ) : (
-  <button class={className} style={style} type={type}>
-    <slot />
-    <span class="button-mark" aria-hidden="true">-&gt;</span>
+  <button class={classList} style={style} type={type}>
+    <span class="btn-label"><slot /></span>
+    {showArrow && <span class="btn-arrow" aria-hidden="true">→</span>}
   </button>
 )}

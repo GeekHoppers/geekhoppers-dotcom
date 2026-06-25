@@ -1,27 +1,29 @@
 ---
 import Button from "./Button.astro";
+import { inspirations, services, site } from "../data/site";
 ---
 
-<form class="form-grid" action="mailto:info@geekhoppers.com" method="post" enctype="text/plain">
+<form class="form-grid" action={`mailto:${site.email}`} method="post" enctype="text/plain" data-contact-form>
+  <input type="hidden" name="Source context" data-source-context />
   <div class="field">
-    <label for="full-name">[ FULL_NAME ]</label>
+    <label for="full-name">Full name</label>
     <input id="full-name" name="Full name" autocomplete="name" required placeholder="John Doe" />
   </div>
   <div class="field">
-    <label for="work-email">[ WORK_EMAIL ]</label>
+    <label for="work-email">Work email</label>
     <input id="work-email" name="Work email" type="email" autocomplete="email" required placeholder="john@company.com" />
   </div>
   <div class="field">
-    <label for="phone">[ PHONE_OPTIONAL ]</label>
+    <label for="phone">Phone (optional)</label>
     <input id="phone" name="Phone" type="tel" autocomplete="tel" placeholder="+91 00000 00000" />
   </div>
   <div class="field">
-    <label for="company">[ COMPANY_OPTIONAL ]</label>
+    <label for="company">Company (optional)</label>
     <input id="company" name="Company" autocomplete="organization" placeholder="Organization name" />
   </div>
   <div class="field">
-    <label for="service-lane">[ SERVICE_LANE ]</label>
-    <select id="service-lane" name="Service lane">
+    <label for="service-lane">Service lane</label>
+    <select id="service-lane" name="Service lane" data-service-lane>
       <option>Digital Engineering</option>
       <option>Enterprise AEM</option>
       <option>AI & Data</option>
@@ -29,28 +31,38 @@ import Button from "./Button.astro";
     </select>
   </div>
   <div class="field">
-    <label for="project-type">[ PROJECT_TYPE ]</label>
-    <select id="project-type" name="Project type">
-      <option>New Website</option>
-      <option>Web Application / SaaS</option>
-      <option>AI Workflow / Automation</option>
-      <option>Data Dashboard</option>
-      <option>AEM Implementation</option>
-      <option>AEM Migration / Optimization</option>
-      <option>Maintenance & Support</option>
-      <option>Other</option>
+    <label for="project-type">Project type</label>
+    <select id="project-type" name="Project type" data-project-type>
+      <option value="">Select closest service</option>
+      {services.map((service) => (
+        <option value={service.slug}>{service.title}</option>
+      ))}
+      <option value="other">Other / Not sure yet</option>
     </select>
   </div>
   <div class="field">
-    <label for="timeline">[ TIMELINE ]</label>
+    <label for="timeline">Timeline</label>
     <select id="timeline" name="Timeline">
       <option>Immediate (1-2 months)</option>
       <option>Quarterly (3-6 months)</option>
       <option>Exploratory</option>
     </select>
   </div>
+  <div class="field">
+    <label for="reference">Reference link (optional)</label>
+    <input id="reference" name="Reference link" type="url" placeholder="https://..." data-reference-link />
+  </div>
   <div class="field field-full">
-    <label for="project-brief">[ PROJECT_BRIEF ]</label>
+    <label for="inspiration">Inspiration context</label>
+    <select id="inspiration" name="Inspiration context" data-inspiration-select>
+      <option value="">No selected reference</option>
+      {inspirations.map((item) => (
+        <option value={item.slug}>{item.title}</option>
+      ))}
+    </select>
+  </div>
+  <div class="field field-full">
+    <label for="project-brief">Project brief</label>
     <textarea
       id="project-brief"
       name="Project brief"
@@ -62,3 +74,42 @@ import Button from "./Button.astro";
     <Button type="submit">Start the Conversation</Button>
   </div>
 </form>
+
+<script>
+  const form = document.querySelector("[data-contact-form]");
+  if (form) {
+    const params = new URLSearchParams(window.location.search);
+    const service = params.get("service");
+    const inspiration = params.get("inspiration") || params.get("template");
+    const reference = params.get("reference");
+    const projectType = form.querySelector("[data-project-type]");
+    const inspirationSelect = form.querySelector("[data-inspiration-select]");
+    const referenceInput = form.querySelector("[data-reference-link]");
+    const sourceContext = form.querySelector("[data-source-context]");
+    const brief = form.querySelector("#project-brief");
+
+    if (service && projectType instanceof HTMLSelectElement) {
+      projectType.value = service;
+    }
+
+    if (inspiration && inspirationSelect instanceof HTMLSelectElement) {
+      inspirationSelect.value = inspiration;
+    }
+
+    if (reference && referenceInput instanceof HTMLInputElement) {
+      referenceInput.value = reference;
+    }
+
+    const context = [service && `service=${service}`, inspiration && `inspiration=${inspiration}`, reference && `reference=${reference}`]
+      .filter(Boolean)
+      .join("; ");
+
+    if (context && sourceContext instanceof HTMLInputElement) {
+      sourceContext.value = context;
+    }
+
+    if (context && brief instanceof HTMLTextAreaElement && !brief.value) {
+      brief.placeholder = `Context: ${context}. Tell us what you want to build, improve, migrate, or validate...`;
+    }
+  }
+</script>

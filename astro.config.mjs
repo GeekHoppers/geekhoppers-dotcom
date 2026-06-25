@@ -3,8 +3,7 @@ import { defineConfig } from "astro/config";
 
 const site =
   process.env.SITE_URL ||
-  "https://geekhoppers.com" ||
-  "punisher-approve-diligence.ngrok-free.dev";
+  "https://punisher-approve-diligence.ngrok-free.dev";
 
 export default defineConfig({
   site,
@@ -18,6 +17,9 @@ export default defineConfig({
     inlineStylesheets: "auto",
   },
   vite: {
+    server: {
+      allowedHosts: ["punisher-approve-diligence.ngrok-free.dev"],
+    },
     build: {
       cssMinify: "lightningcss",
     },

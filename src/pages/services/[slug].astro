@@ -1,0 +1,162 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../../components/Button.astro";
+import HeroVisual from "../../components/HeroVisual.astro";
+import PageHero from "../../components/PageHero.astro";
+import SectionIntro from "../../components/SectionIntro.astro";
+import { getServicePath, serviceRouteEntries, serviceLookup, type Service } from "../../data/site";
+
+export function getStaticPaths() {
+  return serviceRouteEntries.map(({ routeSlug, service, isAlias }) => ({
+    params: { slug: routeSlug },
+    props: { service, routeSlug, isAlias },
+  }));
+}
+
+const { service, routeSlug, isAlias } = Astro.props as {
+  service: Service;
+  routeSlug: string;
+  isAlias: boolean;
+};
+
+const relatedServices = service.related
+  .map((slug) => serviceLookup.get(slug))
+  .filter(Boolean) as Service[];
+
+const serviceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: service.title,
+  description: service.seoDescription,
+  provider: {
+    "@type": "Organization",
+    name: "Geekhoppers",
+  },
+  areaServed: "Global",
+  serviceType: service.group,
+};
+---
+
+<BaseLayout
+  title={service.title}
+  description={service.seoDescription}
+  active={service.group === "Adobe Experience Manager" ? "aem" : "services"}
+  canonicalPath={getServicePath(service)}
+  noindex={isAlias}
+  jsonLd={serviceJsonLd}
+>
+  <PageHero
+    label={service.eyebrow}
+    title={`${service.title} <em>for reliable digital systems.</em>`}
+    description={service.description}
+    primaryHref={`/contact/?service=${service.slug}`}
+    primaryLabel="Start an Inquiry"
+    secondaryHref="/services/"
+    secondaryLabel="All Services"
+    visual={service.group === "Adobe Experience Manager" ? "stack" : "dashboard"}
+    visualLabel={`[ FIG: ${routeSlug.toUpperCase().replaceAll("-", "_")} ]`}
+  />
+
+  <section class="section-tight container">
+    <div class="notice-row">
+      <span>{service.group}</span>
+      <span>{service.tagline}</span>
+      <span>{service.outcomes.length} outcome lanes</span>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="grid-12" style="align-items: start;">
+      <div class="span-5">
+        <SectionIntro
+          label="[ CAPABILITIES ]"
+          title="What this service includes."
+          description={service.tagline}
+        />
+        <div class="chip-row">
+          {service.outcomes.map((outcome) => <span class="chip">{outcome}</span>)}
+        </div>
+      </div>
+      <div class="span-7 card-grid">
+        {service.capabilities.map((capability) => (
+          <div class="capability-card">
+            <span class="article-meta">Capability</span>
+            <h3>{capability}</h3>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section split-band">
+    <div class="container grid-12" style="align-items: center;">
+      <div class="span-5">
+        <span class="hud-label">[ TECHNOLOGY_STACK ]</span>
+        <h2 class="headline" style="margin: 1.2rem 0 1rem;">Tools are chosen around the system, not the other way around.</h2>
+        <p class="subhead">
+          The stack below represents common tooling for this work. Final choices depend on the current platform,
+          team maturity, hosting constraints, and handoff requirements.
+        </p>
+      </div>
+      <div class="span-7">
+        <div class="chip-row">
+          {service.techStack.map((tech) => <span class="chip">{tech}</span>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <SectionIntro
+      label="[ DELIVERY_PROTOCOL ]"
+      title="How the engagement usually moves."
+      description="The steps are intentionally explicit so project conversations start with sequence, ownership, and review points."
+    />
+    <div class="process-list">
+      {service.process.map((step, index) => (
+        <div class="process-step">
+          <span class="step-index">[{String(index + 1).padStart(2, "0")}]</span>
+          <div>
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {relatedServices.length > 0 && (
+    <section class="section-tight container">
+      <SectionIntro
+        label="[ RELATED_ROUTES ]"
+        title="Nearby service paths."
+        description="If this is close but not exact, these adjacent services may map better to the project."
+      />
+      <div class="card-grid">
+        {relatedServices.map((related) => (
+          <a class="article-card" href={getServicePath(related)}>
+            <span class="article-meta">{related.group}</span>
+            <h3>{related.title}</h3>
+            <p>{related.tagline}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="section split-band">
+    <div class="container grid-12" style="align-items: center;">
+      <div class="span-7">
+        <span class="hud-label">[ START_HERE ]</span>
+        <h2 class="headline" style="margin: 1.2rem 0 1rem;">Have a {service.title.toLowerCase()} project to plan?</h2>
+        <p class="subhead">
+          Send the rough version: current state, desired outcome, timeline, known constraints,
+          and links to any designs, docs, or systems already in place.
+        </p>
+      </div>
+      <div class="span-5">
+        <Button href={`/contact/?service=${service.slug}`}>Start This Inquiry</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

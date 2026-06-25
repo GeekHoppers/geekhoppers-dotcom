@@ -2,7 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import SectionIntro from "../../components/SectionIntro.astro";
-import { posts } from "../../data/site";
+import { getBlogPath, posts } from "../../data/site";
 ---
 
 <BaseLayout
@@ -11,25 +11,26 @@ import { posts } from "../../data/site";
   active="blog"
 >
   <PageHero
-    label="[ ENGINEERING_NOTES ]"
+    label="Engineering notes"
     title="Clear notes for teams building digital systems."
     description="A compact library of architecture, product engineering, AI workflow, and platform notes from the Geekhoppers studio."
     primaryHref="/blog/building-scalable-web-applications/"
     primaryLabel="Read Latest"
     secondaryHref="/contact/"
     secondaryLabel="Discuss a Build"
-    visual="image"
+    visual="journal"
   />
 
   <section class="section container">
     <SectionIntro
-      label="[ INDEX ]"
+      reveal
+      label="Index"
       title="Latest field notes."
       description="The writing is intentionally practical: fewer predictions, more build decisions that affect real systems."
     />
-    <div class="article-grid">
+    <div class="article-grid" data-reveal-group>
       {posts.map((post) => (
-        <a class="article-card" href={post.href} id={post.href.includes("#") ? post.href.split("#")[1] : undefined}>
+        <a class="article-card card-tilt" href={getBlogPath(post)}>
           <span class="article-meta">{post.category} / {post.date} / {post.readTime}</span>
           <h2>{post.title}</h2>
           <p>{post.description}</p>
@@ -40,15 +41,15 @@ import { posts } from "../../data/site";
 
   <section class="section-tight split-band">
     <div class="container grid-12" style="align-items: center;">
-      <div class="span-7">
-        <span class="hud-label">[ EDITORIAL_PROTOCOL ]</span>
+      <div class="span-7" data-reveal="left">
+        <p class="section-label section-label--light">Editorial</p>
         <h2 class="headline" style="margin: 1.2rem 0 1rem;">Write from the system, not around it.</h2>
         <p class="subhead">
           The blog is designed as a technical reference layer for the brand: architecture,
           AI, security, content platforms, and the practical constraints behind build decisions.
         </p>
       </div>
-      <div class="span-5 dashboard-visual">
+      <div class="span-5 dashboard-visual" data-reveal="right" style="--d: 100ms;">
         <div class="route-map">
           <div>architecture / scalability</div>
           <div>ai workflows / operations</div>

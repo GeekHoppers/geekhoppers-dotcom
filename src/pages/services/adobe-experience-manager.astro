@@ -1,0 +1,63 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../../components/Button.astro";
+import HeroVisual from "../../components/HeroVisual.astro";
+import PageHero from "../../components/PageHero.astro";
+import SectionIntro from "../../components/SectionIntro.astro";
+import { aemServices, getServicePath } from "../../data/site";
+---
+
+<BaseLayout
+  title="Adobe Experience Manager Services"
+  description="Geekhoppers Adobe Experience Manager services for AEM Sites, Edge Delivery Services, Assets, Forms, Commerce, Cloud Service, migration, and support."
+  active="aem"
+>
+  <PageHero
+    label="[ LANE: ENTERPRISE_AEM ]"
+    title="Adobe Experience Manager engineering with clear authoring logic."
+    description="This lane covers AEM Sites, Edge Delivery Services, DAM, Forms, Commerce integration, AEM as a Cloud Service, and platform support for enterprise content teams."
+    primaryHref="/contact/?service=aem-sites"
+    primaryLabel="Start an AEM Inquiry"
+    secondaryHref="/faq/#aem"
+    secondaryLabel="AEM FAQ"
+    visual="stack"
+    visualLabel="[ FIG: AEM_OPERATING_MODEL ]"
+  />
+
+  <section class="section container">
+    <SectionIntro
+      label="[ AEM_SERVICE_MATRIX ]"
+      title="Six AEM service routes, not one generic block."
+      description="The AEM lane is split by actual platform need: sites, edge delivery, assets, forms, commerce, and cloud migration."
+    />
+    <div class="card-grid">
+      {aemServices.map((service) => (
+        <a class="article-card" href={getServicePath(service)}>
+          <span class="article-meta">Adobe Experience Manager</span>
+          <h3>{service.title}</h3>
+          <p>{service.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section split-band">
+    <div class="container grid-12" style="align-items: center;">
+      <div class="span-6">
+        <span class="hud-label">[ AUTHORING_FIRST ]</span>
+        <h2 class="headline" style="margin: 1.2rem 0 1rem;">AEM succeeds when authors, developers, and release teams share the same model.</h2>
+        <p class="subhead">
+          The work is not only component development. It is component governance, template policy,
+          assets, forms, delivery performance, migration discipline, and author training.
+        </p>
+        <div class="hero-actions">
+          <Button href="/contact/?service=aem-as-a-cloud-service">Plan a Migration</Button>
+          <Button href="/services/aem-edge-delivery-services/" variant="secondary">Explore EDS</Button>
+        </div>
+      </div>
+      <div class="span-6">
+        <HeroVisual variant="dashboard" label="[ FIG: CONTENT_OPS ]" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

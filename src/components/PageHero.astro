@@ -1,16 +1,17 @@
 ---
 import Button from "./Button.astro";
-import SignalDiagram from "./SignalDiagram.astro";
+import HeroVisual from "./HeroVisual.astro";
 
 interface Props {
-  label: string;
+  label?: string;
   title: string;
   description: string;
   primaryHref?: string;
   primaryLabel?: string;
   secondaryHref?: string;
   secondaryLabel?: string;
-  visual?: "signal" | "image" | "none";
+  visual?: "routing" | "dashboard" | "stack" | "inquiry" | "journal" | "image" | "none";
+  visualLabel?: string;
 }
 
 const {
@@ -21,38 +22,37 @@ const {
   primaryLabel,
   secondaryHref,
   secondaryLabel,
-  visual = "signal",
+  visual = "routing",
+  visualLabel,
 } = Astro.props;
 ---
 
-<section class="hero container">
-  <div class="grid-12" style="align-items: center;">
-    <div class="hero-copy" data-entrance>
-      <span class="hud-label">{label}</span>
-      <h1 class="display" style="margin: 1.5rem 0 1.35rem;" set:html={title} />
-      <p class="subhead">{description}</p>
-      {(primaryHref || secondaryHref) && (
-        <div class="hero-actions">
-          {primaryHref && primaryLabel && <Button href={primaryHref}>{primaryLabel}</Button>}
-          {secondaryHref && secondaryLabel && <Button href={secondaryHref} variant="secondary">{secondaryLabel}</Button>}
-        </div>
-      )}
-    </div>
-    {visual !== "none" && (
-      <div class="hero-visual" data-entrance style="--delay: 120ms;">
-        {visual === "signal" ? (
-          <SignalDiagram />
-        ) : (
-          <div class="image-artifact" style="aspect-ratio: 1 / 1;">
-            <img
-              src="/assets/blueprint-team.png"
-              alt="Blueprint-style technical diagram representing a focused engineering team"
-              loading="eager"
-              decoding="async"
-            />
+<section class="hero">
+  <div class="hero-ambient" aria-hidden="true">
+    <div class="hero-grid" aria-hidden="true"></div>
+  </div>
+  <div class="container">
+    <div class="grid-12 hero-layout">
+      <div class="hero-copy" data-entrance>
+        {label && <p class="section-label section-label--accent">{label}</p>}
+        <h1 class="display">
+          <span class="display-line" set:html={title} />
+        </h1>
+        <p class="subhead" data-entrance style="--delay: 80ms;">{description}</p>
+        {(primaryHref || secondaryHref) && (
+          <div class="hero-actions" data-entrance style="--delay: 160ms;">
+            {primaryHref && primaryLabel && <Button href={primaryHref}>{primaryLabel}</Button>}
+            {secondaryHref && secondaryLabel && <Button href={secondaryHref} variant="secondary" showArrow>{secondaryLabel}</Button>}
           </div>
         )}
       </div>
-    )}
+      {visual !== "none" && (
+        <div class="hero-visual" data-entrance style="--delay: 200ms;">
+          <div class="visual-frame card-tilt">
+            <HeroVisual variant={visual} label={visualLabel} />
+          </div>
+        </div>
+      )}
+    </div>
   </div>
 </section>

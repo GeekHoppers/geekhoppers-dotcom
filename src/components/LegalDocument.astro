@@ -1,0 +1,49 @@
+---
+import Button from "./Button.astro";
+
+interface LegalSection {
+  id: string;
+  title: string;
+  body: string;
+}
+
+interface LegalDoc {
+  title: string;
+  description: string;
+  effectiveDate: string;
+  sections: LegalSection[];
+}
+
+const { doc, relatedHref, relatedLabel } = Astro.props as {
+  doc: LegalDoc;
+  relatedHref: string;
+  relatedLabel: string;
+};
+---
+
+<section class="section-tight container">
+  <div class="status-note">
+    <span class="hud-label">[ LEGAL_STATUS ]</span>
+    <p style="margin: 1rem 0 0;">
+      Effective status: {doc.effectiveDate}. This draft should be reviewed before it is treated as final legal advice.
+    </p>
+  </div>
+</section>
+
+<section class="section container legal-layout">
+  <nav class="legal-nav" aria-label={`${doc.title} sections`}>
+    {doc.sections.map((section) => <a href={`#${section.id}`}>{section.title}</a>)}
+  </nav>
+  <article class="legal-content">
+    {doc.sections.map((section) => (
+      <section id={section.id}>
+        <h2>{section.title}</h2>
+        <p>{section.body}</p>
+      </section>
+    ))}
+    <div class="hero-actions" style="margin-top: 2rem;">
+      <Button href="/contact/">Contact Geekhoppers</Button>
+      <Button href={relatedHref} variant="secondary">{relatedLabel}</Button>
+    </div>
+  </article>
+</section>

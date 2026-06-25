@@ -1,0 +1,128 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../../components/Button.astro";
+import PageHero from "../../components/PageHero.astro";
+import SectionIntro from "../../components/SectionIntro.astro";
+import { getBlogPath, postRouteEntries, posts, type BlogPost } from "../../data/site";
+
+export function getStaticPaths() {
+  return postRouteEntries.map(({ routeSlug, post, isAlias }) => ({
+    params: { slug: routeSlug },
+    props: { post, routeSlug, isAlias },
+  }));
+}
+
+const { post, isAlias } = Astro.props as {
+  post: BlogPost;
+  routeSlug: string;
+  isAlias: boolean;
+};
+
+const relatedPosts = posts.filter((item) => item.slug !== post.slug).slice(0, 3);
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.title,
+  description: post.description,
+  datePublished: post.date,
+  dateModified: post.updated,
+  author: {
+    "@type": "Organization",
+    name: post.author,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Geekhoppers",
+  },
+};
+---
+
+<BaseLayout
+  title={post.title}
+  description={post.description}
+  active="blog"
+  ogType="article"
+  canonicalPath={getBlogPath(post)}
+  noindex={isAlias}
+  jsonLd={articleJsonLd}
+>
+  <PageHero
+    label="[ ENGINEERING_NOTE ]"
+    title={post.title}
+    description={post.description}
+    primaryHref="/contact/"
+    primaryLabel="Discuss a Build"
+    secondaryHref="/blog/"
+    secondaryLabel="Back to Blog"
+    visual="journal"
+    visualLabel="[ FIG: ARTICLE_NOTES ]"
+  />
+
+  <section class="section-tight container">
+    <div class="notice-row">
+      <span>{post.category}</span>
+      <span>{post.date}</span>
+      <span>{post.readTime}</span>
+      <span>{post.author}</span>
+    </div>
+  </section>
+
+  <section class="section container article-shell">
+    <article class="article-body">
+      {post.sections.map((section) => (
+        <section>
+          <h2>{section.heading}</h2>
+          {section.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+          {section.points && (
+            <ul>
+              {section.points.map((point) => <li>{point}</li>)}
+            </ul>
+          )}
+        </section>
+      ))}
+    </article>
+    <aside class="article-aside">
+      <span class="hud-label">[ ARTICLE_INDEX ]</span>
+      <div class="timeline" style="margin-top: 1.25rem;">
+        {post.sections.map((section) => (
+          <div class="timeline-item">
+            <p class="article-meta">{section.heading}</p>
+          </div>
+        ))}
+      </div>
+    </aside>
+  </section>
+
+  <section class="section-tight container">
+    <SectionIntro
+      label="[ RELATED_NOTES ]"
+      title="Further engineering notes."
+      description="Adjacent articles from the same technical journal."
+    />
+    <div class="card-grid">
+      {relatedPosts.map((item) => (
+        <a class="article-card" href={getBlogPath(item)}>
+          <span class="article-meta">{item.category} / {item.readTime}</span>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section split-band">
+    <div class="container grid-12" style="align-items: center;">
+      <div class="span-7">
+        <span class="hud-label">[ PROJECT_CONTEXT ]</span>
+        <h2 class="headline" style="margin: 1.2rem 0 1rem;">Have a related system to plan?</h2>
+        <p class="subhead">
+          Send the rough version. We will map the idea into architecture, content,
+          AEM, AI, data, or support lanes before recommending a build path.
+        </p>
+      </div>
+      <div class="span-5">
+        <Button href="/contact/">Start a Project Inquiry</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
