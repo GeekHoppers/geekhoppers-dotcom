@@ -113,8 +113,8 @@ const structuredData = [organizationJsonLd, websiteJsonLd, ...jsonLdItems.filter
     <meta name="twitter:image" content={image} />
     <link rel="preload" href="/fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/schibsted-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-    {structuredData.map((item) => (
-      <script type="application/ld+json" is:inline>{JSON.stringify(item)}</script>
+    {structuredData.map((schema) => (
+      <script type="application/ld+json" is:inline>{JSON.stringify(schema)}</script>
     ))}
   </head>
   <body>

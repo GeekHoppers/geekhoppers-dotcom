@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Button from "../components/Button.astro";
 import ContactForm from "../components/ContactForm.astro";
 import PageHero from "../components/PageHero.astro";
 import SectionIntro from "../components/SectionIntro.astro";
@@ -34,12 +33,12 @@ import { site } from "../data/site";
 
   <section id="project-inquiry" class="section container">
     <div class="grid-12">
-      <div class="span-8 sharp-panel" data-reveal style="padding: clamp(1.5rem, 4vw, 3rem);">
+      <div class="span-8 sharp-panel panel-padding" data-reveal>
         <p class="section-label section-label--accent">Project inquiry</p>
-        <h2 class="headline" style="margin: 0 0 2rem;">Share your brief</h2>
+        <h2 class="headline headline--tight">Share your brief</h2>
         <ContactForm />
       </div>
-      <aside class="span-4 stack" data-reveal="right" style="--d: 120ms;">
+      <aside class="span-4 stack stack--contact" data-reveal="right">
         <div class="contact-panel">
           <p class="section-label">Direct contact</p>
           <div>
@@ -61,7 +60,7 @@ import { site } from "../data/site";
         </div>
         <div class="contact-panel">
           <p class="section-label">Best first signal</p>
-          <p style="color: var(--muted);">
+          <p class="text-muted">
             A rough brief is enough. Send the desired outcome, known constraints,
             timeline, and any existing documentation or design files.
           </p>

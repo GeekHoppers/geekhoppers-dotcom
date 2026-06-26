@@ -83,13 +83,11 @@ const formEndpoint =
       placeholder="Tell us about your objectives, scale, and specific technical requirements..."
     ></textarea>
   </div>
-  <div class="field field-full consent-field">
+  <div class="consent-field field-full">
+    <input id="privacy-consent" name="Privacy consent" type="checkbox" value="Accepted" required data-privacy-consent />
     <label class="consent-label" for="privacy-consent">
-      <input id="privacy-consent" name="Privacy consent" type="checkbox" value="Accepted" required data-privacy-consent />
-      <span>
-        I agree that Geekhoppers may use the information I share to respond to this inquiry.
-        See our <a href="/privacy/">privacy policy</a>.
-      </span>
+      I agree that Geekhoppers may use the information I share to respond to this inquiry.
+      See our <a href="/privacy/">privacy policy</a>.
     </label>
   </div>
   <div class="field-full form-status" role="status" aria-live="polite" data-form-status hidden></div>
@@ -111,19 +109,28 @@ const formEndpoint =
     border: 0;
   }
 
-  .consent-label {
-    display: flex;
+  .consent-field {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
     gap: 0.75rem;
-    align-items: flex-start;
-    color: var(--muted);
-    font-size: 0.92rem;
-    line-height: 1.55;
-    cursor: pointer;
+    align-items: start;
   }
 
-  .consent-label input {
-    margin-top: 0.2rem;
-    flex-shrink: 0;
+  .consent-field input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.15rem;
+    accent-color: var(--accent);
+  }
+
+  .consent-label {
+    color: var(--muted);
+    font-size: 0.94rem;
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: 0;
+    text-transform: none;
+    cursor: pointer;
   }
 
   .form-status {

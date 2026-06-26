@@ -1,8 +1,9 @@
 const ALLOWED_INLINE_TAGS = new Set(["em", "strong", "br", "span"]);
 
 /**
- * Renders trusted editorial markup (e.g. <em>) from controlled content sources.
- * All other tags are escaped before output.
+ * Trusted-content boundary for editorial markup authored in src/data/site.ts
+ * or hardcoded page props. Do not pass user input or CMS content here without
+ * a stronger sanitization policy.
  */
 export function trustedHtml(input: string): string {
   const placeholders: string[] = [];

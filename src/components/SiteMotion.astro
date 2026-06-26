@@ -7,7 +7,7 @@
     root.classList.add("reduced-motion");
   }
 
-  const header = document.querySelector(".site-header");
+  const header = document.querySelector<HTMLElement>(".site-header");
   const headerHeight = header?.offsetHeight ?? 68;
 
   if (header) {

@@ -73,7 +73,7 @@ const { active = "" } = Astro.props;
 <script>
   const toggle = document.querySelector("[data-menu-toggle]");
   const menu = document.querySelector("[data-site-nav]");
-  const dropdowns = document.querySelectorAll("[data-nav-dropdown]");
+  const dropdowns = document.querySelectorAll<HTMLDetailsElement>("[data-nav-dropdown]");
 
   toggle?.addEventListener("click", () => {
     const expanded = toggle.getAttribute("aria-expanded") === "true";

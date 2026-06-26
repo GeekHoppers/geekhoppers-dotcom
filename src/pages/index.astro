@@ -21,19 +21,19 @@ import { getBlogPath, getInspirationPath, inspirations, posts } from "../data/si
 
   <section class="proof-strip proof-strip--dossier">
     <div class="container proof-grid">
-      <div class="proof-item" data-reveal style="--d: 0ms;">
+      <div class="proof-item" data-reveal>
         <strong>01</strong>
         <span>Clarify the brief</span>
       </div>
-      <div class="proof-item" data-reveal style="--d: 70ms;">
+      <div class="proof-item" data-reveal>
         <strong>02</strong>
         <span>Map the architecture</span>
       </div>
-      <div class="proof-item" data-reveal style="--d: 140ms;">
+      <div class="proof-item" data-reveal>
         <strong>03</strong>
         <span>Build the interface</span>
       </div>
-      <div class="proof-item" data-reveal style="--d: 210ms;">
+      <div class="proof-item" data-reveal>
         <strong>04</strong>
         <span>Keep it useful</span>
       </div>
@@ -99,7 +99,7 @@ import { getBlogPath, getInspirationPath, inspirations, posts } from "../data/si
           <Button href="/faq/#aem" variant="secondary" className="btn-ghost-on-dark" showArrow>AEM questions</Button>
         </div>
       </div>
-      <div class="span-6" data-reveal style="--d: 100ms;">
+      <div class="span-6" data-reveal>
         <div class="visual-frame visual-frame--dark">
           <HeroVisual variant="stack" />
         </div>
@@ -115,8 +115,8 @@ import { getBlogPath, getInspirationPath, inspirations, posts } from "../data/si
         description="Concrete build directions that help teams choose the right project shape before a proposal."
       />
       <div class="card-grid">
-        {inspirations.slice(0, 3).map((item, index) => (
-          <a class="article-card card-interactive" href={getInspirationPath(item)} data-reveal style={`--d: ${index * 80}ms`}>
+        {inspirations.slice(0, 3).map((item) => (
+          <a class="article-card card-interactive" href={getInspirationPath(item)} data-reveal>
             <span class="article-meta">{item.type} · {item.category}</span>
             <h3>{item.title}</h3>
             <p>{item.summary}</p>
@@ -137,8 +137,8 @@ import { getBlogPath, getInspirationPath, inspirations, posts } from "../data/si
         description="Short essays on architecture, AI, security, and growth decisions."
       />
       <div class="article-grid">
-        {posts.slice(0, 3).map((post, index) => (
-          <a class="article-card card-interactive" href={getBlogPath(post)} data-reveal style={`--d: ${index * 80}ms`}>
+        {posts.slice(0, 3).map((post) => (
+          <a class="article-card card-interactive" href={getBlogPath(post)} data-reveal>
             <span class="article-meta">{post.category} · {post.readTime}</span>
             <h3>{post.title}</h3>
             <p>{post.description}</p>

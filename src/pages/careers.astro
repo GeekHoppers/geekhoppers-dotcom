@@ -30,14 +30,18 @@ import { careerLanes } from "../data/site";
     />
     <div class="card-grid">
       {careerLanes.map((lane) => (
-        <article class="capability-card">
+        <article class="capability-card career-lane-card">
           <span class="article-meta">Status / Future</span>
           <h3>{lane.title}</h3>
           <p>{lane.summary}</p>
-          <details class="faq-item" style="margin-top: 1rem;">
-            <summary style="font-family: var(--font-body); font-size: .85rem; font-weight: 600;">View lane details</summary>
-            <p>Useful skills: {lane.skills}</p>
-          </details>
+          <div class="lane-skills">
+            <span class="lane-skills__label">Useful skills</span>
+            <ul class="skill-chips">
+              {lane.skills.split(", ").map((skill) => (
+                <li>{skill}</li>
+              ))}
+            </ul>
+          </div>
         </article>
       ))}
     </div>
@@ -52,10 +56,8 @@ import { careerLanes } from "../data/site";
       />
       <div class="card-grid">
         {["Craft over shortcuts", "Clear thinking", "Reliable execution", "Taste and restraint", "Learning in public"].map((value) => (
-          <div class="capability-card" style="background: transparent; border-color: rgba(255,255,255,.16);">
-            <h3 style="color: var(--inverse-ink); font-family: var(--font-body); font-size: 1rem; font-weight: 600;">
-              {value}
-            </h3>
+          <div class="capability-card capability-card--ghost">
+            <h3 class="value-card__title">{value}</h3>
           </div>
         ))}
       </div>
@@ -63,7 +65,7 @@ import { careerLanes } from "../data/site";
   </section>
 
   <section class="section container">
-    <div class="grid-12" style="align-items: center;">
+    <div class="grid-12 grid-align-center">
       <div class="span-7">
         <SectionIntro
           label="Stay visible"
@@ -71,8 +73,8 @@ import { careerLanes } from "../data/site";
           description="Send a concise note with the lane that fits, a link to your best work, and the kind of systems you want to build."
         />
       </div>
-      <div class="span-5">
-        <Button href="mailto:info@geekhoppers.com">Email Your Signal</Button>
+      <div class="span-5 cta-inline">
+        <Button href="/contact/">Send Your Signal</Button>
       </div>
     </div>
   </section>

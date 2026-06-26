@@ -83,7 +83,7 @@ const articleJsonLd = {
     </article>
     <aside class="article-aside">
       <span class="hud-label">Article index</span>
-      <div class="timeline" style="margin-top: 1.25rem;">
+      <div class="timeline timeline--article">
         {post.sections.map((section) => (
           <div class="timeline-item">
             <p class="article-meta">{section.heading}</p>
@@ -111,10 +111,10 @@ const articleJsonLd = {
   </section>
 
   <section class="section split-band">
-    <div class="container grid-12" style="align-items: center;">
+    <div class="container grid-12 grid-align-center">
       <div class="span-7">
         <span class="hud-label">Project context</span>
-        <h2 class="headline" style="margin: 1.2rem 0 1rem;">Have a related system to plan?</h2>
+        <h2 class="headline headline--cta">Have a related system to plan?</h2>
         <p class="subhead">
           Send the rough version. We will map the idea into architecture, content,
           AEM, AI, data, or support lanes before recommending a build path.

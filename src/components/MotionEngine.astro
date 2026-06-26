@@ -106,7 +106,7 @@
       }
       
       if (headline) {
-        const text = new SplitType(headline, { types: 'lines, words, chars' });
+        const text = new SplitType(headline, { types: 'lines,words,chars' });
         if (text.chars && text.chars.length > 0) {
           tl.from(text.chars, {
             y: 40,
