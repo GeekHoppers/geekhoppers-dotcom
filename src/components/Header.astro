@@ -9,7 +9,8 @@ interface Props {
 const { active = "" } = Astro.props;
 ---
 
-<header class="site-header" transition:persist>
+<header class="site-header">
+  <span class="site-progress" aria-hidden="true"></span>
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="Geekhoppers home">
       <img class="brand-logo" src="/gh-logo.png" alt="" width="34" height="34" decoding="async" />

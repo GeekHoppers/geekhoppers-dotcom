@@ -1,6 +1,7 @@
 ---
 import Button from "./Button.astro";
 import HeroVisual from "./HeroVisual.astro";
+import { trustedHtml } from "../utils/trustedHtml";
 
 interface Props {
   label?: string;
@@ -27,16 +28,21 @@ const {
 } = Astro.props;
 ---
 
-<section class="hero">
+<section class="hero hero--page">
   <div class="hero-ambient" aria-hidden="true">
     <div class="hero-grid" aria-hidden="true"></div>
   </div>
   <div class="container">
+    <div class="page-hero__context" aria-hidden="true">
+      <span>{label || "Geekhoppers"}</span>
+      <span>Route / Scope / Release</span>
+      <span>Static-first delivery</span>
+    </div>
     <div class="grid-12 hero-layout">
       <div class="hero-copy" data-entrance>
         {label && <p class="section-label section-label--accent">{label}</p>}
         <h1 class="display">
-          <span class="display-line" set:html={title} />
+          <span class="display-line" set:html={trustedHtml(title)} />
         </h1>
         <p class="subhead" data-entrance style="--delay: 80ms;">{description}</p>
         {(primaryHref || secondaryHref) && (

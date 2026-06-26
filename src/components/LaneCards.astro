@@ -18,9 +18,11 @@ const laneKeys = ["digital", "aem"] as const;
       <h2>{lane.title}</h2>
       <p>{lane.description}</p>
       <ul class="lane-tags">
-        {lane.capabilities.map((capability) => <li>{capability}</li>)}
+        {lane.capabilities.map((capability) => (
+          <li>{capability}</li>
+        ))}
       </ul>
-      <span class="lane-arrow" aria-hidden="true">→</span>
+      <span class="lane-arrow" aria-hidden="true" data-magnetic>→</span>
     </a>
   ))}
 </div>

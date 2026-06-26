@@ -1071,13 +1071,13 @@ export const legalDocs = {
     description:
       "How Geekhoppers handles project inquiries, contact data, files, and communication details shared through the website.",
     canonicalPath: "/privacy/",
-    effectiveDate: "Draft for review",
+    effectiveDate: "June 27, 2026",
     sections: [
       {
         id: "overview",
         title: "Overview",
         body:
-          "This draft explains how Geekhoppers may collect and use information shared through this website and project inquiry channels. It should be reviewed before being used as final legal policy.",
+          "This policy explains how Geekhoppers collects and uses information shared through this website and project inquiry channels.",
       },
       {
         id: "information",
@@ -1122,7 +1122,7 @@ export const legalDocs = {
     description:
       "Website terms for visitors exploring Geekhoppers services, project discussions, and public content.",
     canonicalPath: "/terms/",
-    effectiveDate: "Draft for review",
+    effectiveDate: "June 27, 2026",
     sections: [
       {
         id: "acceptance",

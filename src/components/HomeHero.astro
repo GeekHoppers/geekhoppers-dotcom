@@ -1,6 +1,7 @@
 ---
 import Button from "./Button.astro";
-import HeroVisual from "./HeroVisual.astro";
+import HUDLabel from "./HUDLabel.astro";
+import { trustedHtml } from "../utils/trustedHtml";
 
 interface Props {
   title: string;
@@ -10,42 +11,80 @@ interface Props {
 const { title, description } = Astro.props;
 ---
 
-<section class="hero hero--living" data-living-hero>
-  <div class="hero-ambient" aria-hidden="true">
-    <div class="hero-grid"></div>
-  </div>
-  <div class="container">
-    <div class="grid-12 hero-layout">
-      <div class="hero-copy" data-entrance>
-        <p class="section-label section-label--accent">Engineering studio · Noida</p>
-        <h1 class="display">
-          <span class="display-line" set:html={title} />
+<section class="hero hero--dossier" data-living-hero aria-labelledby="home-hero-title">
+  <div class="container hero-dossier">
+    <div class="hero-dossier__top" aria-label="Studio operating context">
+      <span>Geekhoppers / Noida</span>
+      <span>Web systems · AI workflows · Data products · AEM</span>
+      <span>Static-first / accessible / maintainable</span>
+    </div>
+
+    <div class="hero-dossier__grid">
+      <div class="hero-dossier__copy">
+        <HUDLabel text="Studio protocol" className="hero-hud" />
+        <h1 id="home-hero-title" class="display hero-title">
+          <span class="display-line" set:html={trustedHtml(title)} />
         </h1>
-        <p class="subhead" data-entrance style="--delay: 80ms;">{description}</p>
-
-        <div class="hero-lane-switch" data-entrance style="--delay: 140ms;" role="tablist" aria-label="Engineering lanes">
-          <button class="lane-pill is-active" type="button" role="tab" aria-selected="true" data-lane="digital" data-lane-target="#lanes">
-            Digital Engineering
-          </button>
-          <button class="lane-pill" type="button" role="tab" aria-selected="false" data-lane="aem" data-lane-target="#aem-band">
-            Enterprise AEM
-          </button>
-          <button class="lane-pill" type="button" role="tab" aria-selected="false" data-lane="core" data-lane-target="#process">
-            Build process
-          </button>
-        </div>
-
-        <div class="hero-actions" data-entrance style="--delay: 200ms;">
+        <p class="subhead hero-subhead">{description}</p>
+        <div class="hero-actions hero-btns">
           <Button href="/contact/">Start a project</Button>
           <Button href="/services/" variant="secondary" showArrow>Explore services</Button>
         </div>
       </div>
 
-      <div class="hero-visual" data-entrance style="--delay: 220ms;">
-        <div class="visual-frame visual-frame--living">
-          <HeroVisual variant="routing" interactive />
+      <div class="hero-board" aria-hidden="true">
+        <div class="hero-board__header">
+          <span>Routing table</span>
+          <span>Live lanes</span>
+        </div>
+        <div class="hero-board__surface">
+          <span class="scanline"></span>
+          <div class="route route--brief">
+            <span>Brief</span>
+            <i></i>
+          </div>
+          <div class="route route--digital">
+            <span>Digital engineering</span>
+            <i></i>
+          </div>
+          <div class="route route--aem">
+            <span>Enterprise AEM</span>
+            <i></i>
+          </div>
+          <div class="route route--operate">
+            <span>Operate</span>
+            <i></i>
+          </div>
+          <svg class="route-map-hero" viewBox="0 0 520 360">
+            <path class="route-path route-path--base" d="M62 178 H178 L276 78 H458" />
+            <path class="route-path route-path--base" d="M178 178 L278 284 H458" />
+            <path class="route-path route-path--base" d="M62 178 H178 L292 178 H458" />
+            <path class="route-path route-path--hot route-path--one" d="M62 178 H178 L276 78 H458" />
+            <path class="route-path route-path--hot route-path--two" d="M178 178 L278 284 H458" />
+            <path class="route-path route-path--hot route-path--three" d="M62 178 H178 L292 178 H458" />
+            <circle class="route-node route-node--source" cx="62" cy="178" r="6" />
+            <circle class="route-node route-node--hub" cx="178" cy="178" r="7" />
+            <circle class="route-node" cx="276" cy="78" r="6" />
+            <circle class="route-node" cx="278" cy="284" r="6" />
+            <circle class="route-node" cx="292" cy="178" r="6" />
+            <circle class="route-node route-node--end" cx="458" cy="78" r="6" />
+            <circle class="route-node route-node--end" cx="458" cy="178" r="6" />
+            <circle class="route-node route-node--end" cx="458" cy="284" r="6" />
+          </svg>
+        </div>
+        <div class="hero-board__footer">
+          <span>Inputs clarified</span>
+          <span>Architecture mapped</span>
+          <span>Release path visible</span>
         </div>
       </div>
+    </div>
+
+    <div class="hero-dossier__ledger" aria-label="Build priorities">
+      <span>Semantic HTML</span>
+      <span>Performance budget</span>
+      <span>Authoring model</span>
+      <span>Post-launch support</span>
     </div>
   </div>
 </section>

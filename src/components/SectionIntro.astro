@@ -1,4 +1,6 @@
 ---
+import { trustedHtml } from "../utils/trustedHtml";
+
 interface Props {
   label?: string;
   title: string;
@@ -15,6 +17,6 @@ const { label, title, description, center = false, reveal = false } = Astro.prop
   {...(reveal ? { "data-reveal": true } : {})}
 >
   {label && <p class="section-label">{label}</p>}
-  <h2 class="headline" set:html={title} />
+  <h2 class="headline" set:html={trustedHtml(title)} />
   {description && <p class="subhead">{description}</p>}
 </div>

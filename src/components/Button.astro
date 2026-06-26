@@ -18,17 +18,16 @@ const {
 } = Astro.props;
 
 const baseClass = variant === "secondary" ? "btn btn-secondary" : "btn btn-primary";
-const classList = [baseClass, className, showArrow ? "btn--arrow" : ""].filter(Boolean).join(" ");
-const style = compact ? "min-height: 2.5rem; padding-inline: 1rem; font-size: 0.9rem;" : undefined;
+const classList = [baseClass, compact ? "btn--compact" : "", className, showArrow ? "btn--arrow" : ""].filter(Boolean).join(" ");
 ---
 
 {href ? (
-  <a class={classList} style={style} href={href}>
+  <a class={classList} href={href}>
     <span class="btn-label"><slot /></span>
     {showArrow && <span class="btn-arrow" aria-hidden="true">→</span>}
   </a>
 ) : (
-  <button class={classList} style={style} type={type}>
+  <button class={classList} type={type}>
     <span class="btn-label"><slot /></span>
     {showArrow && <span class="btn-arrow" aria-hidden="true">→</span>}
   </button>

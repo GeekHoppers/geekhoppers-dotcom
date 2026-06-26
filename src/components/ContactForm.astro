@@ -1,9 +1,22 @@
 ---
 import Button from "./Button.astro";
 import { inspirations, services, site } from "../data/site";
+
+const formEndpoint =
+  import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT ?? `https://formsubmit.co/ajax/${site.email}`;
 ---
 
-<form class="form-grid" action={`mailto:${site.email}`} method="post" enctype="text/plain" data-contact-form>
+<form
+  class="form-grid"
+  method="post"
+  action={formEndpoint}
+  data-contact-form
+  novalidate
+>
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="form-honeypot" aria-hidden="true" />
+  <input type="hidden" name="_subject" value="Geekhoppers project inquiry" />
+  <input type="hidden" name="_template" value="table" />
+  <input type="hidden" name="_captcha" value="false" />
   <input type="hidden" name="Source context" data-source-context />
   <div class="field">
     <label for="full-name">Full name</label>
@@ -70,46 +83,150 @@ import { inspirations, services, site } from "../data/site";
       placeholder="Tell us about your objectives, scale, and specific technical requirements..."
     ></textarea>
   </div>
+  <div class="field field-full consent-field">
+    <label class="consent-label" for="privacy-consent">
+      <input id="privacy-consent" name="Privacy consent" type="checkbox" value="Accepted" required data-privacy-consent />
+      <span>
+        I agree that Geekhoppers may use the information I share to respond to this inquiry.
+        See our <a href="/privacy/">privacy policy</a>.
+      </span>
+    </label>
+  </div>
+  <div class="field-full form-status" role="status" aria-live="polite" data-form-status hidden></div>
   <div class="field-full">
-    <Button type="submit">Start the Conversation</Button>
+    <Button type="submit" data-submit-button>Start the Conversation</Button>
   </div>
 </form>
 
+<style>
+  .form-honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .consent-label {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    cursor: pointer;
+  }
+
+  .consent-label input {
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+  }
+
+  .form-status {
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--line);
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+
+  .form-status[data-state="success"] {
+    border-color: oklch(62% 0.14 155);
+    background: oklch(96% 0.03 155);
+    color: oklch(32% 0.08 155);
+  }
+
+  .form-status[data-state="error"] {
+    border-color: oklch(62% 0.18 25);
+    background: oklch(96% 0.03 25);
+    color: oklch(38% 0.12 25);
+  }
+</style>
+
 <script>
-  const form = document.querySelector("[data-contact-form]");
+  const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
   if (form) {
-    const params = new URLSearchParams(window.location.search);
-    const service = params.get("service");
-    const inspiration = params.get("inspiration") || params.get("template");
-    const reference = params.get("reference");
-    const projectType = form.querySelector("[data-project-type]");
-    const inspirationSelect = form.querySelector("[data-inspiration-select]");
-    const referenceInput = form.querySelector("[data-reference-link]");
-    const sourceContext = form.querySelector("[data-source-context]");
-    const brief = form.querySelector("#project-brief");
+  const status = form.querySelector<HTMLElement>("[data-form-status]");
+  const submitButton = form.querySelector<HTMLButtonElement>("[data-submit-button]");
+  const params = new URLSearchParams(window.location.search);
+  const service = params.get("service");
+  const inspiration = params.get("inspiration") || params.get("template");
+  const reference = params.get("reference");
+  const projectType = form.querySelector<HTMLSelectElement>("[data-project-type]");
+  const inspirationSelect = form.querySelector<HTMLSelectElement>("[data-inspiration-select]");
+  const referenceInput = form.querySelector<HTMLInputElement>("[data-reference-link]");
+  const sourceContext = form.querySelector<HTMLInputElement>("[data-source-context]");
+  const brief = form.querySelector<HTMLTextAreaElement>("#project-brief");
 
-    if (service && projectType instanceof HTMLSelectElement) {
-      projectType.value = service;
+  if (service && projectType) projectType.value = service;
+  if (inspiration && inspirationSelect) inspirationSelect.value = inspiration;
+  if (reference && referenceInput) referenceInput.value = reference;
+
+  const context = [service && `service=${service}`, inspiration && `inspiration=${inspiration}`, reference && `reference=${reference}`]
+    .filter(Boolean)
+    .join("; ");
+
+  if (context && sourceContext) sourceContext.value = context;
+  if (context && brief && !brief.value) {
+    brief.placeholder = `Context: ${context}. Tell us what you want to build, improve, migrate, or validate...`;
+  }
+
+  const showStatus = (message: string, state: "success" | "error") => {
+    if (!status) return;
+    status.hidden = false;
+    status.dataset.state = state;
+    status.textContent = message;
+  };
+
+  if (params.get("sent") === "1") {
+    showStatus("Thanks — your inquiry was sent. We will respond within one business day.", "success");
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
     }
 
-    if (inspiration && inspirationSelect instanceof HTMLSelectElement) {
-      inspirationSelect.value = inspiration;
+    const endpoint = form.action;
+    if (!endpoint) {
+      showStatus("The inquiry form is not configured yet. Email info@geekhoppers.com directly.", "error");
+      return;
     }
 
-    if (reference && referenceInput instanceof HTMLInputElement) {
-      referenceInput.value = reference;
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.setAttribute("aria-busy", "true");
     }
 
-    const context = [service && `service=${service}`, inspiration && `inspiration=${inspiration}`, reference && `reference=${reference}`]
-      .filter(Boolean)
-      .join("; ");
+    showStatus("Sending your inquiry...", "success");
 
-    if (context && sourceContext instanceof HTMLInputElement) {
-      sourceContext.value = context;
-    }
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      });
 
-    if (context && brief instanceof HTMLTextAreaElement && !brief.value) {
-      brief.placeholder = `Context: ${context}. Tell us what you want to build, improve, migrate, or validate...`;
+      if (!response.ok) throw new Error("Submission failed");
+
+      form.reset();
+      if (sourceContext) sourceContext.value = context;
+      showStatus("Thanks — your inquiry was sent. We will respond within one business day.", "success");
+      history.replaceState(null, "", `${window.location.pathname}?sent=1#project-inquiry`);
+    } catch {
+      showStatus("We could not send your inquiry. Please try again or email info@geekhoppers.com.", "error");
+    } finally {
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.removeAttribute("aria-busy");
+      }
     }
+  });
   }
 </script>

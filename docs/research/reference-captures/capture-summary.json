@@ -1,0 +1,1869 @@
+[
+  {
+    "site": "sui",
+    "url": "https://www.sui.io/",
+    "suffix": "desktop",
+    "screenshot": "/Users/aditya/code/projects/geekhoppers-web/docs/research/reference-captures/sui-desktop.png",
+    "fullScreenshot": "/Users/aditya/code/projects/geekhoppers-web/docs/research/reference-captures/sui-desktop-full.png",
+    "video": "/Users/aditya/code/projects/geekhoppers-web/docs/research/reference-captures/sui-desktop.mp4",
+    "status": "loaded",
+    "ms": 15285,
+    "metrics": {
+      "url": "https://www.sui.io/",
+      "title": "Sui | The Full Stack for a New Global Economy",
+      "h1": "Build full stack",
+      "bodyFont": "\"TWK Everett\", Arial, sans-serif",
+      "bodyColor": "rgb(108, 117, 132)",
+      "bodyBg": "rgb(0, 0, 0)",
+      "htmlBg": "rgba(0, 0, 0, 0)",
+      "scrollHeight": 14055,
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Build full stack",
+          "font": "\"TWK Everett\", Arial, sans-serif",
+          "size": "176px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H1",
+          "text": "Build full stack",
+          "font": "\"TWK Everett\", Arial, sans-serif",
+          "size": "176px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H3",
+          "text": "Ownable by design",
+          "font": "\"TWK Everett\", Arial, sans-serif",
+          "size": "44px",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "H3",
+          "text": "Verifiable by default",
+          "font": "\"TWK Everett\", Arial, sans-serif",
+          "size": "44px",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "H3",
+          "text": "Business ready",
+          "font": "\"TWK Everett\", Arial, sans-serif",
+          "size": "44px",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "H3",
+          "text": "Composable and scalable",
+          "font": "\"TWK Everett\", Arial, sans-serif",
+          "size": "44px",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "H3",
+          "text": "High-performing without trade-offs",
+          "font": "\"TWK Everett\", Arial, sans-serif",
+          "size": "44px",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "H2",
+          "text": "Innovation, engineered.",
+          "font": "\"TWK Everett\", Arial, sans-serif",
+          "size": "90px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Why builders choose Sui",
+          "font": "\"TWK Everett\", Arial, sans-serif",
+          "size": "60px",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "H2",
+          "text": "How users benefit",
+          "font": "\"TWK Everett\", Arial, sans-serif",
+          "size": "60px",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "H2",
+          "text": "IndustrytransformationpoweredbySui",
+          "font": "\"TWK Everett\", Arial, sans-serif",
+          "size": "16px",
+          "color": "rgb(108, 117, 132)"
+        },
+        {
+          "tag": "H3",
+          "text": "Institutions & Capital Markets",
+          "font": "\"TWK Everett\", Arial, sans-serif",
+          "size": "21.008px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "links": [
+        {
+          "tag": "A",
+          "text": "Gasless Stablecoin Transfers are live on Sui.",
+          "href": "https://blog.sui.io/sui-launches-gasless-stablecoin-transfers/?utm_source=pencil_banner"
+        },
+        {
+          "tag": "A",
+          "text": "Intro to Sui StackModular decentralized infrastructure",
+          "href": "/intro-to-sui"
+        },
+        {
+          "tag": "A",
+          "text": "zkLoginAuthentication with web credentials",
+          "href": "/zklogin"
+        },
+        {
+          "tag": "A",
+          "text": "PasskeyDevice-based authentication",
+          "href": "/passkey"
+        },
+        {
+          "tag": "A",
+          "text": "WalrusTrusted data layer",
+          "href": "https://www.walrus.xyz/"
+        },
+        {
+          "tag": "A",
+          "text": "SealEncryption with access control",
+          "href": "https://seal.mystenlabs.com/"
+        },
+        {
+          "tag": "A",
+          "text": "NautilusVerifiable offchain compute",
+          "href": "/nautilus"
+        },
+        {
+          "tag": "A",
+          "text": "SuiNSOnchain naming & identity",
+          "href": "https://suins.io/"
+        },
+        {
+          "tag": "A",
+          "text": "MoveSecure programming language",
+          "href": "/move"
+        },
+        {
+          "tag": "A",
+          "text": "MysticetiDAG-based consensus for low latency",
+          "href": "/mysticeti"
+        },
+        {
+          "tag": "A",
+          "text": "HashiNative Bitcoin collateralization",
+          "href": "/hashi"
+        },
+        {
+          "tag": "A",
+          "text": "DeepBookProgrammable liquidity layer",
+          "href": "https://deepbook.tech/"
+        },
+        {
+          "tag": "A",
+          "text": "SUI circulationSUI token supply and schedule",
+          "href": "/token-schedule"
+        },
+        {
+          "tag": "A",
+          "text": "SUI deflationLong-term deflationary token design",
+          "href": "/deflation"
+        },
+        {
+          "tag": "A",
+          "text": "Institutions & capital markets",
+          "href": "/institutions-capital-markets"
+        },
+        {
+          "tag": "A",
+          "text": "DeFi",
+          "href": "/defi"
+        },
+        {
+          "tag": "A",
+          "text": "AI",
+          "href": "/ai"
+        },
+        {
+          "tag": "A",
+          "text": "Gaming",
+          "href": "/gaming"
+        },
+        {
+          "tag": "A",
+          "text": "Payments",
+          "href": "/payments"
+        },
+        {
+          "tag": "A",
+          "text": "Privacy",
+          "href": "/privacy"
+        },
+        {
+          "tag": "A",
+          "text": "BTCfi",
+          "href": "/btcfi-bitcoin-defi-on-sui"
+        },
+        {
+          "tag": "A",
+          "text": "SuiPlay",
+          "href": "https://suiplay.sui.io/"
+        },
+        {
+          "tag": "A",
+          "text": "USDC",
+          "href": "/usdc"
+        },
+        {
+          "tag": "A",
+          "text": "Developer hub",
+          "href": "/developers"
+        }
+      ],
+      "videos": [
+        {
+          "autoplay": false,
+          "muted": false,
+          "loop": false,
+          "src": ""
+        },
+        {
+          "autoplay": false,
+          "muted": false,
+          "loop": false,
+          "src": ""
+        }
+      ],
+      "media": [
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/691b669368b8677fe201e79a_logo-sui.svg",
+          "w": 64,
+          "h": 33,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/691ee9b5f7c30ff397d91f36_Group%202147268168.svg",
+          "w": 0,
+          "h": 0,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/6901316af5849175ac89f762_Frame%202147267312%20(1).avif",
+          "w": 400,
+          "h": 12,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/693eb5afbed897e6bc56c943_Google.svg",
+          "w": 98,
+          "h": 32,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/693eb5bae871add4d29d14ac_Sui%20Group%20Holdings.svg",
+          "w": 231,
+          "h": 28,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/693eb5c3ca9dd32186939b48_NAVI.svg",
+          "w": 110,
+          "h": 20,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/6939fc6775f08c4524a9cf00_Xociety.png",
+          "w": 91,
+          "h": 36,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/6939fc67e998a2aa41d208a7_EVE-Frontier-Logo-Transparent-White%201.png",
+          "w": 108,
+          "h": 48,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/6939fc67c8d7f93b5b318267_Franklin%20Templeton.webp",
+          "w": 148,
+          "h": 36,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/693eb5d3caa277b14eb66087_OKX.svg",
+          "w": 86,
+          "h": 24,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/693eb5dca6ce1c2047dd7ec5_Fireblocks.svg",
+          "w": 142,
+          "h": 24,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/693eb5e724bc15ec6f11b849_Claynosaurz.svg",
+          "w": 125,
+          "h": 22,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/693eb5f5cfae390d12ba1dd0_Ethena.svg",
+          "w": 104,
+          "h": 28,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/693eb5afbed897e6bc56c943_Google.svg",
+          "w": 98,
+          "h": 32,
+          "alt": ""
+        }
+      ],
+      "motionCandidates": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "css-embed-animations w-embed"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "icon-x"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "hm_back-icon"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "navbar-dd_icon"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "navbar-dd_icon"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        }
+      ],
+      "colors": [
+        [
+          "rgb(0, 0, 0)",
+          1400
+        ]
+      ]
+    }
+  },
+  {
+    "site": "sui",
+    "url": "https://www.sui.io/",
+    "suffix": "mobile",
+    "screenshot": "/Users/aditya/code/projects/geekhoppers-web/docs/research/reference-captures/sui-mobile.png",
+    "fullScreenshot": "/Users/aditya/code/projects/geekhoppers-web/docs/research/reference-captures/sui-mobile-full.png",
+    "video": "/Users/aditya/code/projects/geekhoppers-web/docs/research/reference-captures/sui-mobile.mp4",
+    "status": "loaded",
+    "ms": 12138,
+    "metrics": {
+      "url": "https://www.sui.io/",
+      "title": "Sui | The Full Stack for a New Global Economy",
+      "h1": "Build full stack",
+      "bodyFont": "\"TWK Everett\", Arial, sans-serif",
+      "bodyColor": "rgb(108, 117, 132)",
+      "bodyBg": "rgb(0, 0, 0)",
+      "htmlBg": "rgba(0, 0, 0, 0)",
+      "scrollHeight": 13235,
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Build full stack",
+          "font": "\"TWK Everett\", Arial, sans-serif",
+          "size": "96.7283px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H1",
+          "text": "Build full stack",
+          "font": "\"TWK Everett\", Arial, sans-serif",
+          "size": "183.04px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H3",
+          "text": "Ownable by design",
+          "font": "\"TWK Everett\", Arial, sans-serif",
+          "size": "21.8483px",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "H3",
+          "text": "Verifiable by default",
+          "font": "\"TWK Everett\", Arial, sans-serif",
+          "size": "21.8483px",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "H3",
+          "text": "Business ready",
+          "font": "\"TWK Everett\", Arial, sans-serif",
+          "size": "21.8483px",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "H3",
+          "text": "Composable and scalable",
+          "font": "\"TWK Everett\", Arial, sans-serif",
+          "size": "21.8483px",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "H3",
+          "text": "High-performing without trade-offs",
+          "font": "\"TWK Everett\", Arial, sans-serif",
+          "size": "21.8483px",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "H2",
+          "text": "Innovation, engineered.",
+          "font": "\"TWK Everett\", Arial, sans-serif",
+          "size": "43.68px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Why builders choose Sui",
+          "font": "\"TWK Everett\", Arial, sans-serif",
+          "size": "37.44px",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "H2",
+          "text": "How users benefit",
+          "font": "\"TWK Everett\", Arial, sans-serif",
+          "size": "37.44px",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "H2",
+          "text": "IndustrytransformationpoweredbySui",
+          "font": "\"TWK Everett\", Arial, sans-serif",
+          "size": "16.64px",
+          "color": "rgb(108, 117, 132)"
+        },
+        {
+          "tag": "H3",
+          "text": "Institutions & Capital Markets",
+          "font": "\"TWK Everett\", Arial, sans-serif",
+          "size": "18.72px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "links": [
+        {
+          "tag": "A",
+          "text": "Gasless Stablecoin Transfers are live on Sui.",
+          "href": "https://blog.sui.io/sui-launches-gasless-stablecoin-transfers/?utm_source=pencil_banner"
+        },
+        {
+          "tag": "A",
+          "text": "Gasless Stablecoin Transfers are live on Sui.",
+          "href": "https://blog.sui.io/sui-launches-gasless-stablecoin-transfers/?utm_source=pencil_banner"
+        },
+        {
+          "tag": "A",
+          "text": "Gasless Stablecoin Transfers are live on Sui.",
+          "href": "https://blog.sui.io/sui-launches-gasless-stablecoin-transfers/?utm_source=pencil_banner"
+        },
+        {
+          "tag": "A",
+          "text": "Gasless Stablecoin Transfers are live on Sui.",
+          "href": "https://blog.sui.io/sui-launches-gasless-stablecoin-transfers/?utm_source=pencil_banner"
+        },
+        {
+          "tag": "A",
+          "text": "Gasless Stablecoin Transfers are live on Sui.",
+          "href": "https://blog.sui.io/sui-launches-gasless-stablecoin-transfers/?utm_source=pencil_banner"
+        },
+        {
+          "tag": "A",
+          "text": "Intro to Sui StackModular decentralized infrastructure",
+          "href": "/intro-to-sui"
+        },
+        {
+          "tag": "A",
+          "text": "zkLoginAuthentication with web credentials",
+          "href": "/zklogin"
+        },
+        {
+          "tag": "A",
+          "text": "PasskeyDevice-based authentication",
+          "href": "/passkey"
+        },
+        {
+          "tag": "A",
+          "text": "WalrusTrusted data layer",
+          "href": "https://www.walrus.xyz/"
+        },
+        {
+          "tag": "A",
+          "text": "SealEncryption with access control",
+          "href": "https://seal.mystenlabs.com/"
+        },
+        {
+          "tag": "A",
+          "text": "NautilusVerifiable offchain compute",
+          "href": "/nautilus"
+        },
+        {
+          "tag": "A",
+          "text": "SuiNSOnchain naming & identity",
+          "href": "https://suins.io/"
+        },
+        {
+          "tag": "A",
+          "text": "MoveSecure programming language",
+          "href": "/move"
+        },
+        {
+          "tag": "A",
+          "text": "MysticetiDAG-based consensus for low latency",
+          "href": "/mysticeti"
+        },
+        {
+          "tag": "A",
+          "text": "HashiNative Bitcoin collateralization",
+          "href": "/hashi"
+        },
+        {
+          "tag": "A",
+          "text": "DeepBookProgrammable liquidity layer",
+          "href": "https://deepbook.tech/"
+        },
+        {
+          "tag": "A",
+          "text": "SUI circulationSUI token supply and schedule",
+          "href": "/token-schedule"
+        },
+        {
+          "tag": "A",
+          "text": "SUI deflationLong-term deflationary token design",
+          "href": "/deflation"
+        },
+        {
+          "tag": "A",
+          "text": "Institutions & capital markets",
+          "href": "/institutions-capital-markets"
+        },
+        {
+          "tag": "A",
+          "text": "DeFi",
+          "href": "/defi"
+        },
+        {
+          "tag": "A",
+          "text": "AI",
+          "href": "/ai"
+        },
+        {
+          "tag": "A",
+          "text": "Gaming",
+          "href": "/gaming"
+        },
+        {
+          "tag": "A",
+          "text": "Payments",
+          "href": "/payments"
+        },
+        {
+          "tag": "A",
+          "text": "Privacy",
+          "href": "/privacy"
+        }
+      ],
+      "videos": [
+        {
+          "autoplay": false,
+          "muted": false,
+          "loop": false,
+          "src": ""
+        },
+        {
+          "autoplay": false,
+          "muted": false,
+          "loop": false,
+          "src": ""
+        }
+      ],
+      "media": [
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/691b669368b8677fe201e79a_logo-sui.svg",
+          "w": 64,
+          "h": 33,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/691ee9b5f7c30ff397d91f36_Group%202147268168.svg",
+          "w": 0,
+          "h": 0,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/6901316af5849175ac89f762_Frame%202147267312%20(1).avif",
+          "w": 400,
+          "h": 12,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/693eb5afbed897e6bc56c943_Google.svg",
+          "w": 98,
+          "h": 32,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/693eb5bae871add4d29d14ac_Sui%20Group%20Holdings.svg",
+          "w": 231,
+          "h": 28,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/693eb5c3ca9dd32186939b48_NAVI.svg",
+          "w": 110,
+          "h": 20,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/6939fc6775f08c4524a9cf00_Xociety.png",
+          "w": 91,
+          "h": 36,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/6939fc67e998a2aa41d208a7_EVE-Frontier-Logo-Transparent-White%201.png",
+          "w": 108,
+          "h": 48,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/6939fc67c8d7f93b5b318267_Franklin%20Templeton.webp",
+          "w": 148,
+          "h": 36,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/693eb5d3caa277b14eb66087_OKX.svg",
+          "w": 86,
+          "h": 24,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/693eb5dca6ce1c2047dd7ec5_Fireblocks.svg",
+          "w": 142,
+          "h": 24,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/693eb5e724bc15ec6f11b849_Claynosaurz.svg",
+          "w": 125,
+          "h": 22,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/693eb5f5cfae390d12ba1dd0_Ethena.svg",
+          "w": 104,
+          "h": 28,
+          "alt": ""
+        },
+        {
+          "src": "https://cdn.prod.website-files.com/68e8e0120513ba12c5cd12e0/693eb5afbed897e6bc56c943_Google.svg",
+          "w": 98,
+          "h": 32,
+          "alt": ""
+        }
+      ],
+      "motionCandidates": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "css-embed-animations w-embed"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "icon-x"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "hm_back-icon"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "navbar-dd_icon"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "navbar-dd_icon"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "object-cover"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        }
+      ],
+      "colors": [
+        [
+          "rgb(255, 255, 255)",
+          1144
+        ],
+        [
+          "rgb(0, 0, 0)",
+          153
+        ],
+        [
+          "rgb(108, 117, 132)",
+          42
+        ],
+        [
+          "rgb(34, 37, 41)",
+          35
+        ],
+        [
+          "rgb(137, 145, 159)",
+          26
+        ],
+        [
+          "rgb(161, 167, 178)",
+          22
+        ],
+        [
+          "rgb(255, 255, 255) rgb(255, 255, 255) rgb(255, 255, 255) rgb(52, 57, 64)",
+          8
+        ],
+        [
+          "rgb(19, 21, 24)",
+          6
+        ],
+        [
+          "rgb(51, 51, 51)",
+          4
+        ],
+        [
+          "rgb(41, 141, 255)",
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "site": "obys-experiment",
+    "url": "https://experiment.obys.agency/",
+    "suffix": "desktop",
+    "screenshot": "/Users/aditya/code/projects/geekhoppers-web/docs/research/reference-captures/obys-experiment-desktop.png",
+    "fullScreenshot": "/Users/aditya/code/projects/geekhoppers-web/docs/research/reference-captures/obys-experiment-desktop-full.png",
+    "video": "/Users/aditya/code/projects/geekhoppers-web/docs/research/reference-captures/obys-experiment-desktop.mp4",
+    "status": "loaded",
+    "ms": 20819,
+    "metrics": {
+      "url": "https://experiment.obys.agency/",
+      "title": "Obys® Experiment Space — Unpublished Works & Experiments",
+      "h1": "",
+      "bodyFont": "Times",
+      "bodyColor": "rgb(51, 51, 51)",
+      "bodyBg": "rgb(255, 255, 255)",
+      "htmlBg": "rgba(0, 0, 0, 0)",
+      "scrollHeight": 1000,
+      "headings": [],
+      "links": [
+        {
+          "tag": "A",
+          "text": "Space",
+          "href": "/"
+        },
+        {
+          "tag": "A",
+          "text": "About",
+          "href": "/about"
+        },
+        {
+          "tag": "A",
+          "text": "Contact",
+          "href": "#"
+        }
+      ],
+      "videos": [],
+      "media": [
+        {
+          "src": "https://cdn.prod.website-files.com/6a144ba0b441780cf00851e8/6a144ba0b441780cf00851ea_Obys%20Logo.svg",
+          "w": 251,
+          "h": 68,
+          "alt": ""
+        },
+        {
+          "src": "https://d3e54v103j8qbb.cloudfront.net/img/webflow-badge-icon-d2.89e12c322e.svg",
+          "w": 26,
+          "h": 16,
+          "alt": ""
+        },
+        {
+          "src": "https://d3e54v103j8qbb.cloudfront.net/img/webflow-badge-text-d2.c82cec3b78.svg",
+          "w": 118,
+          "h": 12,
+          "alt": "Made in Webflow"
+        }
+      ],
+      "motionCandidates": [
+        {
+          "tag": "CANVAS",
+          "id": "",
+          "className": ""
+        }
+      ],
+      "colors": [
+        [
+          "rgb(51, 51, 51)",
+          106
+        ],
+        [
+          "rgb(0, 0, 0)",
+          85
+        ],
+        [
+          "rgb(255, 255, 255)",
+          26
+        ],
+        [
+          "rgb(170, 173, 176)",
+          6
+        ],
+        [
+          "rgba(0, 0, 0, 0.2)",
+          5
+        ],
+        [
+          "rgba(255, 255, 255, 0)",
+          1
+        ],
+        [
+          "rgba(255, 255, 255, 0.3)",
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "site": "everswap",
+    "url": "https://everswap.com/",
+    "suffix": "desktop",
+    "screenshot": "/Users/aditya/code/projects/geekhoppers-web/docs/research/reference-captures/everswap-desktop.png",
+    "fullScreenshot": "/Users/aditya/code/projects/geekhoppers-web/docs/research/reference-captures/everswap-desktop-full.png",
+    "video": "/Users/aditya/code/projects/geekhoppers-web/docs/research/reference-captures/everswap-desktop.mp4",
+    "status": "loaded",
+    "ms": 26520,
+    "metrics": {
+      "url": "https://everswap.com/",
+      "title": "EverSwap - Trade, Lend, Borrow.",
+      "h1": "EverSwap",
+      "bodyFont": "Times",
+      "bodyColor": "rgb(251, 255, 244)",
+      "bodyBg": "rgba(0, 0, 0, 0)",
+      "htmlBg": "rgba(0, 0, 0, 0)",
+      "scrollHeight": 1000,
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "EverSwap",
+          "font": "\"Feature Display\"",
+          "size": "188.889px",
+          "color": "rgb(251, 255, 244)"
+        },
+        {
+          "tag": "H2",
+          "text": "One Pool",
+          "font": "\"Feature Display\"",
+          "size": "103.889px",
+          "color": "rgb(251, 255, 244)"
+        },
+        {
+          "tag": "H2",
+          "text": "Flows",
+          "font": "\"Feature Display\"",
+          "size": "103.889px",
+          "color": "rgb(251, 255, 244)"
+        },
+        {
+          "tag": "H3",
+          "text": "LPs",
+          "font": "\"Feature Display\"",
+          "size": "75.5556px",
+          "color": "rgb(251, 255, 244)"
+        },
+        {
+          "tag": "H3",
+          "text": "Borrowers",
+          "font": "\"Feature Display\"",
+          "size": "75.5556px",
+          "color": "rgb(251, 255, 244)"
+        },
+        {
+          "tag": "H3",
+          "text": "Traders",
+          "font": "\"Feature Display\"",
+          "size": "75.5556px",
+          "color": "rgb(251, 255, 244)"
+        },
+        {
+          "tag": "H3",
+          "text": "ReDeFined",
+          "font": "\"Feature Display\"",
+          "size": "75.5556px",
+          "color": "rgb(251, 255, 244)"
+        },
+        {
+          "tag": "H2",
+          "text": "One Pool Every Function",
+          "font": "\"Feature Display\"",
+          "size": "103.889px",
+          "color": "rgb(251, 255, 244)"
+        },
+        {
+          "tag": "H3",
+          "text": "Climb with EverSwap",
+          "font": "\"Feature Display\"",
+          "size": "75.5556px",
+          "color": "rgb(251, 255, 244)"
+        }
+      ],
+      "links": [
+        {
+          "tag": "A",
+          "text": "Launch App Coming soon",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "Launch App Coming soon",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "Launch App Coming soon",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "Telegram",
+          "href": "https://t.me/EverSwap"
+        },
+        {
+          "tag": "A",
+          "text": "Twitter (X)",
+          "href": "https://x.com/EverSwapX"
+        }
+      ],
+      "videos": [],
+      "media": [],
+      "motionCandidates": [
+        {
+          "tag": "CANVAS",
+          "id": "canvas",
+          "className": ""
+        },
+        {
+          "tag": "CANVAS",
+          "id": "transition-canvas",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "CANVAS",
+          "id": "home-everblade__logo-canvas",
+          "className": ""
+        },
+        {
+          "tag": "CANVAS",
+          "id": "home-evernet__logo-canvas",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "CANVAS",
+          "id": "home-relayers__logo-canvas",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "CANVAS",
+          "id": "preloader-canvas",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        }
+      ],
+      "colors": [
+        [
+          "rgb(251, 255, 244)",
+          561
+        ],
+        [
+          "rgb(0, 0, 238)",
+          154
+        ],
+        [
+          "rgb(32, 55, 39)",
+          31
+        ],
+        [
+          "rgb(255, 255, 255)",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "site": "digitalists",
+    "url": "https://digitalists.at/",
+    "suffix": "desktop",
+    "screenshot": "/Users/aditya/code/projects/geekhoppers-web/docs/research/reference-captures/digitalists-desktop.png",
+    "fullScreenshot": "/Users/aditya/code/projects/geekhoppers-web/docs/research/reference-captures/digitalists-desktop-full.png",
+    "video": "/Users/aditya/code/projects/geekhoppers-web/docs/research/reference-captures/digitalists-desktop.mp4",
+    "status": "loaded",
+    "ms": 15402,
+    "metrics": {
+      "url": "https://digitalists.at/",
+      "title": "digitalists | WordPress Agentur & Webdesign Wien, NÖ & Burgenland",
+      "h1": "Agentur",
+      "bodyFont": "\"PP Neue Montreal\"",
+      "bodyColor": "rgb(0, 0, 0)",
+      "bodyBg": "rgb(241, 229, 0)",
+      "htmlBg": "rgba(0, 0, 0, 0)",
+      "scrollHeight": 10011,
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Agentur",
+          "font": "\"PP Neue Montreal\"",
+          "size": "64.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Leistungen",
+          "font": "\"PP Fraktion Mono\"",
+          "size": "13px",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "H2",
+          "text": "Branding & Design",
+          "font": "wasted",
+          "size": "17.28px",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "H2",
+          "text": "Websites & E-Commerce",
+          "font": "wasted",
+          "size": "17.28px",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "H2",
+          "text": "Online Marketing",
+          "font": "wasted",
+          "size": "17.28px",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "H2",
+          "text": "Plattformen & Entwicklung",
+          "font": "wasted",
+          "size": "17.28px",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "H2",
+          "text": "KI & Automatisierung",
+          "font": "wasted",
+          "size": "17.28px",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "H2",
+          "text": "Strategie & Betreuung",
+          "font": "wasted",
+          "size": "17.28px",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "H2",
+          "text": "Tracking & Analyse",
+          "font": "wasted",
+          "size": "17.28px",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "H2",
+          "text": "Print",
+          "font": "wasted",
+          "size": "17.28px",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "H2",
+          "text": "Let’s worktogether!",
+          "font": "\"PP Neue Montreal\"",
+          "size": "36px",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "tag": "H3",
+          "text": "Schreibe uns eine Nachricht",
+          "font": "\"PP Neue Montreal\"",
+          "size": "25.2px",
+          "color": "rgb(230, 228, 199)"
+        }
+      ],
+      "links": [
+        {
+          "tag": "BUTTON",
+          "text": "Zum Inhalt springen (Strg+0)",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "Home",
+          "href": "https://digitalists.at"
+        },
+        {
+          "tag": "A",
+          "text": "Lösungen",
+          "href": "https://digitalists.at/loesungen/"
+        },
+        {
+          "tag": "A",
+          "text": "Website modernisieren",
+          "href": "https://digitalists.at/loesungen/website-relaunch/"
+        },
+        {
+          "tag": "A",
+          "text": "Onlineshop optimieren",
+          "href": "https://digitalists.at/loesungen/onlineshop-optimieren/"
+        },
+        {
+          "tag": "A",
+          "text": "Mehr Anfragen & Leads generieren",
+          "href": "https://digitalists.at/loesungen/mehr-anfragen-leads-generieren/"
+        },
+        {
+          "tag": "A",
+          "text": "Online Rechtssicher werden",
+          "href": "https://digitalists.at/loesungen/online-rechtssicher-werden-dsgvo-barrierefreiheit/"
+        },
+        {
+          "tag": "A",
+          "text": "Marketing-Ergebnisse messbar machen",
+          "href": "https://digitalists.at/loesungen/marketing-ergebnisse-messbar-machen/"
+        },
+        {
+          "tag": "A",
+          "text": "Online sichtbar werden",
+          "href": "https://digitalists.at/loesungen/online-sichtbar-werden/"
+        },
+        {
+          "tag": "A",
+          "text": "Marke aufbauen",
+          "href": "https://digitalists.at/loesungen/marke-aufbauen/"
+        },
+        {
+          "tag": "A",
+          "text": "KI für Unternehmen",
+          "href": "https://digitalists.at/loesungen/ki-fuer-unternehmen/"
+        },
+        {
+          "tag": "A",
+          "text": "Website Relaunch für e-dialog",
+          "href": "https://digitalists.at/referenzen/website-relaunch-fuer-e-dialog/"
+        },
+        {
+          "tag": "A",
+          "text": "Online Erbrechner für UNICEF",
+          "href": "https://digitalists.at/referenzen/online-erbrechner-von-unicef/"
+        },
+        {
+          "tag": "A",
+          "text": "AK OÖ Fair Fashion Blog",
+          "href": "https://digitalists.at/referenzen/fair-fashion-blog-fuer-die-ak-oeoe/"
+        },
+        {
+          "tag": "A",
+          "text": "Marken Webseite für Stolichnaya",
+          "href": "https://digitalists.at/referenzen/marken-webseite-von-stolichnaya/"
+        },
+        {
+          "tag": "A",
+          "text": "+43 660 499 63 40",
+          "href": "tel:00436604996340"
+        },
+        {
+          "tag": "A",
+          "text": "Über uns",
+          "href": "/ueber-uns"
+        },
+        {
+          "tag": "A",
+          "text": "Blog",
+          "href": "/blog"
+        },
+        {
+          "tag": "A",
+          "text": "FAQs",
+          "href": "/faq"
+        },
+        {
+          "tag": "A",
+          "text": "Leistungen",
+          "href": "https://digitalists.at/leistungen/"
+        },
+        {
+          "tag": "A",
+          "text": "Branding & Design",
+          "href": "https://digitalists.at/leistungen/branding-design/"
+        },
+        {
+          "tag": "A",
+          "text": "Websites & E-Commerce",
+          "href": "https://digitalists.at/leistungen/websites-e-commerce/"
+        },
+        {
+          "tag": "A",
+          "text": "Online Marketing",
+          "href": "https://digitalists.at/leistungen/online-marketing/"
+        },
+        {
+          "tag": "A",
+          "text": "Plattformen & Entwicklung",
+          "href": "https://digitalists.at/leistungen/plattformen-entwicklung/"
+        }
+      ],
+      "videos": [],
+      "media": [
+        {
+          "src": "data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAACADs=",
+          "w": 1,
+          "h": 1,
+          "alt": ""
+        },
+        {
+          "src": "https://digitalists.at/wp-content/uploads/2026/05/website-modernisieren.avif",
+          "w": 86,
+          "h": 50,
+          "alt": ""
+        },
+        {
+          "src": "https://digitalists.at/wp-content/uploads/2026/05/Onlineshop-optimieren.avif",
+          "w": 86,
+          "h": 50,
+          "alt": ""
+        },
+        {
+          "src": "https://digitalists.at/wp-content/uploads/2026/05/mehr-anfragen-und-leads.avif",
+          "w": 86,
+          "h": 50,
+          "alt": ""
+        },
+        {
+          "src": "https://digitalists.at/wp-content/uploads/2026/05/online-rechtssicher-werden.avif",
+          "w": 86,
+          "h": 50,
+          "alt": ""
+        },
+        {
+          "src": "https://digitalists.at/wp-content/uploads/2026/05/marketing-ergebnisse-messbar-machen.avif",
+          "w": 86,
+          "h": 50,
+          "alt": ""
+        },
+        {
+          "src": "https://digitalists.at/wp-content/uploads/2026/05/online-sichtbar-werden.avif",
+          "w": 86,
+          "h": 50,
+          "alt": ""
+        },
+        {
+          "src": "https://digitalists.at/wp-content/uploads/2026/05/marke-aufbauen.avif",
+          "w": 86,
+          "h": 50,
+          "alt": ""
+        },
+        {
+          "src": "https://digitalists.at/wp-content/uploads/2026/05/KI.avif",
+          "w": 86,
+          "h": 50,
+          "alt": ""
+        },
+        {
+          "src": "https://digitalists.at/wp-content/uploads/2026/05/branding-und-design-digitalists.avif",
+          "w": 86,
+          "h": 50,
+          "alt": ""
+        },
+        {
+          "src": "https://digitalists.at/wp-content/uploads/2026/05/websites-und-ecommerce-digitalists.avif",
+          "w": 86,
+          "h": 50,
+          "alt": ""
+        },
+        {
+          "src": "https://digitalists.at/wp-content/uploads/2026/05/online-marketing-digitalists.avif",
+          "w": 86,
+          "h": 50,
+          "alt": ""
+        },
+        {
+          "src": "https://digitalists.at/wp-content/uploads/2026/05/plattformen-und-entwicklung-digitalists.avif",
+          "w": 86,
+          "h": 50,
+          "alt": ""
+        },
+        {
+          "src": "https://digitalists.at/wp-content/uploads/2026/05/ki-automatisierung-digitalists.avif",
+          "w": 86,
+          "h": 50,
+          "alt": ""
+        }
+      ],
+      "motionCandidates": [
+        {
+          "tag": "svg",
+          "id": "__SVG_SPRITE_NODE__",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "hero-header__bg animated-img"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "hero-header__progress"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "services-stacked__code"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "services-stacked__img animated-img"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "services-stacked__img animated-img"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "services-stacked__img animated-img"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "services-stacked__img animated-img"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "services-stacked__img animated-img"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "services-stacked__img animated-img"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "services-stacked__img animated-img"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "services-stacked__img animated-img"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": "services-stacked__progress"
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        },
+        {
+          "tag": "svg",
+          "id": "",
+          "className": ""
+        }
+      ],
+      "colors": [
+        [
+          "rgb(0, 0, 0)",
+          1273
+        ],
+        [
+          "rgb(255, 255, 255)",
+          92
+        ],
+        [
+          "rgb(241, 229, 0)",
+          37
+        ],
+        [
+          "rgb(217, 217, 217) rgb(0, 0, 0)",
+          16
+        ],
+        [
+          "rgb(0, 0, 0) rgb(0, 0, 0) color(srgb 0.850588 0.808235 0)",
+          5
+        ],
+        [
+          "rgb(240, 240, 240)",
+          2
+        ],
+        [
+          "rgba(229, 231, 235, 0.5)",
+          2
+        ],
+        [
+          "rgb(0, 0, 0) rgb(0, 0, 0) rgb(217, 217, 217)",
+          2
+        ],
+        [
+          "rgb(255, 92, 2)",
+          1
+        ],
+        [
+          "rgb(6, 255, 10)",
+          1
+        ],
+        [
+          "rgb(0, 245, 255)",
+          1
+        ],
+        [
+          "rgb(19, 7, 255)",
+          1
+        ],
+        [
+          "rgb(203, 0, 254)",
+          1
+        ],
+        [
+          "rgb(255, 2, 79)",
+          1
+        ],
+        [
+          "color(srgb 0.850588 0.808235 0) rgb(0, 0, 0) rgb(0, 0, 0)",
+          1
+        ]
+      ]
+    }
+  }
+]
