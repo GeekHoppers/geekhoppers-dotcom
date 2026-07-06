@@ -1,16 +1,43 @@
 ---
+import { dashboardSignals, type DashboardCell } from "../data/site";
+
 interface Props {
   variant?: "routing" | "dashboard" | "stack" | "inquiry" | "journal" | "image" | "none";
   label?: string;
   interactive?: boolean;
+  signalIndex?: number;
+  maxBars?: number;
 }
 
-const { variant = "routing", label, interactive = false } = Astro.props;
+const {
+  variant = "routing",
+  label,
+  interactive = false,
+  signalIndex = 1,
+  maxBars = dashboardSignals.length,
+} = Astro.props;
+
+const activeIndex = Math.min(Math.max(signalIndex, 0), dashboardSignals.length - 1);
+const chartSignals = dashboardSignals.slice(0, maxBars);
+const defaultSignal = dashboardSignals[activeIndex]!;
+const defaultCells: DashboardCell[] = defaultSignal.cells;
 ---
 
 {variant === "routing" && (
-  <div class="visual-panel visual-routing" data-routing-visual={interactive ? true : undefined} aria-hidden="true">
+  <div
+    class="visual-panel visual-routing"
+    data-routing-visual={interactive ? "" : undefined}
+    data-lane-active={interactive ? "digital" : undefined}
+    aria-hidden={interactive ? undefined : "true"}
+  >
     {label && <span class="visual-tag">{label}</span>}
+    {interactive && (
+      <div class="routing-lane-tabs" role="tablist" aria-label="Routing lanes">
+        <button type="button" class="routing-lane-tab is-active" data-routing-lane="digital" role="tab" aria-selected="true">Digital</button>
+        <button type="button" class="routing-lane-tab" data-routing-lane="aem" role="tab" aria-selected="false">AEM</button>
+        <button type="button" class="routing-lane-tab" data-routing-lane="core" role="tab" aria-selected="false">Core</button>
+      </div>
+    )}
     <svg viewBox="0 0 420 420" role="img" aria-label="">
       <path class="trace ghost" d="M42 210 H142 L242 102 H374" />
       <path class="trace ghost" d="M142 210 L242 318 H374" />
@@ -32,50 +59,95 @@ const { variant = "routing", label, interactive = false } = Astro.props;
 )}
 
 {variant === "dashboard" && (
-  <div class="visual-panel visual-dashboard" aria-hidden="true">
+  <div
+    class="visual-panel visual-dashboard"
+    data-dashboard-interactive
+    data-active-index={activeIndex}
+    aria-hidden="true"
+  >
     {label && <span class="visual-tag">{label}</span>}
     <div class="mini-toolbar">
       <span></span>
       <span></span>
       <span></span>
     </div>
-    <div class="mini-chart">
-      {[38, 66, 52, 78, 62, 86, 70, 92].map((height, index) => (
-        <i style={`--bar: ${height}%; --delay: ${index * 70}ms;`}></i>
+    <div class="dashboard-readout" data-dashboard-readout>
+      <div class="dashboard-readout__copy">
+        <span class="dashboard-readout__label" data-readout-label>{defaultSignal.label}</span>
+        <div class="dashboard-readout__values">
+          <strong data-readout-value>{defaultSignal.value}</strong>
+          <span class:list={["dashboard-readout__delta", `is-${defaultSignal.trend}`]} data-readout-delta>{defaultSignal.delta}</span>
+        </div>
+      </div>
+      <svg class="dashboard-sparkline" data-dashboard-sparkline viewBox="0 0 120 28" aria-hidden="true">
+        <path data-sparkline-path d={defaultSignal.sparkline} />
+        <circle class="dashboard-sparkline__dot" data-sparkline-dot cx="120" cy="6" r="2.5" />
+      </svg>
+    </div>
+    <div class="mini-chart" role="group" aria-label="Metric bars — click to drill down">
+      {chartSignals.map((signal, index) => (
+        <button
+          type="button"
+          class:list={["mini-chart__bar", { "is-active": index === activeIndex }]}
+          data-dashboard-bar
+          data-signal-index={index}
+          data-label={signal.label}
+          data-value={signal.value}
+          data-delta={signal.delta}
+          data-trend={signal.trend}
+          data-sparkline={signal.sparkline}
+          data-cells={JSON.stringify(signal.cells)}
+          aria-pressed={index === activeIndex ? "true" : "false"}
+          aria-label={`Drill into ${signal.label}`}
+        >
+          <i style={`--bar: ${signal.height}%; --delay: ${index * 70}ms;`}></i>
+        </button>
       ))}
     </div>
-    <div class="mini-grid">
-      <span>conversion_path</span>
-      <span>risk_cluster</span>
-      <span>authoring_flow</span>
-      <span>release_signal</span>
+    <div class="mini-grid" data-dashboard-grid>
+      {defaultCells.map((cell) => (
+        <div class="mini-grid__cell" data-status={cell.status}>
+          <span class="mini-grid__status" aria-hidden="true"></span>
+          <span class="mini-grid__label">{cell.label}</span>
+          <strong class="mini-grid__value">{cell.value}</strong>
+        </div>
+      ))}
     </div>
   </div>
 )}
 
 {variant === "stack" && (
-  <div class="visual-panel visual-stack" aria-hidden="true">
+  <div class="visual-panel visual-routing visual-stack" data-routing-visual aria-hidden="true">
     {label && <span class="visual-tag">{label}</span>}
-    {["DISCOVERY", "ARCHITECTURE", "BUILD", "QA", "LAUNCH"].map((item, index) => (
-      <div class="stack-row" style={`--delay: ${index * 80}ms;`}>
-        <span>{item}</span>
-        <i></i>
-      </div>
-    ))}
+    <svg viewBox="0 0 420 420" role="img" aria-label="">
+      <path class="trace ghost" d="M42 210 H142 L242 102 H374" />
+      <path class="trace ghost" d="M142 210 L242 318 H374" />
+      <path class="trace live one" d="M42 210 H142 L242 102 H374" />
+      <path class="trace live two" d="M142 210 L242 318 H374" />
+      <circle class="node source" cx="42" cy="210" r="5" />
+      <circle class="node active hub" cx="142" cy="210" r="6" />
+      <circle class="node endpoint" cx="242" cy="102" r="5" />
+      <circle class="node endpoint" cx="242" cy="318" r="5" />
+      <text class="route-label" x="262" y="91">Discovery</text>
+      <text class="route-label" x="262" y="307">Launch</text>
+      <text class="route-label" x="48" y="198">Brief</text>
+    </svg>
+    <span class="visual-caption">Clarify → build → operate</span>
   </div>
 )}
 
 {variant === "journal" && (
   <div class="visual-panel visual-journal" aria-hidden="true">
     {label && <span class="visual-tag">{label}</span>}
-    <div class="journal-page">
-      <i></i>
-      <i></i>
-      <i></i>
-      <strong></strong>
-      <i></i>
-      <i></i>
-      <i></i>
+    <div class="journal-page journal-page--filled">
+      <p class="journal-page__title">Proof checklist</p>
+      <ul class="journal-page__list">
+        <li>Named client or category approved</li>
+        <li>Quote verified with source</li>
+        <li>Metrics tied to delivery scope</li>
+        <li>No placeholder praise published</li>
+      </ul>
+      <p class="journal-page__note">We publish proof only when it can be verified.</p>
     </div>
   </div>
 )}
@@ -83,17 +155,40 @@ const { variant = "routing", label, interactive = false } = Astro.props;
 {variant === "inquiry" && (
   <div class="visual-panel visual-inquiry" aria-hidden="true">
     {label && <span class="visual-tag">{label}</span>}
-    <div class="inquiry-card">
-      <span>Project brief</span>
-      <i></i>
-      <i></i>
-      <i></i>
+    <div class="inquiry-mockup">
+      <div class="inquiry-mockup__header">
+        <span>Project brief</span>
+        <span class="inquiry-mockup__step">Step 2 of 3</span>
+      </div>
+      <div class="inquiry-mockup__progress" aria-hidden="true">
+        <span class="is-done"></span>
+        <span class="is-active"></span>
+        <span></span>
+      </div>
+      <div class="inquiry-mockup__fields">
+        <label>
+          <span>Outcome</span>
+          <i>What should be easier after launch?</i>
+        </label>
+        <label>
+          <span>Timeline</span>
+          <i>Target window and constraints</i>
+        </label>
+        <label>
+          <span>Artifacts</span>
+          <i>Designs, docs, or existing systems</i>
+        </label>
+      </div>
+      <div class="inquiry-mockup__footer">
+        <span class="inquiry-mockup__status">Ready to send</span>
+        <span class="inquiry-mockup__send">Send brief →</span>
+      </div>
     </div>
-    <div class="inquiry-path">
-      <b></b>
-      <b></b>
-      <b></b>
-    </div>
+    <ol class="inquiry-path inquiry-path--filled">
+      <li>Review within 24 business hours</li>
+      <li>Clarify lane: digital or AEM</li>
+      <li>Propose next-step scope call</li>
+    </ol>
   </div>
 )}
 

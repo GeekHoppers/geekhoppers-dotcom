@@ -1,0 +1,97 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../../components/Button.astro";
+import PageHero from "../../components/PageHero.astro";
+import SectionIntro from "../../components/SectionIntro.astro";
+import { getInspirationPath, getWorkPath, inspirations, workProjects } from "../../data/site";
+---
+
+<BaseLayout
+  title="Lab Work & Delivery Patterns"
+  description="Geek Hoppers lab explorations and delivery patterns across websites, web applications, AI workflows, data systems, and Adobe Experience Manager programs."
+  active="work"
+  noindex
+>
+  <PageHero
+    label="Work"
+    title="Lab directions and delivery patterns from real engineering work."
+    description="This is not a fake portfolio. Lab pages show interface explorations we have built. Delivery patterns describe the kinds of systems we ship — without invented client names or unsupported metrics."
+    primaryHref="/contact/"
+    primaryLabel="Discuss a Project"
+    secondaryHref="/contact/"
+    secondaryLabel="Start a project"
+    visual="dashboard"
+  />
+
+  <section class="section-tight container">
+    <div class="notice-row" data-reveal-group>
+      <span>{workProjects.length} work entries</span>
+      <span>Lab + delivery patterns</span>
+      <span>No invented case studies</span>
+    </div>
+  </section>
+
+  <section class="section container">
+    <SectionIntro
+      reveal
+      label="Work index"
+      title="What we have built and how we deliver."
+      description="Open a lab page for a concrete interface exploration, or follow a delivery pattern to the service lane that matches your project."
+    />
+    <div class="card-grid" data-reveal-group>
+      {workProjects.map((project) => (
+        <a class="article-card card-interactive" href={getWorkPath(project)} data-cursor-label="View →">
+          <span class="article-meta">{project.type} / {project.category}</span>
+          <h2>{project.title}</h2>
+          <p>{project.summary}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section container">
+    <SectionIntro
+      reveal
+      label="Lab detail"
+      title="QuantPulse — SaaS analytics dashboard."
+      description="The clearest lab example on the site: a full dashboard direction with hierarchy, signal panels, and production-minded interaction notes."
+    />
+    <div class="card-grid" data-reveal-group>
+      <a class="article-card card-interactive" href="/work/saas-analytics-dashboard/" data-cursor-label="View →">
+        <span class="article-meta">Lab / SaaS</span>
+        <h3>QuantPulse Analytics</h3>
+        <p>Dense but calm dashboard interface for teams that need signal over decoration.</p>
+      </a>
+      {workProjects[0].outcomes.map((outcome) => (
+        <div class="capability-card card-interactive" data-cursor-label="Detail">
+          <h3>{outcome}</h3>
+          <p>Explored in the QuantPulse lab direction and carried into production dashboard builds.</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section split-band">
+    <div class="container grid-12" style="align-items: center;">
+      <div class="span-6" data-reveal="left">
+        <p class="section-label section-label--light">Not the same as inspirations</p>
+        <h2 class="headline" style="margin: 1.2rem 0 1rem;">Work is what we ship. Inspirations are where to start a conversation.</h2>
+        <p class="subhead">
+          Inspirations are labeled reference directions — concepts and service shapes, not claims about clients.
+          Use them when you need a starting point before scoping a build.
+        </p>
+        <div class="hero-actions" style="margin-top: 1.5rem;">
+          <Button href="/inspirations/" variant="secondary" className="btn-on-dark" showArrow>View inspirations</Button>
+        </div>
+      </div>
+      <div class="span-6 card-grid" data-reveal-group>
+        {inspirations.slice(0, 4).map((item) => (
+          <a class="article-card card-interactive" href={getInspirationPath(item)} data-cursor-label="View →" style="background: transparent; border-color: rgba(255,255,255,.16);">
+            <span class="article-meta">{item.type} / {item.category}</span>
+            <h3 style="color: var(--inverse-ink);">{item.title}</h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

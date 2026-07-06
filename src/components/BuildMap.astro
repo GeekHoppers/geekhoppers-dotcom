@@ -27,13 +27,13 @@ const chapters = [
 ---
 
 <section class="build-map section" id="process" aria-label="How we build">
-  <div class="container build-map-head" data-reveal>
+  <div class="container build-map-head" data-gsap-handled>
     <p class="section-label section-label--accent">Build map</p>
     <h2 class="headline">From rough idea to running system.</h2>
     <p class="subhead">Five connected phases. One engineering standard across digital products and AEM programs.</p>
   </div>
 
-  <div class="container build-map-stack" data-reveal-group>
+  <div class="container build-map-stack" data-gsap-handled>
     {chapters.map((chapter) => (
       <article class="build-map-card" style={`--i: ${chapter.label}`}>
         <span class="build-map-card__index">{chapter.label}</span>

@@ -7,18 +7,19 @@ import { proofNotes } from "../data/site";
 ---
 
 <BaseLayout
-  title="Client Notes"
-  description="Geekhoppers client notes and project proof page, prepared without invented testimonials or unsupported metrics."
+  title="Client Notes · Verified Proof Standard"
+  description="Geek Hoppers client notes and project proof page, prepared without invented testimonials or unsupported metrics."
   active="work"
+  noindex
 >
   <PageHero
     label="Client notes"
-    title="Client notes and project proof, prepared carefully."
-    description="The old website contained placeholder-style praise and unsourced metrics. This page keeps the route, but treats proof as something that should be verified before publishing."
+    title="We publish proof only when it can be verified."
+    description="No invented testimonials. No unsourced metrics. This page explains what we will publish here once names, quotes, and outcomes are approved."
     primaryHref="/contact/"
     primaryLabel="Discuss a Project"
-    secondaryHref="/inspirations/"
-    secondaryLabel="View References"
+    secondaryHref="/work/"
+    secondaryLabel="View Work"
     visual="journal"
 
   />
@@ -39,7 +40,7 @@ import { proofNotes } from "../data/site";
     />
     <div class="card-grid">
       {proofNotes.map((note) => (
-        <article class="article-card">
+        <article class="article-card wall-card" data-reveal>
           <span class="article-meta">Proof note</span>
           <h2>{note.title}</h2>
           <p>{note.description}</p>

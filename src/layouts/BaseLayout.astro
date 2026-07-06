@@ -1,7 +1,9 @@
 ---
+import CookieConsent from "../components/CookieConsent.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import SiteMotion from "../components/SiteMotion.astro";
+
 import { site } from "../data/site";
 import "../styles/fonts.css";
 import "../styles/global.css";
@@ -15,39 +17,40 @@ interface Props {
   canonicalPath?: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
-  noFooterCta?: boolean;
+  home?: boolean;
 }
 
 const {
   title,
   description,
   active = "",
-  ogImage = "/og.svg",
+  ogImage = "/og.png",
   ogType = "website",
   canonicalPath,
   noindex = false,
   jsonLd = [],
-  noFooterCta = false,
+  home = false,
 } = Astro.props;
 
-const pageTitle = title.includes("Geekhoppers") ? title : `${title} | Geekhoppers`;
+const pageTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
 const canonical = new URL(canonicalPath || Astro.url.pathname, Astro.site);
 const image = new URL(ogImage, Astro.site);
-const siteUrl = Astro.site?.toString() ?? "https://geekhoppers.com";
+const siteUrl = Astro.site?.toString() ?? site.url;
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": `${siteUrl}#organization`,
-  name: "Geekhoppers",
+  name: site.name,
   url: siteUrl,
   logo: new URL("/gh-logo.png", Astro.site).toString(),
   image: image.toString(),
   description: site.description,
-  email: "info@geekhoppers.com",
+  email: site.email,
   telephone: "+91-88403-14498",
   priceRange: "$$",
   areaServed: "Worldwide",
+  sameAs: [site.linkedin, site.instagram],
   address: {
     "@type": "PostalAddress",
     addressLocality: "Noida",
@@ -68,7 +71,7 @@ const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": `${siteUrl}#website`,
-  name: "Geekhoppers",
+  name: site.name,
   url: siteUrl,
   description: site.description,
   publisher: { "@id": `${siteUrl}#organization` },
@@ -87,8 +90,8 @@ const structuredData = [organizationJsonLd, websiteJsonLd, ...jsonLdItems.filter
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <meta name="author" content="Geekhoppers" />
-    <meta name="application-name" content="Geekhoppers" />
+    <meta name="author" content={site.name} />
+    <meta name="application-name" content={site.name} />
     <meta name="format-detection" content="telephone=no" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     {noindex && <meta name="robots" content="noindex,follow" />}
@@ -101,12 +104,12 @@ const structuredData = [organizationJsonLd, websiteJsonLd, ...jsonLdItems.filter
     <meta name="color-scheme" content="light" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content="Geekhoppers" />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
-    <meta property="og:image:alt" content="Geekhoppers digital engineering studio" />
+    <meta property="og:image:alt" content={`${site.name} digital engineering studio`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
@@ -114,16 +117,17 @@ const structuredData = [organizationJsonLd, websiteJsonLd, ...jsonLdItems.filter
     <link rel="preload" href="/fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/schibsted-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     {structuredData.map((schema) => (
-      <script type="application/ld+json" is:inline>{JSON.stringify(schema)}</script>
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
   </head>
-  <body>
+  <body class:list={[{ "is-home": home }]}>
     <a class="skip-link" href="#content">Skip to content</a>
     <Header active={active} />
-    <main id="content" class="site-main" data-page-main>
+    <main id="content" class="site-main" data-page-main data-home={home || undefined}>
       <slot />
     </main>
-    <Footer showCta={!noFooterCta} />
+    <Footer />
+    <CookieConsent />
     <SiteMotion />
   </body>
 </html>

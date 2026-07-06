@@ -7,10 +7,10 @@ const laneKeys = ["digital", "aem"] as const;
 <div class="lane-grid">
   {serviceLanes.map((lane, index) => (
     <a
-      class="lane-card"
+      class="lane-card card-interactive"
       href={lane.href}
       data-lane={laneKeys[index]}
-      data-reveal
+      data-cursor-label="View →"
       style={`--d: ${index * 90}ms`}
     >
       <span class="lane-index" aria-hidden="true">0{index + 1}</span>

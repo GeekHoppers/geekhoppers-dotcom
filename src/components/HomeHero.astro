@@ -1,6 +1,7 @@
 ---
 import Button from "./Button.astro";
 import HUDLabel from "./HUDLabel.astro";
+import { heroLanes } from "../data/site";
 import { trustedHtml } from "../utils/trustedHtml";
 
 interface Props {
@@ -9,12 +10,13 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+const defaultLane = heroLanes.digital;
 ---
 
-<section class="hero hero--dossier" data-living-hero aria-labelledby="home-hero-title">
+<section class="hero hero--dossier" data-living-hero data-lane-active="digital" aria-labelledby="home-hero-title">
   <div class="container hero-dossier">
     <div class="hero-dossier__top" aria-label="Studio operating context">
-      <span>Geekhoppers / Noida</span>
+      <span>Geek Hoppers / Noida</span>
       <span>Web systems · AI workflows · Data products · AEM</span>
       <span>Static-first / accessible / maintainable</span>
     </div>
@@ -32,50 +34,49 @@ const { title, description } = Astro.props;
         </div>
       </div>
 
-      <div class="hero-board" aria-hidden="true">
+      <div class="hero-board" aria-label="Routing board" data-cursor-label="Explore lanes">
         <div class="hero-board__header">
-          <span>Routing table</span>
-          <span>Live lanes</span>
+          <span class="hero-board__title">Routing table</span>
+          <div class="hero-board__lanes" role="tablist" aria-label="Live routing lanes">
+            <span class="hero-board__lanes-label" id="hero-lanes-label">Select lane</span>
+            <div class="hero-board__lane-group" aria-labelledby="hero-lanes-label">
+              <button type="button" class="hero-lane-tab is-active" data-lane="digital" role="tab" aria-selected="true">
+                Digital
+              </button>
+              <button type="button" class="hero-lane-tab" data-lane="aem" role="tab" aria-selected="false">
+                AEM
+              </button>
+              <button type="button" class="hero-lane-tab" data-lane="operate" role="tab" aria-selected="false">
+                Operate
+              </button>
+            </div>
+          </div>
         </div>
-        <div class="hero-board__surface">
+        <div class="hero-board__surface" data-routing-visual data-lane-active="digital">
           <span class="scanline"></span>
-          <div class="route route--brief">
-            <span>Brief</span>
-            <i></i>
-          </div>
-          <div class="route route--digital">
-            <span>Digital engineering</span>
-            <i></i>
-          </div>
-          <div class="route route--aem">
-            <span>Enterprise AEM</span>
-            <i></i>
-          </div>
-          <div class="route route--operate">
-            <span>Operate</span>
-            <i></i>
-          </div>
-          <svg class="route-map-hero" viewBox="0 0 520 360">
+          <svg class="route-map-hero" viewBox="0 0 520 360" aria-hidden="true">
             <path class="route-path route-path--base" d="M62 178 H178 L276 78 H458" />
             <path class="route-path route-path--base" d="M178 178 L278 284 H458" />
             <path class="route-path route-path--base" d="M62 178 H178 L292 178 H458" />
-            <path class="route-path route-path--hot route-path--one" d="M62 178 H178 L276 78 H458" />
-            <path class="route-path route-path--hot route-path--two" d="M178 178 L278 284 H458" />
-            <path class="route-path route-path--hot route-path--three" d="M62 178 H178 L292 178 H458" />
+            <path class="route-path route-path--hot route-path--one" data-lane-path="digital" d="M62 178 H178 L276 78 H458" />
+            <path class="route-path route-path--hot route-path--two" data-lane-path="aem" d="M178 178 L278 284 H458" />
+            <path class="route-path route-path--hot route-path--three" data-lane-path="operate" d="M62 178 H178 L292 178 H458" />
             <circle class="route-node route-node--source" cx="62" cy="178" r="6" />
             <circle class="route-node route-node--hub" cx="178" cy="178" r="7" />
-            <circle class="route-node" cx="276" cy="78" r="6" />
-            <circle class="route-node" cx="278" cy="284" r="6" />
-            <circle class="route-node" cx="292" cy="178" r="6" />
-            <circle class="route-node route-node--end" cx="458" cy="78" r="6" />
-            <circle class="route-node route-node--end" cx="458" cy="178" r="6" />
-            <circle class="route-node route-node--end" cx="458" cy="284" r="6" />
+            <circle class="route-node route-node--digital" data-lane-node="digital" cx="276" cy="78" r="6" />
+            <circle class="route-node route-node--aem" data-lane-node="aem" cx="278" cy="284" r="6" />
+            <circle class="route-node route-node--operate" data-lane-node="operate" cx="292" cy="178" r="6" />
+            <circle class="route-node route-node--end route-node--digital" data-lane-node="digital" cx="458" cy="78" r="6" />
+            <circle class="route-node route-node--end route-node--aem" data-lane-node="aem" cx="458" cy="284" r="6" />
+            <circle class="route-node route-node--end route-node--operate" data-lane-node="operate" cx="458" cy="178" r="6" />
+            <text class="route-map-label" data-lane-label="digital" x="48" y="168">Brief</text>
+            <text class="route-map-label route-map-label--end" data-lane-label="digital" x="468" y="68">Digital</text>
+            <text class="route-map-label route-map-label--end" data-lane-label="aem" x="468" y="274">AEM</text>
+            <text class="route-map-label route-map-label--end" data-lane-label="operate" x="468" y="168">Operate</text>
           </svg>
         </div>
-        <div class="hero-board__footer">
-          <span>Inputs clarified</span>
-          <span>Architecture mapped</span>
-          <span>Release path visible</span>
+        <div class="hero-board__footer" data-lane-footer>
+          {defaultLane.footer.map((item) => <span>{item}</span>)}
         </div>
       </div>
     </div>
@@ -88,3 +89,7 @@ const { title, description } = Astro.props;
     </div>
   </div>
 </section>
+
+<script is:inline define:vars={{ heroLanes }}>
+  window.__heroLanes = heroLanes;
+</script>

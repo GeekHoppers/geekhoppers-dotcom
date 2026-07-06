@@ -1,6 +1,7 @@
 ---
 import Button from "./Button.astro";
 import HeroVisual from "./HeroVisual.astro";
+import { site } from "../data/site";
 import { trustedHtml } from "../utils/trustedHtml";
 
 interface Props {
@@ -23,7 +24,7 @@ const {
   primaryLabel,
   secondaryHref,
   secondaryLabel,
-  visual = "routing",
+  visual = "stack",
   visualLabel,
 } = Astro.props;
 ---
@@ -33,11 +34,7 @@ const {
     <div class="hero-grid" aria-hidden="true"></div>
   </div>
   <div class="container">
-    <div class="page-hero__context" aria-hidden="true">
-      <span>{label || "Geekhoppers"}</span>
-      <span>Route / Scope / Release</span>
-      <span>Static-first delivery</span>
-    </div>
+
     <div class="grid-12 hero-layout">
       <div class="hero-copy" data-entrance>
         {label && <p class="section-label section-label--accent">{label}</p>}
@@ -54,8 +51,8 @@ const {
       </div>
       {visual !== "none" && (
         <div class="hero-visual" data-entrance style="--delay: 200ms;">
-          <div class="visual-frame">
-            <HeroVisual variant={visual} label={visualLabel} />
+          <div class="visual-frame visual-frame--page">
+            <HeroVisual variant={visual} label={visualLabel} interactive={visual === "routing"} />
           </div>
         </div>
       )}

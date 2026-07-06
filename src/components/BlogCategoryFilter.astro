@@ -1,0 +1,67 @@
+---
+interface Props {
+  categories: string[];
+  targetId: string;
+  label?: string;
+}
+
+const { categories, targetId, label = "Filter by topic" } = Astro.props;
+---
+
+<div class="blog-category-filter" data-blog-category-filter data-filter-target={targetId}>
+  <span class="blog-category-filter__label">{label}</span>
+  <div class="blog-category-filter__chips" role="group" aria-label="Filter articles by category">
+    <button type="button" class="blog-category-filter__chip is-active" data-blog-filter-value="all">All</button>
+    {categories.map((category) => (
+      <button type="button" class="blog-category-filter__chip" data-blog-filter-value={category}>
+        {category}
+      </button>
+    ))}
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    function applyBlogFilter(filterRoot) {
+      if (filterRoot.getAttribute("data-filter-bound") === "true") return;
+      filterRoot.setAttribute("data-filter-bound", "true");
+
+      var targetId = filterRoot.getAttribute("data-filter-target");
+      if (!targetId) return;
+
+      var grid = document.getElementById(targetId);
+      if (!grid) return;
+
+      var cards = grid.querySelectorAll("[data-blog-category]");
+      var buttons = filterRoot.querySelectorAll("[data-blog-filter-value]");
+
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          var value = button.getAttribute("data-blog-filter-value") || "all";
+
+          buttons.forEach(function (item) {
+            item.classList.toggle("is-active", item === button);
+          });
+
+          cards.forEach(function (card) {
+            var cardCategory = card.getAttribute("data-blog-category");
+            var show = value === "all" || cardCategory === value;
+            card.classList.toggle("is-blog-filtered-out", !show);
+          });
+        });
+      });
+    }
+
+    function initBlogFilters() {
+      document.querySelectorAll("[data-blog-category-filter]").forEach(applyBlogFilter);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initBlogFilters);
+    } else {
+      initBlogFilters();
+    }
+
+    document.addEventListener("astro:page-load", initBlogFilters);
+  })();
+</script>

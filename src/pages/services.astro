@@ -9,8 +9,8 @@ import { aemServices, digitalServices, getServicePath } from "../data/site";
 ---
 
 <BaseLayout
-  title="Services"
-  description="Explore Geekhoppers digital engineering, web application, AI, data, support, and Adobe Experience Manager services."
+  title="Services · Digital Engineering & AEM"
+  description="Explore Geek Hoppers digital engineering, web application, AI, data, support, and Adobe Experience Manager services."
   active="services"
 >
   <PageHero
@@ -21,7 +21,7 @@ import { aemServices, digitalServices, getServicePath } from "../data/site";
     primaryLabel="Digital Engineering"
     secondaryHref="#aem"
     secondaryLabel="AEM Services"
-    visual="routing"
+    visual="dashboard"
   />
 
   <section class="section-tight container">
@@ -37,7 +37,7 @@ import { aemServices, digitalServices, getServicePath } from "../data/site";
     />
     <div class="card-grid" data-reveal-group>
       {digitalServices.map((service) => (
-        <a class="capability-card" href={getServicePath(service)}>
+        <a class="capability-card card-interactive" href={getServicePath(service)} data-cursor-label="View →">
           <span class="article-meta">Digital service</span>
           <h3>{service.title}</h3>
           <p>{service.description}</p>
@@ -65,7 +65,7 @@ import { aemServices, digitalServices, getServicePath } from "../data/site";
       </div>
       <div class="span-7 card-grid" data-reveal-group>
         {aemServices.map((service) => (
-          <a class="capability-card" href={getServicePath(service)} style="background: transparent; border-color: rgba(255,255,255,.16);">
+          <a class="capability-card card-interactive" href={getServicePath(service)} data-cursor-label="View →" style="background: transparent; border-color: rgba(255,255,255,.16);">
             <span class="article-meta">AEM capability</span>
             <h3 style="color: var(--inverse-ink);">{service.title}</h3>
             <p style="color: oklch(88% 0.02 275);">{service.tagline}</p>
@@ -98,20 +98,20 @@ import { aemServices, digitalServices, getServicePath } from "../data/site";
       reveal
       label="Need mapping"
       title="Map your needs to the right expertise."
-      description="If the project is not fully defined yet, start with the closest signal. The first conversation is built to clarify the lane."
+      description="If the project is not fully defined yet, start with the closest service. The first conversation is built to clarify the lane."
     />
     <div class="card-grid" data-reveal-group>
-      <a class="article-card" href="/contact/">
+      <a class="article-card card-interactive" href="/contact/" data-cursor-label="Contact →">
         <span class="article-meta">I need to launch from scratch</span>
         <h3>Digital Product Build</h3>
         <p>Use this when the outcome is a website, app, dashboard, or AI workflow that does not exist yet.</p>
       </a>
-      <a class="article-card" href="/contact/">
+      <a class="article-card card-interactive" href="/contact/" data-cursor-label="Contact →">
         <span class="article-meta">We need to migrate or scale</span>
         <h3>Enterprise AEM Program</h3>
         <p>Use this when the work touches AEM, content operations, authoring, DAM, forms, or cloud migration.</p>
       </a>
-      <a class="article-card" href="/contact/">
+      <a class="article-card card-interactive" href="/contact/" data-cursor-label="Contact →">
         <span class="article-meta">We need steady improvement</span>
         <h3>Maintenance & Support</h3>
         <p>Use this when the platform is live but needs performance, security, accessibility, or feature support.</p>

@@ -1,21 +1,76 @@
 export const site = {
-  name: "Geekhoppers",
+  name: "Geek Hoppers",
+  url: "https://www.geekhoppers.com",
   email: "info@geekhoppers.com",
+  hrEmail: "human.resource@geekhoppers.com",
   phone: "+91 88403 14498",
   phoneHref: "tel:+918840314498",
-  location: "Noida, Uttar Pradesh, India",
+  location: "Noida, Uttar Pradesh, India — PIN 201301",
   hours: "Monday to Friday, 9:00 AM to 7:00 PM IST",
   description:
     "Reliable digital engineering for websites, web applications, AI workflows, data dashboards, and Adobe Experience Manager programs.",
+  linkedin: "https://in.linkedin.com/company/geekhoppers",
+  instagram: "https://www.instagram.com/geekhoppers/",
 };
 
+/** Routes kept in code but hidden from public nav until content is approved. */
+export const publicFeatures = {
+  work: false,
+  wallOfLove: false,
+  legalPages: false,
+} as const;
+
 export const navItems = [
-  { label: "Work", href: "/inspirations/", id: "work" },
+  { label: "Work", href: "/work/", id: "work" },
+  { label: "Inspirations", href: "/inspirations/", id: "inspirations" },
   { label: "Services", href: "/services/", id: "services" },
-  { label: "AEM", href: "/services/adobe-experience-manager/", id: "aem" },
-  { label: "Company", href: "/careers/", id: "company" },
+  { label: "About", href: "/about/", id: "company" },
   { label: "Blog", href: "/blog/", id: "blog" },
-  { label: "Contact", href: "/contact/", id: "contact" },
+];
+
+export function isNavItemVisible(id: string) {
+  if (id === "work" && !publicFeatures.work) return false;
+  return true;
+}
+
+export const visibleNavItems = navItems.filter((item) => isNavItemVisible(item.id));
+
+export type OpenRole = {
+  id: string;
+  title: string;
+  location: string;
+  type: string;
+  stipend?: string;
+  description: string;
+  requirements: string[];
+  niceToHave: string[];
+  applyEmail: string;
+  applySubject: string;
+};
+
+export const openRoles: OpenRole[] = [
+  {
+    id: "software-developer-intern",
+    title: "Software Developer Intern",
+    location: "Noida — on-site only",
+    type: "Internship",
+    description:
+      "Geek Hoppers is looking for a Software Developer Intern to join our engineering team in Noida. You'll work directly with senior engineers across real client projects — web applications, AI-driven workflows, and enterprise Adobe Experience Manager (AEM) builds — getting hands-on experience with production code from day one instead of toy assignments. This is a good fit if you have strong fundamentals, are comfortable being challenged, and want to grow fast in a small, senior-led team.",
+    requirements: [
+      "Solid understanding of core Java and object-oriented programming",
+      "Familiarity with data structures and algorithms",
+      "Basic exposure to Spring Boot or willingness to learn it quickly",
+      "Comfortable in a fast-paced, small-team environment",
+      "Currently pursuing or recently completed a degree in Computer Science / IT or a related field",
+    ],
+    niceToHave: [
+      "Exposure to AEM, Python, or LLM/AI tooling",
+      "Personal projects or a GitHub profile showing real code",
+      "Prior internship experience",
+    ],
+    applyEmail: "human.resource@geekhoppers.com",
+    applySubject: "Software Developer Intern — Geek Hoppers",
+  },
 ];
 
 export type LinkItem = {
@@ -79,7 +134,7 @@ export const services: Service[] = [
     ],
     related: ["web-application-development", "maintenance", "data-science"],
     seoDescription:
-      "Website design and development by Geekhoppers for responsive, fast, SEO-ready marketing websites and landing pages.",
+      "Website design and development by Geek Hoppers for responsive, fast, SEO-ready marketing websites and landing pages.",
   },
   {
     id: "web-development",
@@ -515,9 +570,9 @@ export const faqGroups: FaqGroup[] = [
     id: "general",
     items: [
       {
-        question: "What does Geekhoppers do?",
+        question: "What does Geek Hoppers do?",
         answer:
-          "Geekhoppers builds websites, custom web applications, AI workflows, data dashboards, and Adobe Experience Manager systems for teams that need reliable digital engineering.",
+          "Geek Hoppers builds websites, custom web applications, AI workflows, data dashboards, and Adobe Experience Manager systems for teams that need reliable digital engineering.",
       },
       {
         question: "Who do you usually work with?",
@@ -611,7 +666,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "Do you offer a free consultation?",
         answer:
-          "Yes. The initial discovery conversation is used to understand the problem and decide whether Geekhoppers is the right fit.",
+          "Yes. The initial discovery conversation is used to understand the problem and decide whether Geek Hoppers is the right fit.",
       },
     ],
   },
@@ -665,361 +720,160 @@ export const faqGroups: FaqGroup[] = [
   },
 ];
 
-export type BlogSection = {
-  heading: string;
-  paragraphs?: string[];
-  points?: string[];
+export type DashboardCell = {
+  label: string;
+  value: string;
+  status: "healthy" | "watch" | "alert";
 };
 
-export type BlogPost = {
-  slug: string;
-  aliases?: string[];
-  title: string;
-  description: string;
-  category: string;
-  date: string;
-  updated: string;
-  readTime: string;
-  author: string;
-  sections: BlogSection[];
+export type DashboardSignal = {
+  height: number;
+  label: string;
+  value: string;
+  delta: string;
+  trend: "up" | "down" | "flat";
+  sparkline: string;
+  cells: DashboardCell[];
 };
 
-export const posts: BlogPost[] = [
+export const dashboardSignals: DashboardSignal[] = [
   {
-    slug: "scalable-web-applications",
-    aliases: ["building-scalable-web-applications"],
-    title: "Building Scalable Web Applications with Modern Architecture",
-    description:
-      "A practical guide to web application architecture, database choices, frontend boundaries, backend systems, and observability.",
-    category: "Web Development",
-    date: "2026-01-29",
-    updated: "2026-01-30",
-    readTime: "12 min read",
-    author: "Geekhoppers Studio",
-    sections: [
-      {
-        heading: "Core principles of scalable architecture",
-        paragraphs: [
-          "Scalability starts before traffic arrives. The useful work is deciding which parts of a system must change independently, which contracts must stay stable, and which data flows will become bottlenecks when product usage grows.",
-          "A scalable application is not only a faster application. It is easier to reason about, easier to deploy, easier to monitor, and easier to evolve without surprising the team that depends on it.",
-          "Teams often discover scaling problems late because early builds optimize for feature speed, not operational clarity. The better habit is to document the expected growth path during design: more users, more data, more integrations, more regions, or more internal teams touching the same codebase.",
-        ],
-      },
-      {
-        heading: "Microservices and modular architecture",
-        paragraphs: [
-          "Breaking a system into independent services can help, but only when boundaries are clear. Many products benefit first from a modular monolith: separate domain logic, predictable APIs, and clean deployment paths before adding distributed-system complexity.",
-        ],
-        points: [
-          "Define boundaries around business capability, not folder preference.",
-          "Keep shared contracts small and versioned.",
-          "Add service boundaries when team ownership or scaling pressure justifies them.",
-        ],
-      },
-      {
-        heading: "Database design for growth",
-        paragraphs: [
-          "The database is often the first visible constraint. Indexing, connection pooling, query shape, read replicas, and archival strategy all matter more than a fashionable stack choice.",
-        ],
-        points: [
-          "Model the most common reads and writes before optimizing edge cases.",
-          "Protect core tables with migration discipline and backup strategy.",
-          "Track slow queries early so growth does not turn invisible debt into production incidents.",
-        ],
-      },
-      {
-        heading: "Frontend architecture",
-        paragraphs: [
-          "Frontend scalability is about more than bundle size. Stable design tokens, route boundaries, loading states, error states, and reusable interaction patterns keep product surfaces consistent as teams and features grow.",
-        ],
-      },
-      {
-        heading: "Monitoring and observability",
-        paragraphs: [
-          "You cannot improve what the system refuses to reveal. Logs, metrics, traces, user analytics, and release notes create the feedback layer that lets teams fix the right things first.",
-          "Start with a small set of service-level indicators: error rate, latency percentiles, queue depth, and saturation on the database or cache layer. Add tracing only where request paths cross multiple services or where intermittent failures are hard to reproduce.",
-        ],
-      },
-      {
-        heading: "Caching and delivery strategy",
-        paragraphs: [
-          "Caching is not a single switch. Static assets, API responses, computed aggregates, and edge-rendered pages each need different invalidation rules. The goal is to move work away from the hottest paths without serving stale data to users who need fresh state.",
-        ],
-        points: [
-          "Cache at the CDN for public pages and immutable assets.",
-          "Use application-level caching for expensive reads with explicit TTL or event-driven invalidation.",
-          "Avoid caching personalized responses unless the cache key model is well understood.",
-        ],
-      },
-      {
-        heading: "API contracts and versioning",
-        paragraphs: [
-          "Stable APIs reduce coordination cost between frontend, mobile, partner integrations, and background workers. Version endpoints deliberately, document breaking changes, and keep response shapes predictable so client teams can ship without guessing server behavior.",
-        ],
-      },
-      {
-        heading: "Deployment and release discipline",
-        paragraphs: [
-          "Scalable teams ship in small increments with rollback paths. Feature flags, canary releases, database migration plans, and environment parity all reduce the blast radius when something goes wrong during growth.",
-        ],
-      },
+    height: 38,
+    label: "Discovery load",
+    value: "2.4k",
+    delta: "+8%",
+    trend: "up",
+    sparkline: "M0,26 L18,22 L36,24 L54,18 L72,20 L90,14 L108,10 L120,8",
+    cells: [
+      { label: "scope_map", value: "94%", status: "healthy" },
+      { label: "user_need", value: "12 open", status: "watch" },
+      { label: "constraint_log", value: "3 flags", status: "alert" },
+      { label: "brief_fit", value: "High", status: "healthy" },
     ],
   },
   {
-    slug: "ui-ux-design-guide-2024",
-    title: "Practical UI/UX Design Guide for Product Teams",
-    description:
-      "Design practices for teams that need usable interfaces, clear hierarchy, accessibility, and maintainable design systems.",
-    category: "Design",
-    date: "2026-01-29",
-    updated: "2026-01-29",
-    readTime: "11 min read",
-    author: "Geekhoppers Studio",
-    sections: [
-      {
-        heading: "Design starts with the task",
-        paragraphs: [
-          "Good UI/UX work begins with the job the user is trying to complete. Visual polish helps, but it cannot rescue a flow that hides the next action or makes users translate system language into human intent.",
-          "Before choosing layout patterns, write the user story in plain language: what they know entering the screen, what decision they need to make, and what proof they need before they trust the next step.",
-        ],
-      },
-      {
-        heading: "Hierarchy before decoration",
-        points: [
-          "Make primary actions unmistakable.",
-          "Group related controls and content with spacing, borders, and headings.",
-          "Use motion to explain change, not to fill silence.",
-          "Keep responsive behavior explicit for common screen sizes.",
-        ],
-      },
-      {
-        heading: "Accessibility belongs in the first pass",
-        paragraphs: [
-          "Contrast, keyboard access, form labels, focus states, reduced-motion behavior, and semantic markup should be part of the initial build. Retrofitting accessibility later usually means reworking the design system itself.",
-        ],
-      },
-      {
-        heading: "Prototypes should answer risk",
-        paragraphs: [
-          "A prototype is most valuable when it tests the hardest unknown: the data density, the onboarding flow, the checkout path, the dashboard scan model, or the authoring experience.",
-        ],
-      },
-      {
-        heading: "Content design and microcopy",
-        paragraphs: [
-          "Labels, empty states, error messages, and confirmation copy shape trust as much as typography does. Write for scanability: short headings, explicit verbs on buttons, and error text that tells users what happened and what to do next.",
-        ],
-      },
-      {
-        heading: "Design systems that survive handoff",
-        paragraphs: [
-          "A design system should reduce decision fatigue for engineers and designers alike. Document spacing rules, component states, form behavior, table density, and responsive breakpoints so new screens do not reinvent the same patterns.",
-        ],
-        points: [
-          "Define tokens for color, type, spacing, and elevation.",
-          "Show component states: default, hover, focus, disabled, loading, error.",
-          "Pair design guidance with code examples where possible.",
-        ],
-      },
-      {
-        heading: "Measuring design quality after launch",
-        paragraphs: [
-          "Post-launch UX work should combine qualitative signals (support tickets, session replays, user interviews) with quantitative ones (completion rate, time on task, drop-off points). The best design iterations are tied to observed friction, not opinion alone.",
-        ],
-      },
+    height: 66,
+    label: "Conversion path",
+    value: "68%",
+    delta: "+12%",
+    trend: "up",
+    sparkline: "M0,28 L18,24 L36,20 L54,16 L72,18 L90,12 L108,8 L120,6",
+    cells: [
+      { label: "conversion_path", value: "68%", status: "healthy" },
+      { label: "risk_cluster", value: "2 zones", status: "watch" },
+      { label: "authoring_flow", value: "Stable", status: "healthy" },
+      { label: "release_signal", value: "Green", status: "healthy" },
     ],
   },
   {
-    slug: "ai-transforming-small-business",
-    title: "How AI Is Transforming Small Business Operations",
-    description:
-      "Where AI can help small teams: customer support, internal search, reporting, inventory signals, and repetitive workflow automation.",
-    category: "AI & ML",
-    date: "2026-01-29",
-    updated: "2026-01-30",
-    readTime: "10 min read",
-    author: "Geekhoppers Studio",
-    sections: [
-      {
-        heading: "Accessible AI is an operations question",
-        paragraphs: [
-          "AI is useful for small businesses when it attaches to a real workflow. The question is not whether the model is impressive; the question is whether it reduces ambiguity, speeds up a task, or helps a team make a better decision.",
-          "Small teams usually win with narrow automation: summarizing inbound requests, tagging support messages, drafting first-pass reports, or surfacing anomalies in operational data. Broad 'AI everywhere' initiatives rarely pay off without a clear owner and quality bar.",
-        ],
-      },
-      {
-        heading: "Customer service automation",
-        paragraphs: [
-          "AI assistants can triage common questions, route issues, summarize context, and help teams answer faster. They still need boundaries, escalation paths, and human review for sensitive or high-value interactions.",
-        ],
-      },
-      {
-        heading: "Smart inventory and reporting",
-        paragraphs: [
-          "AI can identify patterns across sales, seasonality, and operations data. The practical path is usually a dashboard or alerting workflow before a fully autonomous system.",
-        ],
-      },
-      {
-        heading: "Start small and measure",
-        points: [
-          "Pick one painful workflow.",
-          "Define what better means before building.",
-          "Use existing tools and data where possible.",
-          "Measure quality, cost, speed, and user trust after launch.",
-        ],
-      },
-      {
-        heading: "Data readiness and governance",
-        paragraphs: [
-          "AI quality depends on the inputs you allow. Document where data comes from, who can access generated outputs, and how long sensitive context is retained. For many small businesses, a lightweight policy plus human review is enough to start responsibly.",
-        ],
-      },
-      {
-        heading: "Choosing build vs. buy",
-        paragraphs: [
-          "Off-the-shelf copilots and platform features are often the fastest path for email drafting, meeting summaries, or document search. Custom workflows make sense when the business process is distinctive and the ROI depends on integration with internal tools.",
-        ],
-      },
-      {
-        heading: "Keeping humans in the loop",
-        paragraphs: [
-          "The safest early AI deployments expose suggestions instead of final decisions. Approval queues, editable drafts, and visible source references help teams adopt automation without losing accountability.",
-        ],
-      },
+    height: 52,
+    label: "Repeat use",
+    value: "41%",
+    delta: "-3%",
+    trend: "down",
+    sparkline: "M0,10 L18,14 L36,12 L54,18 L72,16 L90,22 L108,20 L120,24",
+    cells: [
+      { label: "repeat_use", value: "41%", status: "watch" },
+      { label: "feature_depth", value: "Tier 2", status: "healthy" },
+      { label: "alert_load", value: "6 open", status: "alert" },
+      { label: "support_tickets", value: "14", status: "watch" },
     ],
   },
   {
-    slug: "cybersecurity-essentials",
-    title: "Cybersecurity Essentials for Growing Businesses",
-    description:
-      "Security practices growing teams should establish before their websites and applications become harder to protect.",
-    category: "Security",
-    date: "2026-01-29",
-    updated: "2026-01-30",
-    readTime: "13 min read",
-    author: "Geekhoppers Studio",
-    sections: [
-      {
-        heading: "Understand the threat landscape",
-        paragraphs: [
-          "Growing businesses often add tools, users, vendors, and customer data faster than they add process. That makes basic security hygiene especially important: identity, backups, patching, and incident response.",
-          "Most incidents affecting small and mid-size teams still come from predictable sources: stolen credentials, unpatched software, misconfigured cloud storage, phishing, and third-party tools with excessive permissions.",
-        ],
-      },
-      {
-        heading: "Build a security foundation",
-        points: [
-          "Use multi-factor authentication on critical systems.",
-          "Limit production access and review permissions regularly.",
-          "Patch dependencies and infrastructure on a planned cadence.",
-          "Keep offline or isolated backups for critical data.",
-          "Document who does what during an incident.",
-        ],
-      },
-      {
-        heading: "Train the team",
-        paragraphs: [
-          "Security is partly a people system. Teams need clear guidance for suspicious emails, credential handling, device updates, access requests, and reporting concerns without fear.",
-        ],
-      },
-      {
-        heading: "Plan for recovery",
-        paragraphs: [
-          "A written incident response plan helps teams move faster during a stressful event. Include identification, containment, communication, recovery, and review steps.",
-        ],
-      },
-      {
-        heading: "Application and dependency hygiene",
-        paragraphs: [
-          "Websites and web apps inherit risk from dependencies, plugins, admin panels, and preview environments. Keep a software inventory, remove unused integrations, and scan for known vulnerabilities as part of the release process rather than once a year.",
-        ],
-      },
-      {
-        heading: "Customer data handling",
-        paragraphs: [
-          "Collect only what you need, store it for only as long as required, and separate production data from test fixtures. Encryption in transit is baseline; access controls, audit logs, and retention policy are what keep trust intact as the business grows.",
-        ],
-      },
-      {
-        heading: "Vendor and access review",
-        paragraphs: [
-          "Every SaaS tool is part of your attack surface. Review OAuth scopes, shared inboxes, contractor accounts, and stale admin users quarterly. Offboarding should remove access the same day, not next sprint.",
-        ],
-      },
+    height: 78,
+    label: "Plan mix",
+    value: "$84k",
+    delta: "+6%",
+    trend: "up",
+    sparkline: "M0,24 L18,20 L36,16 L54,12 L72,14 L90,10 L108,6 L120,4",
+    cells: [
+      { label: "plan_mix", value: "Pro 62%", status: "healthy" },
+      { label: "expansion", value: "+9 seats", status: "healthy" },
+      { label: "churn_watch", value: "4 accts", status: "watch" },
+      { label: "pricing_test", value: "Running", status: "watch" },
     ],
   },
   {
-    slug: "ecommerce-optimization-strategies",
-    title: "E-commerce Optimization: Strategies for Higher Conversions",
-    description:
-      "Practical e-commerce improvements for speed, trust, product pages, checkout flow, and abandoned cart recovery.",
-    category: "Business",
-    date: "2026-01-29",
-    updated: "2026-01-29",
-    readTime: "11 min read",
-    author: "Geekhoppers Studio",
-    sections: [
-      {
-        heading: "Trust is part of performance",
-        paragraphs: [
-          "Customers need to understand what they are buying, why they can trust the store, what happens after purchase, and how to recover if something goes wrong.",
-          "Conversion work is not only about removing steps. It is about making the store feel legible: pricing logic, delivery expectations, support access, and return policy should be visible before anxiety sets in at checkout.",
-        ],
-      },
-      {
-        heading: "Reduce checkout friction",
-        points: [
-          "Make pricing, shipping, taxes, and return terms visible before the final step.",
-          "Avoid unnecessary account creation for first-time buyers.",
-          "Keep forms short and mobile-friendly.",
-          "Provide clear error states and payment recovery paths.",
-        ],
-      },
-      {
-        heading: "Technical optimization",
-        paragraphs: [
-          "Image delivery, caching, scripts, search behavior, and Core Web Vitals affect both user experience and acquisition. The best conversion work usually combines interface changes with frontend performance work.",
-        ],
-      },
-      {
-        heading: "Product page clarity",
-        points: [
-          "Use benefit-focused descriptions.",
-          "Show multiple product visuals where relevant.",
-          "Surface availability and delivery expectations.",
-          "Connect related products without distracting from the buying decision.",
-        ],
-      },
-      {
-        heading: "Search, filters, and discovery",
-        paragraphs: [
-          "Many stores lose revenue because customers cannot find the right product quickly. Invest in search relevance, filter labels that match user language, and category pages that explain assortment instead of dumping every SKU into one grid.",
-        ],
-      },
-      {
-        heading: "Lifecycle messaging",
-        paragraphs: [
-          "Post-purchase communication is part of conversion optimization too. Order updates, delivery notifications, and thoughtful replenishment reminders build repeat purchase behavior more reliably than aggressive discount blasts alone.",
-        ],
-      },
-      {
-        heading: "Analytics that inform action",
-        paragraphs: [
-          "Track funnel steps, but pair them with qualitative review. A drop between cart and checkout might be a form issue, a shipping surprise, a payment method gap, or a mobile layout failure. Segment by device, traffic source, and new vs. returning customers before changing the experience.",
-        ],
-      },
+    height: 62,
+    label: "Bundle size",
+    value: "142kb",
+    delta: "-11%",
+    trend: "up",
+    sparkline: "M0,8 L18,10 L36,14 L54,12 L72,16 L90,18 L108,22 L120,20",
+    cells: [
+      { label: "bundle_size", value: "142kb", status: "healthy" },
+      { label: "cache_hit", value: "91%", status: "healthy" },
+      { label: "edge_ttl", value: "4h", status: "healthy" },
+      { label: "api_p95", value: "186ms", status: "watch" },
+    ],
+  },
+  {
+    height: 86,
+    label: "Template policy",
+    value: "98%",
+    delta: "+2%",
+    trend: "up",
+    sparkline: "M0,22 L18,18 L36,14 L54,10 L72,12 L90,8 L108,6 L120,4",
+    cells: [
+      { label: "template_policy", value: "98%", status: "healthy" },
+      { label: "workflow_state", value: "3 pending", status: "watch" },
+      { label: "preview_path", value: "Live", status: "healthy" },
+      { label: "authoring_flow", value: "Aligned", status: "healthy" },
+    ],
+  },
+  {
+    height: 70,
+    label: "Release signal",
+    value: "Ready",
+    delta: "0%",
+    trend: "flat",
+    sparkline: "M0,16 L18,16 L36,14 L54,16 L72,14 L90,16 L108,14 L120,16",
+    cells: [
+      { label: "release_signal", value: "Ready", status: "healthy" },
+      { label: "rollback_ready", value: "Yes", status: "healthy" },
+      { label: "qa_gate", value: "Passed", status: "healthy" },
+      { label: "change_log", value: "12 items", status: "watch" },
+    ],
+  },
+  {
+    height: 92,
+    label: "Health check",
+    value: "99.8%",
+    delta: "+0.2%",
+    trend: "up",
+    sparkline: "M0,20 L18,16 L36,12 L54,8 L72,10 L90,6 L108,4 L120,2",
+    cells: [
+      { label: "health_check", value: "99.8%", status: "healthy" },
+      { label: "incident_mttr", value: "18m", status: "healthy" },
+      { label: "alert_route", value: "Active", status: "healthy" },
+      { label: "status_page", value: "Green", status: "healthy" },
     ],
   },
 ];
 
-export const postRouteEntries = posts.flatMap((post) => {
-  const routeSlugs = [post.slug, ...(post.aliases ?? [])];
-  return routeSlugs.map((routeSlug) => ({
-    routeSlug,
-    post,
-    isAlias: routeSlug !== post.slug,
-  }));
-});
+export const heroLanes = {
+  digital: {
+    label: "Digital Engineering",
+    summary: "Websites, SaaS products, AI workflows, and data systems for teams that need to ship and own the result.",
+    steps: ["Discovery", "Architecture", "Build", "Release"],
+    footer: ["Inputs clarified", "Architecture mapped", "Release path visible"],
+    href: "/services/digital-engineering/",
+  },
+  aem: {
+    label: "Enterprise AEM",
+    summary: "Component systems, authoring governance, DAM, Forms, and cloud migration for enterprise content platforms.",
+    steps: ["Audit", "Model", "Author", "Operate"],
+    footer: ["Components mapped", "Governance set", "Cloud path clear"],
+    href: "/services/adobe-experience-manager/",
+  },
+  operate: {
+    label: "Operate",
+    summary: "Monitoring, performance tuning, accessibility, and support retainers so systems keep working after launch.",
+    steps: ["Monitor", "Tune", "Support", "Improve"],
+    footer: ["Alerts routed", "SLOs tracked", "Handoff complete"],
+    href: "/services/maintenance/",
+  },
+} as const;
 
 export type Inspiration = {
   slug: string;
@@ -1032,6 +886,65 @@ export type Inspiration = {
   techStack: string[];
   serviceSlugs: string[];
 };
+
+export type WorkProject = {
+  slug: string;
+  title: string;
+  category: string;
+  type: "Lab" | "Delivery pattern";
+  summary: string;
+  outcomes: string[];
+  inspirationSlug?: string;
+};
+
+export const workProjects: WorkProject[] = [
+  {
+    slug: "saas-analytics-dashboard",
+    title: "QuantPulse Analytics",
+    category: "SaaS",
+    type: "Lab",
+    summary:
+      "A lab exploration of a dense but calm SaaS dashboard: stable controls, comparable metrics, and scan-first hierarchy for revenue operations teams.",
+    outcomes: ["Metric hierarchy", "Live signal model", "Role-aware panels", "Export and review flows"],
+    inspirationSlug: "saas-analytics-dashboard",
+  },
+  {
+    slug: "websites-and-marketing-systems",
+    title: "Websites & Marketing Systems",
+    category: "Websites",
+    type: "Delivery pattern",
+    summary:
+      "Brand sites, landing pages, and content-led experiences with responsive UI systems, SEO-ready structure, and CMS-ready component models.",
+    outcomes: ["Component libraries", "Performance budgets", "Accessibility checks", "Launch handoff"],
+  },
+  {
+    slug: "web-applications-and-saas",
+    title: "Web Applications & SaaS",
+    category: "Products",
+    type: "Delivery pattern",
+    summary:
+      "Custom portals, SaaS products, internal tools, and workflow systems with secure APIs, role-based access, and release discipline.",
+    outcomes: ["Full-stack delivery", "API design", "Auth and permissions", "CI/CD and observability"],
+  },
+  {
+    slug: "aem-enterprise-programs",
+    title: "AEM Enterprise Programs",
+    category: "AEM",
+    type: "Delivery pattern",
+    summary:
+      "Adobe Experience Manager work across Sites, Assets, Forms, cloud migration, authoring governance, and dispatcher-ready release paths.",
+    outcomes: ["Component inventory", "Authoring playbooks", "Cloud releases", "DAM and forms workflows"],
+  },
+  {
+    slug: "ai-and-data-systems",
+    title: "AI & Data Systems",
+    category: "Data",
+    type: "Delivery pattern",
+    summary:
+      "AI-assisted workflows, reporting layers, ETL flows, and dashboards that teams can understand, audit, and operate after launch.",
+    outcomes: ["Review queues", "Dashboard scan models", "Pipeline design", "Decision-ready reporting"],
+  },
+];
 
 export const inspirations: Inspiration[] = [
   {
@@ -1175,15 +1088,15 @@ export const legalDocs = {
   privacy: {
     title: "Privacy Policy",
     description:
-      "How Geekhoppers handles project inquiries, contact data, files, and communication details shared through the website.",
+      "How Geek Hoppers handles project inquiries, contact data, files, and communication details shared through the website.",
     canonicalPath: "/privacy/",
-    effectiveDate: "June 27, 2026",
+    effectiveDate: "June 1, 2026",
     sections: [
       {
         id: "overview",
         title: "Overview",
         body:
-          "This policy explains how Geekhoppers collects and uses information shared through this website and project inquiry channels.",
+          "This policy explains how Geek Hoppers collects and uses information shared through this website and project inquiry channels.",
       },
       {
         id: "information",
@@ -1202,6 +1115,12 @@ export const legalDocs = {
         title: "Sharing",
         body:
           "We do not sell personal information. We may share limited information with service providers needed to host the website, process forms, manage communication, or deliver contracted work.",
+      },
+      {
+        id: "processors",
+        title: "Data Processors",
+        body:
+          "We use Google Forms to receive project inquiries and Google Analytics (GA4) to understand website usage. These services may process information according to their own privacy policies.",
       },
       {
         id: "retention",
@@ -1226,9 +1145,9 @@ export const legalDocs = {
   terms: {
     title: "Terms of Service",
     description:
-      "Website terms for visitors exploring Geekhoppers services, project discussions, and public content.",
+      "Website terms for visitors exploring Geek Hoppers services, project discussions, and public content.",
     canonicalPath: "/terms/",
-    effectiveDate: "June 27, 2026",
+    effectiveDate: "June 1, 2026",
     sections: [
       {
         id: "acceptance",
@@ -1240,7 +1159,7 @@ export const legalDocs = {
         id: "website-use",
         title: "Website Use",
         body:
-          "You may use the website to learn about Geekhoppers, read public content, and submit legitimate project or career inquiries. Misuse, scraping, interference, or unlawful activity is not permitted.",
+          "You may use the website to learn about Geek Hoppers, read public content, and submit legitimate project or career inquiries. Misuse, scraping, interference, or unlawful activity is not permitted.",
       },
       {
         id: "services",
@@ -1264,7 +1183,7 @@ export const legalDocs = {
         id: "intellectual-property",
         title: "Intellectual Property",
         body:
-          "Website content belongs to Geekhoppers unless otherwise stated. Project deliverable ownership is handled in the applicable written agreement.",
+          "Website content belongs to Geek Hoppers unless otherwise stated. Project deliverable ownership is handled in the applicable written agreement.",
       },
       {
         id: "confidentiality",
@@ -1282,7 +1201,7 @@ export const legalDocs = {
         id: "governing-law",
         title: "Governing Law",
         body:
-          "Applicable governing law and dispute process should be confirmed in the final legal terms or project agreement.",
+          "These website terms are governed by the laws of Uttar Pradesh, India. Dispute process for paid project work should be confirmed in the applicable project agreement.",
       },
       {
         id: "contact",
@@ -1308,7 +1227,7 @@ export const proofNotes = [
   {
     title: "Review sources",
     description:
-      "Third-party review links, client logos, and metrics should be included only when Geekhoppers has permission and source material.",
+      "Third-party review links, client logos, and metrics should be included only when Geek Hoppers has permission and source material.",
   },
 ];
 
@@ -1316,8 +1235,28 @@ export function getServicePath(service: Service) {
   return `/services/${service.slug}/`;
 }
 
-export function getBlogPath(post: BlogPost) {
-  return `/blog/${post.slug}/`;
+export function getWorkPath(project: WorkProject) {
+  if (project.type === "Lab") {
+    return `/work/${project.slug}/`;
+  }
+
+  if (project.slug === "aem-enterprise-programs") {
+    return "/services/adobe-experience-manager/";
+  }
+
+  if (project.slug === "websites-and-marketing-systems") {
+    return "/services/website-design/";
+  }
+
+  if (project.slug === "web-applications-and-saas") {
+    return "/services/web-application-development/";
+  }
+
+  if (project.slug === "ai-and-data-systems") {
+    return "/services/data-science/";
+  }
+
+  return "/services/";
 }
 
 export function getInspirationPath(inspiration: Inspiration) {

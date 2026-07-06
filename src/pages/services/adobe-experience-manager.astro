@@ -9,7 +9,7 @@ import { aemServices, getServicePath } from "../../data/site";
 
 <BaseLayout
   title="Adobe Experience Manager Services"
-  description="Geekhoppers Adobe Experience Manager services for AEM Sites, Edge Delivery Services, Assets, Forms, Commerce, Cloud Service, migration, and support."
+  description="Geek Hoppers Adobe Experience Manager services for AEM Sites, Edge Delivery Services, Assets, Forms, Commerce, Cloud Service, migration, and support."
   active="aem"
 >
   <PageHero
@@ -31,7 +31,7 @@ import { aemServices, getServicePath } from "../../data/site";
     />
     <div class="card-grid">
       {aemServices.map((service) => (
-        <a class="article-card" href={getServicePath(service)}>
+        <a class="article-card card-interactive" href={getServicePath(service)} data-cursor-label="View →">
           <span class="article-meta">Adobe Experience Manager</span>
           <h3>{service.title}</h3>
           <p>{service.description}</p>
@@ -55,7 +55,7 @@ import { aemServices, getServicePath } from "../../data/site";
         </div>
       </div>
       <div class="span-6">
-        <HeroVisual variant="dashboard" />
+        <HeroVisual variant="dashboard" label="Platform metrics" />
       </div>
     </div>
   </section>

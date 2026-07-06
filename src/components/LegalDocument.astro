@@ -1,5 +1,6 @@
 ---
 import Button from "./Button.astro";
+import ContentLayout from "./ContentLayout.astro";
 
 interface LegalSection {
   id: string;
@@ -21,29 +22,27 @@ const { doc, relatedHref, relatedLabel } = Astro.props as {
 };
 ---
 
-<section class="section-tight container">
-  <div class="status-note">
+<section class="section-compact container">
+  <div class="status-note legal-status">
     <span class="hud-label">Legal status</span>
-    <p style="margin: 1rem 0 0;">
-      Effective date: {doc.effectiveDate}. This page describes how Geekhoppers handles website use and inquiries.
-    </p>
+    <p>Effective date: {doc.effectiveDate}. This page describes how Geek Hoppers handles website use and inquiries.</p>
   </div>
-</section>
-
-<section class="section container legal-layout">
-  <nav class="legal-nav" aria-label={`${doc.title} sections`}>
-    {doc.sections.map((section) => <a href={`#${section.id}`}>{section.title}</a>)}
-  </nav>
-  <article class="legal-content">
-    {doc.sections.map((section) => (
-      <section id={section.id}>
-        <h2>{section.title}</h2>
-        <p>{section.body}</p>
-      </section>
-    ))}
-    <div class="hero-actions" style="margin-top: 2rem;">
-      <Button href="/contact/">Contact Geekhoppers</Button>
-      <Button href={relatedHref} variant="secondary">{relatedLabel}</Button>
-    </div>
-  </article>
+  <ContentLayout
+    navLabel="Sections"
+    navAriaLabel={`${doc.title} sections`}
+    navItems={doc.sections.map((section) => ({ id: section.id, label: section.title }))}
+  >
+    <article class="legal-content">
+      {doc.sections.map((section) => (
+        <section id={section.id}>
+          <h2>{section.title}</h2>
+          <p>{section.body}</p>
+        </section>
+      ))}
+      <div class="hero-actions content-actions">
+        <Button href="/contact/">Contact Geek Hoppers</Button>
+        <Button href={relatedHref} variant="secondary">{relatedLabel}</Button>
+      </div>
+    </article>
+  </ContentLayout>
 </section>

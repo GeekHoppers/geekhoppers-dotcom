@@ -1,16 +1,42 @@
 <script>
+  type DashboardCell = { label: string; value: string; status: string };
+  type HeroLane = {
+    label: string;
+    summary: string;
+    steps: string[];
+    footer: string[];
+    href: string;
+  };
+
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(pointer: fine)").matches;
   const root = document.documentElement;
 
-  if (reduced) {
-    root.classList.add("reduced-motion");
-  }
+  const isHome = () => document.querySelector(".hero--dossier") !== null;
 
-  const header = document.querySelector<HTMLElement>(".site-header");
-  const headerHeight = header?.offsetHeight ?? 68;
+  const setPageMode = () => {
+    root.classList.remove("motion-ready", "static-page", "reduced-motion");
+    if (reduced) {
+      root.classList.add("reduced-motion");
+    } else {
+      // Keep content visible — reveal gating hid sections when motion did not init.
+      root.classList.add("static-page");
+    }
+  };
 
-  if (header) {
+  let headerScrollBound = false;
+  let pageCleanup: (() => void) | undefined;
+  let revealObserver: IntersectionObserver | undefined;
+  let brandObserver: IntersectionObserver | undefined;
+
+  const getHeaderHeight = () => document.querySelector<HTMLElement>(".site-header")?.offsetHeight ?? 68;
+
+  const bindHeaderScroll = () => {
+    if (headerScrollBound) return;
+    const header = document.querySelector<HTMLElement>(".site-header");
+    if (!header) return;
+
+    headerScrollBound = true;
     let scrollFrame = 0;
     const onScroll = () => {
       header.classList.toggle("is-scrolled", window.scrollY > 8);
@@ -25,101 +51,286 @@
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
-  }
-
-  document
-    .querySelectorAll<HTMLElement>(".section > .container, .section.container, .section-tight.container, .card-grid, .article-grid, .process-list, .notice-row")
-    .forEach((target) => {
-      if (target.matches("[data-reveal], [data-reveal-group]")) return;
-      target.dataset.revealAuto = "";
-    });
-
-  const revealTargets = document.querySelectorAll("[data-reveal], [data-reveal-group], [data-reveal-auto]");
-
-  if (!reduced && "IntersectionObserver" in window) {
-    const reveal = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add("is-in");
-          reveal.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -4% 0px" }
-    );
-
-    revealTargets.forEach((el) => reveal.observe(el));
-  } else {
-    revealTargets.forEach((el) => el.classList.add("is-in"));
-  }
+  };
 
   const scrollToTarget = (selector: string) => {
     const target = document.querySelector(selector);
     if (!(target instanceof HTMLElement)) return;
-    const top = target.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
+    const top = target.getBoundingClientRect().top + window.scrollY - getHeaderHeight() - 16;
     window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
     history.pushState(null, "", selector);
   };
 
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", (event) => {
-      const href = anchor.getAttribute("href");
-      if (!href || href === "#") return;
-      const target = document.querySelector(href);
-      if (!(target instanceof HTMLElement)) return;
-      event.preventDefault();
-      scrollToTarget(href);
-    });
-  });
-
-  const livingHero = document.querySelector<HTMLElement>("[data-living-hero]");
-  const routingVisual = document.querySelector<HTMLElement>("[data-routing-visual]");
-  const lanePills = document.querySelectorAll<HTMLButtonElement>(".lane-pill[data-lane]");
-
-  const setActiveLane = (lane: string, scrollTarget?: string | null) => {
-    livingHero?.setAttribute("data-lane-active", lane);
-    routingVisual?.setAttribute("data-lane-active", lane);
-
-    lanePills.forEach((pill) => {
-      const isActive = pill.dataset.lane === lane;
-      pill.classList.toggle("is-active", isActive);
-      pill.setAttribute("aria-selected", String(isActive));
-    });
-
-    if (scrollTarget) scrollToTarget(scrollTarget);
+  const parseDashboardCells = (raw: string | undefined): DashboardCell[] => {
+    if (!raw) return [];
+    try {
+      const parsed = JSON.parse(raw) as DashboardCell[];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
   };
 
-  if (livingHero) {
-    requestAnimationFrame(() => {
-      livingHero.classList.add("is-sequenced");
-    });
+  const renderDashboardGrid = (grid: HTMLElement, cells: DashboardCell[]) => {
+    grid.innerHTML = cells
+      .map(
+        (cell) => `
+          <div class="mini-grid__cell is-entering" data-status="${cell.status}">
+            <span class="mini-grid__status" aria-hidden="true"></span>
+            <span class="mini-grid__label">${cell.label}</span>
+            <strong class="mini-grid__value">${cell.value}</strong>
+          </div>
+        `
+      )
+      .join("");
 
-    setActiveLane("digital");
+    if (!reduced) {
+      requestAnimationFrame(() => {
+        grid.querySelectorAll<HTMLElement>(".mini-grid__cell").forEach((cell, index) => {
+          cell.style.setProperty("--cell-delay", `${index * 45}ms`);
+          cell.classList.add("is-in");
+        });
+      });
+    }
+  };
+
+  const updateDashboardReadout = (panel: HTMLElement, bar: HTMLButtonElement) => {
+    const label = panel.querySelector<HTMLElement>("[data-readout-label]");
+    const value = panel.querySelector<HTMLElement>("[data-readout-value]");
+    const delta = panel.querySelector<HTMLElement>("[data-readout-delta]");
+    const sparklinePath = panel.querySelector<SVGPathElement>("[data-sparkline-path]");
+    const sparklineDot = panel.querySelector<SVGCircleElement>("[data-sparkline-dot]");
+
+    const nextLabel = bar.dataset.label ?? "";
+    const nextValue = bar.dataset.value ?? "";
+    const nextDelta = bar.dataset.delta ?? "";
+    const nextTrend = bar.dataset.trend ?? "flat";
+    const nextSparkline = bar.dataset.sparkline ?? "";
+    const index = bar.dataset.signalIndex ?? "0";
+
+    panel.setAttribute("data-active-index", index);
+    panel.classList.add("is-updating");
+    window.setTimeout(() => panel.classList.remove("is-updating"), 320);
+
+    if (label) label.textContent = nextLabel;
+    if (value) value.textContent = nextValue;
+    if (delta) {
+      delta.textContent = nextDelta;
+      delta.classList.remove("is-up", "is-down", "is-flat");
+      delta.classList.add(`is-${nextTrend}`);
+    }
+    if (sparklinePath) {
+      sparklinePath.setAttribute("d", nextSparkline);
+      const y = Number(nextSparkline.split(" ").pop()?.split(",")[1] ?? 16);
+      sparklineDot?.setAttribute("cy", String(y));
+    }
+  };
+
+  const initDashboardPanels = (cleanups: Array<() => void>) => {
+    document.querySelectorAll<HTMLElement>("[data-dashboard-interactive]").forEach((panel) => {
+      const grid = panel.querySelector<HTMLElement>("[data-dashboard-grid]");
+      const bars = panel.querySelectorAll<HTMLButtonElement>("[data-dashboard-bar]");
+      if (!grid || !bars.length) return;
+
+      const selectBar = (bar: HTMLButtonElement) => {
+        bars.forEach((candidate) => {
+          const active = candidate === bar;
+          candidate.classList.toggle("is-active", active);
+          candidate.setAttribute("aria-pressed", String(active));
+        });
+        updateDashboardReadout(panel, bar);
+        renderDashboardGrid(grid, parseDashboardCells(bar.dataset.cells));
+      };
+
+      bars.forEach((bar) => {
+        const onClick = () => selectBar(bar);
+        const onEnter = () => {
+          if (!finePointer || reduced) return;
+          panel.setAttribute("data-preview-index", bar.dataset.signalIndex ?? "0");
+        };
+        const onLeave = () => panel.removeAttribute("data-preview-index");
+
+        bar.addEventListener("click", onClick);
+        bar.addEventListener("mouseenter", onEnter);
+        bar.addEventListener("mouseleave", onLeave);
+        bar.addEventListener("focus", onEnter);
+        bar.addEventListener("blur", onLeave);
+        cleanups.push(() => {
+          bar.removeEventListener("click", onClick);
+          bar.removeEventListener("mouseenter", onEnter);
+          bar.removeEventListener("mouseleave", onLeave);
+          bar.removeEventListener("focus", onEnter);
+          bar.removeEventListener("blur", onLeave);
+        });
+      });
+
+      const defaultBar = panel.querySelector<HTMLButtonElement>("[data-dashboard-bar].is-active") ?? bars[1] ?? bars[0];
+      if (defaultBar) selectBar(defaultBar);
+    });
+  };
+
+  const initRoutingVisuals = (cleanups: Array<() => void>) => {
+    document.querySelectorAll<HTMLElement>(".visual-routing[data-routing-visual]").forEach((visual) => {
+      const tabs = visual.querySelectorAll<HTMLButtonElement>("[data-routing-lane]");
+      if (!tabs.length) return;
+
+      const setLane = (lane: string) => {
+        visual.setAttribute("data-lane-active", lane);
+        tabs.forEach((tab) => {
+          const active = tab.dataset.routingLane === lane;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", String(active));
+        });
+      };
+
+      tabs.forEach((tab) => {
+        const onClick = () => {
+          const lane = tab.dataset.routingLane;
+          if (lane) setLane(lane);
+        };
+        tab.addEventListener("click", onClick);
+        cleanups.push(() => tab.removeEventListener("click", onClick));
+      });
+
+      setLane(visual.getAttribute("data-lane-active") ?? "digital");
+    });
+  };
+
+  const initLivingHero = (cleanups: Array<() => void>) => {
+    const livingHero = document.querySelector<HTMLElement>("[data-living-hero]");
+    if (!livingHero) return;
+
+    const heroBoardSurface = livingHero.querySelector<HTMLElement>(".hero-board__surface");
+    const lanePills = livingHero.querySelectorAll<HTMLButtonElement>(".hero-lane-tab[data-lane]");
+    const laneFooter = livingHero.querySelector<HTMLElement>("[data-lane-footer]");
+    const heroLanes = (window as typeof window & { __heroLanes?: Record<string, HeroLane> }).__heroLanes ?? {};
+
+    const updateLaneFooter = (lane: string) => {
+      const config = heroLanes[lane];
+      if (!config || !laneFooter) return;
+      laneFooter.innerHTML = config.footer.map((item) => `<span>${item}</span>`).join("");
+    };
+
+    const setActiveLane = (lane: string) => {
+      livingHero.setAttribute("data-lane-active", lane);
+      heroBoardSurface?.setAttribute("data-lane-active", lane);
+      heroBoardSurface?.setAttribute("data-hover-lane", lane);
+
+      lanePills.forEach((pill) => {
+        const isActive = pill.dataset.lane === lane;
+        pill.classList.toggle("is-active", isActive);
+        pill.setAttribute("aria-selected", String(isActive));
+      });
+
+      updateLaneFooter(lane);
+    };
+
+    requestAnimationFrame(() => livingHero.classList.add("is-sequenced"));
+    setActiveLane(livingHero.getAttribute("data-lane-active") ?? "digital");
+
+    const setHoverLane = (lane: string | null) => {
+      if (!heroBoardSurface) return;
+      if (lane) {
+        heroBoardSurface.setAttribute("data-hover-lane", lane);
+      } else {
+        const active = livingHero.getAttribute("data-lane-active") ?? "digital";
+        heroBoardSurface.setAttribute("data-hover-lane", active);
+      }
+    };
 
     lanePills.forEach((pill) => {
-      pill.addEventListener("click", () => {
+      const onClick = () => {
         const lane = pill.dataset.lane;
-        if (!lane) return;
-        setActiveLane(lane, pill.dataset.laneTarget ?? null);
+        if (lane) setActiveLane(lane);
+      };
+      const onEnter = () => {
+        const lane = pill.dataset.lane;
+        if (lane) setHoverLane(lane);
+      };
+      const onLeave = () => setHoverLane(null);
+
+      pill.addEventListener("click", onClick);
+      pill.addEventListener("mouseenter", onEnter);
+      pill.addEventListener("mouseleave", onLeave);
+      cleanups.push(() => {
+        pill.removeEventListener("click", onClick);
+        pill.removeEventListener("mouseenter", onEnter);
+        pill.removeEventListener("mouseleave", onLeave);
       });
     });
-  }
 
-  if (!reduced && finePointer) {
+    heroBoardSurface?.querySelectorAll<SVGPathElement>("[data-lane-path]").forEach((path) => {
+      const lane = path.dataset.lanePath;
+      if (!lane) return;
+      const onEnter = () => setHoverLane(lane);
+      const onLeave = () => setHoverLane(null);
+      path.addEventListener("mouseenter", onEnter);
+      path.addEventListener("mouseleave", onLeave);
+      cleanups.push(() => {
+        path.removeEventListener("mouseenter", onEnter);
+        path.removeEventListener("mouseleave", onLeave);
+      });
+    });
+
+    if (heroBoardSurface && !reduced && finePointer) {
+      let spotFrame = 0;
+      const onPointerMove = (event: PointerEvent) => {
+        if (spotFrame) return;
+        spotFrame = requestAnimationFrame(() => {
+          const bounds = heroBoardSurface.getBoundingClientRect();
+          heroBoardSurface.style.setProperty("--px", `${event.clientX - bounds.left}px`);
+          heroBoardSurface.style.setProperty("--py", `${event.clientY - bounds.top}px`);
+          spotFrame = 0;
+        });
+      };
+      heroBoardSurface.addEventListener("pointermove", onPointerMove, { passive: true });
+      cleanups.push(() => heroBoardSurface.removeEventListener("pointermove", onPointerMove));
+    }
+
+    const onKeydown = (event: KeyboardEvent) => {
+      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
+      const laneMap: Record<string, string> = {
+        d: "digital",
+        a: "aem",
+        o: "operate",
+        "1": "digital",
+        "2": "aem",
+        "3": "operate",
+      };
+      const lane = laneMap[event.key.toLowerCase()];
+      if (lane) setActiveLane(lane);
+    };
+
+    document.addEventListener("keydown", onKeydown);
+    cleanups.push(() => document.removeEventListener("keydown", onKeydown));
+  };
+
+  const initPointerEffects = (cleanups: Array<() => void>) => {
+    if (reduced || !finePointer) return;
+
     const pointerTargets = document.querySelectorAll<HTMLElement>(
       ".article-card, .capability-card, .lane-card, .build-map-card, .contact-panel, .visual-frame, .hero-board"
     );
 
     pointerTargets.forEach((target) => {
-      target.addEventListener("pointermove", (event) => {
-        const bounds = target.getBoundingClientRect();
-        target.style.setProperty("--px", `${event.clientX - bounds.left}px`);
-        target.style.setProperty("--py", `${event.clientY - bounds.top}px`);
-        target.classList.add("is-pointed");
-      });
+      let frame = 0;
+      const onMove = (event: PointerEvent) => {
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+          const bounds = target.getBoundingClientRect();
+          target.style.setProperty("--px", `${event.clientX - bounds.left}px`);
+          target.style.setProperty("--py", `${event.clientY - bounds.top}px`);
+          target.classList.add("is-pointed");
+          frame = 0;
+        });
+      };
+      const onLeave = () => target.classList.remove("is-pointed");
 
-      target.addEventListener("pointerleave", () => {
-        target.classList.remove("is-pointed");
+      target.addEventListener("pointermove", onMove, { passive: true });
+      target.addEventListener("pointerleave", onLeave);
+      cleanups.push(() => {
+        target.removeEventListener("pointermove", onMove);
+        target.removeEventListener("pointerleave", onLeave);
       });
     });
 
@@ -127,15 +338,21 @@
       const host = magnet.closest<HTMLElement>(".lane-card, .btn, .article-card");
       if (!host) return;
 
-      host.addEventListener("pointermove", (event) => {
+      const onMove = (event: PointerEvent) => {
         const bounds = host.getBoundingClientRect();
         const x = (event.clientX - bounds.left) / bounds.width - 0.5;
         const y = (event.clientY - bounds.top) / bounds.height - 0.5;
         magnet.style.transform = `translate(${x * 10}px, ${y * 10}px)`;
-      });
-
-      host.addEventListener("pointerleave", () => {
+      };
+      const onLeave = () => {
         magnet.style.transform = "";
+      };
+
+      host.addEventListener("pointermove", onMove);
+      host.addEventListener("pointerleave", onLeave);
+      cleanups.push(() => {
+        host.removeEventListener("pointermove", onMove);
+        host.removeEventListener("pointerleave", onLeave);
       });
     });
 
@@ -144,17 +361,221 @@
       steps[0]?.classList.add("is-active");
 
       steps.forEach((step) => {
-        step.addEventListener("pointerenter", () => {
-          steps.forEach((item) => item.classList.toggle("is-active", item === step));
-        });
-        step.addEventListener("focusin", () => {
-          steps.forEach((item) => item.classList.toggle("is-active", item === step));
+        const onEnter = () => steps.forEach((item) => item.classList.toggle("is-active", item === step));
+        step.addEventListener("pointerenter", onEnter);
+        step.addEventListener("focusin", onEnter);
+        cleanups.push(() => {
+          step.removeEventListener("pointerenter", onEnter);
+          step.removeEventListener("focusin", onEnter);
         });
       });
     });
-  }
+  };
 
-  if (!reduced) {
-    document.documentElement.classList.add("motion-ready");
+  const initReveals = () => {
+    revealObserver?.disconnect();
+
+    document
+      .querySelectorAll<HTMLElement>(
+        ".section > .container, .section.container, .section-tight.container, .card-grid, .article-grid, .process-list, .notice-row"
+      )
+      .forEach((target) => {
+        if (target.matches("[data-reveal], [data-reveal-group]")) return;
+        if (target.closest("[data-gsap-handled]")) return;
+        if (target.dataset.gsapHandled !== undefined) return;
+        target.dataset.revealAuto = "";
+      });
+
+    const revealTargets = document.querySelectorAll(
+      "[data-reveal]:not([data-gsap-handled]), [data-reveal-group]:not([data-gsap-handled]), [data-reveal-auto]:not([data-gsap-handled])"
+    );
+
+    if (reduced || !("IntersectionObserver" in window)) {
+      revealTargets.forEach((el) => el.classList.add("is-in"));
+      return;
+    }
+
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-in");
+          revealObserver?.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -4% 0px" }
+    );
+
+    revealTargets.forEach((el) => revealObserver?.observe(el));
+  };
+
+  const initAnchors = (cleanups: Array<() => void>) => {
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      const onClick = (event: Event) => {
+        const href = anchor.getAttribute("href");
+        if (!href || href === "#") return;
+        const target = document.querySelector(href);
+        if (!(target instanceof HTMLElement)) return;
+        event.preventDefault();
+        scrollToTarget(href);
+      };
+      anchor.addEventListener("click", onClick);
+      cleanups.push(() => anchor.removeEventListener("click", onClick));
+    });
+  };
+
+  const initFooter = (cleanups: Array<() => void>) => {
+    const footer = document.querySelector<HTMLElement>(".footer");
+    if (footer && !reduced && finePointer) {
+      const onMove = (event: PointerEvent) => {
+        const bounds = footer.getBoundingClientRect();
+        const x = ((event.clientX - bounds.left) / bounds.width) * 100;
+        footer.style.setProperty("--footer-glow-x", `${x}%`);
+      };
+      footer.addEventListener("pointermove", onMove, { passive: true });
+      cleanups.push(() => footer.removeEventListener("pointermove", onMove));
+    }
+
+    const footerBrand = document.querySelector<HTMLElement>(".brand--footer");
+    if (footerBrand && !reduced && "IntersectionObserver" in window) {
+      brandObserver?.disconnect();
+      brandObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) footerBrand.classList.add("is-visible");
+          });
+        },
+        { threshold: 0.3, rootMargin: "0px 0px -10% 0px" }
+      );
+      brandObserver.observe(footerBrand);
+    }
+  };
+
+  const initMobileNav = (cleanups: Array<() => void>) => {
+    const siteNav = document.querySelector<HTMLElement>("[data-site-nav]");
+    const menuToggle = document.querySelector<HTMLElement>("[data-menu-toggle]");
+    if (!siteNav || !menuToggle) return;
+
+    const onToggle = () => {
+      const isOpen = siteNav.classList.contains("is-open");
+      if (isOpen) {
+        siteNav.querySelectorAll<HTMLElement>(".nav-link, .btn").forEach((link, i) => {
+          link.style.animationDelay = `${i * 30}ms`;
+          link.classList.add("nav-link--enter");
+        });
+      }
+    };
+
+    menuToggle.addEventListener("click", onToggle);
+    cleanups.push(() => menuToggle.removeEventListener("click", onToggle));
+  };
+
+  const showStaticContent = () => {
+    document
+      .querySelectorAll("[data-reveal], [data-reveal-group], [data-reveal-auto]")
+      .forEach((el) => el.classList.add("is-in"));
+  };
+
+  const initContentNav = (cleanups: Array<() => void>) => {
+    document.querySelectorAll<HTMLElement>("[data-content-nav]").forEach((nav) => {
+      const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>("[data-content-nav-link]"));
+      if (!links.length) return;
+
+      const sections = links
+        .map((link) => {
+          const id = link.getAttribute("href")?.slice(1);
+          return id ? document.getElementById(id) : null;
+        })
+        .filter((section): section is HTMLElement => section instanceof HTMLElement);
+
+      if (!sections.length) return;
+
+      let activeId = "";
+
+      const setActive = (id: string) => {
+        if (activeId === id) return;
+        activeId = id;
+        let activeLink: HTMLAnchorElement | null = null;
+
+        links.forEach((link) => {
+          const active = link.getAttribute("href") === `#${id}`;
+          link.classList.toggle("is-active", active);
+          if (active) {
+            link.setAttribute("aria-current", "location");
+            activeLink = link;
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+
+        if (activeLink && nav.scrollHeight > nav.clientHeight + 4) {
+          activeLink.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
+        }
+      };
+
+      const update = () => {
+        const offset = getHeaderHeight() + 24;
+        let current = sections[0];
+        for (const section of sections) {
+          if (section.getBoundingClientRect().top <= offset) current = section;
+          else break;
+        }
+        if (current?.id) setActive(current.id);
+      };
+
+      let frame = 0;
+      const onScroll = () => {
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+          update();
+          frame = 0;
+        });
+      };
+
+      update();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+      cleanups.push(() => {
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
+      });
+    });
+  };
+
+  const initPageMotion = () => {
+    try {
+      pageCleanup?.();
+      const cleanups: Array<() => void> = [];
+      pageCleanup = () => {
+        cleanups.forEach((fn) => fn());
+        revealObserver?.disconnect();
+      };
+
+      setPageMode();
+      showStaticContent();
+      bindHeaderScroll();
+      initAnchors(cleanups);
+      initContentNav(cleanups);
+      initMobileNav(cleanups);
+
+      initRoutingVisuals(cleanups);
+      initDashboardPanels(cleanups);
+
+      if (isHome()) {
+        initLivingHero(cleanups);
+        initPointerEffects(cleanups);
+        initFooter(cleanups);
+      }
+    } catch (error) {
+      console.error("SiteMotion init failed:", error);
+      root.classList.add("static-page");
+      showStaticContent();
+    }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPageMotion, { once: true });
+  } else {
+    initPageMotion();
   }
 </script>

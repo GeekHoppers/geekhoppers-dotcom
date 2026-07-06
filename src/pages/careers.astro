@@ -3,34 +3,92 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
 import PageHero from "../components/PageHero.astro";
 import SectionIntro from "../components/SectionIntro.astro";
-import { careerLanes } from "../data/site";
+import { careerLanes, openRoles } from "../data/site";
+
+function applyMailto(role: (typeof openRoles)[number]) {
+  const body = [
+    "Hi Geek Hoppers team,",
+    "",
+    `I would like to apply for the ${role.title} role.`,
+    "",
+    "Background:",
+    "",
+    "Portfolio / GitHub:",
+    "",
+    "Availability:",
+  ].join("\n");
+
+  return `mailto:${role.applyEmail}?subject=${encodeURIComponent(role.applySubject)}&body=${encodeURIComponent(body)}`;
+}
 ---
 
 <BaseLayout
-  title="Careers"
-  description="Future role lanes at Geekhoppers for engineers, designers, AEM specialists, AI/data builders, and early-career talent."
+  title="Careers · Engineering Roles at Geek Hoppers"
+  description="Open roles and future engineering lanes at Geek Hoppers for interns, engineers, designers, AEM specialists, and AI/data builders."
   active="company"
 >
   <PageHero
     label="Careers"
     title="Build digital systems with care."
-    description="We are shaping a studio for people who like precise interfaces, clear thinking, reliable execution, and technical craft. Open roles are future-facing, but strong builders can stay visible."
-    primaryHref="#introduction"
-    primaryLabel="Register Interest"
+    description="We are shaping a studio for people who like precise interfaces, clear thinking, reliable execution, and technical craft."
+    primaryHref="#open-roles"
+    primaryLabel="Open roles"
     secondaryHref="/contact/"
     secondaryLabel="Talk to Us"
-    visual="stack"
+    visual="none"
   />
+
+  <section id="open-roles" class="section container">
+    <SectionIntro
+      label="Open roles"
+      title="Current openings."
+      description="Apply directly for live roles. For future lanes below, you can still register interest through a general note."
+    />
+    <div class="card-grid">
+      {openRoles.map((role) => (
+        <article class="capability-card career-role-card card-interactive">
+          <span class="article-meta">Open / {role.type}</span>
+          <h3>{role.title}</h3>
+          <p>{role.description}</p>
+          <dl class="career-role-meta">
+            <div>
+              <dt>Location</dt>
+              <dd>{role.location}</dd>
+            </div>
+            {role.stipend && (
+              <div>
+                <dt>Stipend</dt>
+                <dd>{role.stipend}</dd>
+              </div>
+            )}
+          </dl>
+          <div class="career-role-block">
+            <p class="article-meta">Requirements</p>
+            <ul>
+              {role.requirements.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+          <div class="career-role-block">
+            <p class="article-meta">Nice to have</p>
+            <ul>
+              {role.niceToHave.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+          <Button href={applyMailto(role)} showArrow>Apply via email</Button>
+        </article>
+      ))}
+    </div>
+  </section>
 
   <section id="introduction" class="section container">
     <SectionIntro
       label="Future roles"
       title="Future role lanes."
-      description="These lanes describe the kind of capability Geekhoppers expects to grow around. If one feels like your work, send a focused signal."
+      description="These lanes describe the kind of capability Geek Hoppers expects to grow around. If one feels like your work, send a note with your background and the kind of systems you like building."
     />
     <div class="card-grid">
       {careerLanes.map((lane) => (
-        <article class="capability-card career-lane-card">
+        <article class="capability-card career-lane-card card-interactive" data-cursor-label="Learn →">
           <span class="article-meta">Status / Future</span>
           <h3>{lane.title}</h3>
           <p>{lane.summary}</p>
@@ -47,23 +105,6 @@ import { careerLanes } from "../data/site";
     </div>
   </section>
 
-  <section class="section split-band">
-    <div class="container">
-      <SectionIntro
-        label="Work values"
-        title="The kind of work we respect."
-        description="The culture signal is simple: craft over shortcuts, clear thinking, reliable execution, taste and restraint, and learning in public."
-      />
-      <div class="card-grid">
-        {["Craft over shortcuts", "Clear thinking", "Reliable execution", "Taste and restraint", "Learning in public"].map((value) => (
-          <div class="capability-card capability-card--ghost">
-            <h3 class="value-card__title">{value}</h3>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <section class="section container">
     <div class="grid-12 grid-align-center">
       <div class="span-7">
@@ -74,8 +115,38 @@ import { careerLanes } from "../data/site";
         />
       </div>
       <div class="span-5 cta-inline">
-        <Button href="/contact/">Send Your Signal</Button>
+        <Button href="/contact/">Send a note</Button>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .career-role-card {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .career-role-meta {
+    display: grid;
+    gap: 0.65rem;
+    margin: 0;
+  }
+
+  .career-role-meta dt {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .career-role-meta dd {
+    margin: 0.2rem 0 0;
+  }
+
+  .career-role-block ul {
+    margin: 0.35rem 0 0;
+    padding-left: 1.1rem;
+    color: var(--muted);
+  }
+</style>

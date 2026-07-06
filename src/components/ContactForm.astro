@@ -1,9 +1,28 @@
 ---
 import Button from "./Button.astro";
-import { inspirations, services, site } from "../data/site";
+import {
+  getContactFormAction,
+  getGoogleFormEntryId,
+  isContactFormConfigured,
+} from "../lib/contactForm";
+import { inspirations, services } from "../data/site";
 
-const formEndpoint =
-  import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT ?? `https://formsubmit.co/ajax/${site.email}`;
+const formEndpoint = getContactFormAction();
+const formConfigured = isContactFormConfigured();
+const googleFormFieldMap = {
+  "Full name": getGoogleFormEntryId("fullName"),
+  "Work email": getGoogleFormEntryId("workEmail"),
+  Phone: getGoogleFormEntryId("phone"),
+  Company: getGoogleFormEntryId("company"),
+  "Service lane": getGoogleFormEntryId("serviceLane"),
+  "Project type": getGoogleFormEntryId("projectType"),
+  Timeline: getGoogleFormEntryId("timeline"),
+  "Reference link": getGoogleFormEntryId("referenceLink"),
+  "Inspiration context": getGoogleFormEntryId("inspirationContext"),
+  "Project brief": getGoogleFormEntryId("projectBrief"),
+  "Privacy consent": getGoogleFormEntryId("privacyConsent"),
+  "Source context": getGoogleFormEntryId("sourceContext"),
+};
 ---
 
 <form
@@ -14,10 +33,13 @@ const formEndpoint =
   novalidate
 >
   <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="form-honeypot" aria-hidden="true" />
-  <input type="hidden" name="_subject" value="Geekhoppers project inquiry" />
-  <input type="hidden" name="_template" value="table" />
-  <input type="hidden" name="_captcha" value="false" />
   <input type="hidden" name="Source context" data-source-context />
+  <div class="form-progress" aria-hidden="true">
+    <div class="form-progress__bar">
+      <div class="form-progress__fill" data-form-progress></div>
+    </div>
+    <span class="form-progress__label" data-form-progress-label>0% complete</span>
+  </div>
   <div class="field">
     <label for="full-name">Full name</label>
     <input id="full-name" name="Full name" autocomplete="name" required placeholder="John Doe" />
@@ -86,8 +108,7 @@ const formEndpoint =
   <div class="consent-field field-full">
     <input id="privacy-consent" name="Privacy consent" type="checkbox" value="Accepted" required data-privacy-consent />
     <label class="consent-label" for="privacy-consent">
-      I agree that Geekhoppers may use the information I share to respond to this inquiry.
-      See our <a href="/privacy/">privacy policy</a>.
+      I agree that Geek Hoppers may use the information I share to respond to this inquiry.
     </label>
   </div>
   <div class="field-full form-status" role="status" aria-live="polite" data-form-status hidden></div>
@@ -153,8 +174,8 @@ const formEndpoint =
   }
 </style>
 
-<script>
-  const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+<script define:vars={{ formConfigured, googleFormFieldMap }}>
+  const form = document.querySelector("[data-contact-form]");
   if (form) {
   const status = form.querySelector<HTMLElement>("[data-form-status]");
   const submitButton = form.querySelector<HTMLButtonElement>("[data-submit-button]");
@@ -162,11 +183,48 @@ const formEndpoint =
   const service = params.get("service");
   const inspiration = params.get("inspiration") || params.get("template");
   const reference = params.get("reference");
-  const projectType = form.querySelector<HTMLSelectElement>("[data-project-type]");
-  const inspirationSelect = form.querySelector<HTMLSelectElement>("[data-inspiration-select]");
-  const referenceInput = form.querySelector<HTMLInputElement>("[data-reference-link]");
-  const sourceContext = form.querySelector<HTMLInputElement>("[data-source-context]");
-  const brief = form.querySelector<HTMLTextAreaElement>("#project-brief");
+  const projectType = form.querySelector("[data-project-type]");
+  const inspirationSelect = form.querySelector("[data-inspiration-select]");
+  const referenceInput = form.querySelector("[data-reference-link]");
+  const sourceContext = form.querySelector("[data-source-context]");
+  const brief = form.querySelector("#project-brief");
+  const progressFill = form.querySelector("[data-form-progress]");
+  const progressLabel = form.querySelector("[data-form-progress-label]");
+
+  const requiredFields = form.querySelectorAll(
+    "input[required], select[required], textarea[required]"
+  );
+
+  const updateProgress = () => {
+    let filled = 0;
+    requiredFields.forEach((field) => {
+      if (field.type === "checkbox") {
+        if ((field as HTMLInputElement).checked) filled++;
+      } else if (field.value.trim()) {
+        filled++;
+      }
+    });
+    const pct = Math.round((filled / requiredFields.length) * 100);
+    if (progressFill) progressFill.style.width = `${pct}%`;
+    if (progressLabel) progressLabel.textContent = `${pct}% complete`;
+  };
+
+  form.querySelectorAll(".field input, .field select, .field textarea").forEach((input) => {
+    const field = input.closest(".field");
+    const sync = () => {
+      if (field) {
+        field.classList.toggle("is-filled", Boolean(input.value?.trim()));
+        field.classList.toggle("is-focused", document.activeElement === input);
+      }
+      updateProgress();
+    };
+    input.addEventListener("focus", sync);
+    input.addEventListener("blur", sync);
+    input.addEventListener("input", sync);
+    input.addEventListener("change", sync);
+  });
+
+  updateProgress();
 
   if (service && projectType) projectType.value = service;
   if (inspiration && inspirationSelect) inspirationSelect.value = inspiration;
@@ -181,7 +239,7 @@ const formEndpoint =
     brief.placeholder = `Context: ${context}. Tell us what you want to build, improve, migrate, or validate...`;
   }
 
-  const showStatus = (message: string, state: "success" | "error") => {
+  const showStatus = (message, state) => {
     if (!status) return;
     status.hidden = false;
     status.dataset.state = state;
@@ -200,8 +258,7 @@ const formEndpoint =
       return;
     }
 
-    const endpoint = form.action;
-    if (!endpoint) {
+    if (!formConfigured || !form.action) {
       showStatus("The inquiry form is not configured yet. Email info@geekhoppers.com directly.", "error");
       return;
     }
@@ -214,13 +271,24 @@ const formEndpoint =
     showStatus("Sending your inquiry...", "success");
 
     try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" },
-      });
+      const payload = new FormData(form);
+      const googlePayload = new FormData();
+      for (const [formName, entryId] of Object.entries(googleFormFieldMap)) {
+        if (!entryId) continue;
+        const value = payload.get(formName);
+        if (value == null || value === "") continue;
+        googlePayload.append(entryId, String(value));
+      }
 
-      if (!response.ok) throw new Error("Submission failed");
+      if ([...googlePayload.keys()].length === 0) {
+        throw new Error("Google Form field mapping is not configured");
+      }
+
+      await fetch(form.action, {
+        method: "POST",
+        mode: "no-cors",
+        body: googlePayload,
+      });
 
       form.reset();
       if (sourceContext) sourceContext.value = context;

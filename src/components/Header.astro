@@ -1,5 +1,5 @@
 ---
-import { aemServices, digitalServices, getServicePath, navItems } from "../data/site";
+import { aemServices, digitalServices, getServicePath, isNavItemVisible, navItems } from "../data/site";
 import Button from "./Button.astro";
 
 interface Props {
@@ -7,23 +7,41 @@ interface Props {
 }
 
 const { active = "" } = Astro.props;
+const primaryNavItems = navItems.filter(
+  (item) => !["work", "inspirations", "services"].includes(item.id) && isNavItemVisible(item.id)
+);
 ---
 
 <header class="site-header">
   <span class="site-progress" aria-hidden="true"></span>
   <div class="container header-inner">
-    <a class="brand" href="/" aria-label="Geekhoppers home">
+    <a class="brand" href="/" aria-label="Geek Hoppers home">
       <img class="brand-logo" src="/gh-logo.png" alt="" width="34" height="34" decoding="async" />
-      <span class="brand-name">Geekhoppers</span>
+      <span class="brand-name">Geek Hoppers</span>
     </a>
     <nav id="site-nav" class="site-nav" data-site-nav aria-label="Primary navigation">
-      <a
-        class:list={["nav-link", { "is-active": active === "work" }]}
-        href="/inspirations/"
-        aria-current={active === "work" ? "page" : undefined}
-      >
-        Work
-      </a>
+      {isNavItemVisible("work") && (
+        <details class="nav-dropdown nav-dropdown--work" data-nav-dropdown>
+          <summary class:list={["nav-link", "nav-link--summary", { "is-active": active === "work" }]}>
+            <span>Work</span>
+            <svg class="nav-chevron" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+              <path d="M1.5 3.5 5 7 8.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </summary>
+          <div class="nav-dropdown-panel nav-dropdown-panel--compact">
+            <a href="/work/">Lab work & patterns</a>
+          </div>
+        </details>
+      )}
+      {navItems.filter((item) => item.id === "inspirations").map((item) => (
+        <a
+          class:list={["nav-link", { "is-active": active === item.id }]}
+          href={item.href}
+          aria-current={active === item.id ? "page" : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
       <details class="nav-dropdown" data-nav-dropdown>
         <summary class:list={["nav-link", "nav-link--summary", { "is-active": active === "services" }]}>
           <span>Services</span>
@@ -32,19 +50,20 @@ const { active = "" } = Astro.props;
           </svg>
         </summary>
         <div class="nav-dropdown-panel">
-          <div class="nav-dropdown-col">
+          <span class="nav-dropdown-indicator" aria-hidden="true"></span>
+          <div class="nav-dropdown-col" data-dropdown-col="digital">
             <p class="nav-dropdown-title">Digital Engineering</p>
             <a href="/services/digital-engineering/">Overview</a>
             {digitalServices.map((service) => <a href={getServicePath(service)}>{service.title}</a>)}
           </div>
-          <div class="nav-dropdown-col">
+          <div class="nav-dropdown-col" data-dropdown-col="aem">
             <p class="nav-dropdown-title">Adobe Experience Manager</p>
             <a href="/services/adobe-experience-manager/">AEM Overview</a>
             {aemServices.map((service) => <a href={getServicePath(service)}>{service.title}</a>)}
           </div>
         </div>
       </details>
-      {navItems.filter((item) => !["work", "services"].includes(item.id)).map((item) => (
+      {primaryNavItems.map((item) => (
         <a
           class:list={["nav-link", { "is-active": active === item.id }]}
           href={item.href}
@@ -107,5 +126,18 @@ const { active = "" } = Astro.props;
     });
     menu?.classList.remove("is-open");
     toggle?.setAttribute("aria-expanded", "false");
+  });
+
+  dropdowns.forEach((dropdown) => {
+    const panel = dropdown.querySelector<HTMLElement>(".nav-dropdown-panel");
+    const cols = dropdown.querySelectorAll<HTMLElement>("[data-dropdown-col]");
+    cols.forEach((col) => {
+      col.addEventListener("mouseenter", () => {
+        panel?.setAttribute("data-active-col", col.dataset.dropdownCol ?? "digital");
+      });
+    });
+    dropdown.addEventListener("toggle", () => {
+      if (dropdown.open) panel?.setAttribute("data-active-col", "digital");
+    });
   });
 </script>

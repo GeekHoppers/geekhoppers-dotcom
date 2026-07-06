@@ -7,10 +7,9 @@ import { site } from "../data/site";
 ---
 
 <BaseLayout
-  title="Contact"
-  description="Contact Geekhoppers to discuss a website, web application, AI workflow, data dashboard, or Adobe Experience Manager project."
+  title="Contact · Start a Project Inquiry"
+  description="Contact Geek Hoppers to discuss a website, web application, AI workflow, data dashboard, or Adobe Experience Manager project."
   active="contact"
-  noFooterCta
 >
   <PageHero
     label="Contact"
@@ -19,7 +18,7 @@ import { site } from "../data/site";
     primaryHref="#project-inquiry"
     primaryLabel="Start Inquiry"
     secondaryHref={`mailto:${site.email}`}
-    secondaryLabel="Email Geekhoppers"
+    secondaryLabel="Email Geek Hoppers"
     visual="inquiry"
   />
 
@@ -31,7 +30,7 @@ import { site } from "../data/site";
     </div>
   </section>
 
-  <section id="project-inquiry" class="section container">
+  <section id="project-inquiry" class="section-compact container contact-inquiry">
     <div class="grid-12">
       <div class="span-8 sharp-panel panel-padding" data-reveal>
         <p class="section-label section-label--accent">Project inquiry</p>
@@ -57,39 +56,47 @@ import { site } from "../data/site";
             <p class="article-meta">Hours</p>
             <p>{site.hours}</p>
           </div>
+          <div>
+            <p class="article-meta">Connect</p>
+            <p>
+              <a href={site.linkedin} rel="noopener noreferrer">LinkedIn</a>
+              {" · "}
+              <a href={site.instagram} rel="noopener noreferrer">Instagram</a>
+            </p>
+          </div>
         </div>
         <div class="contact-panel">
-          <p class="section-label">Best first signal</p>
+          <p class="section-label">What to include</p>
           <p class="text-muted">
-            A rough brief is enough. Send the desired outcome, known constraints,
-            timeline, and any existing documentation or design files.
+            Start here: the outcome you need, your timeline, and what already exists.
+            A rough brief is enough — designs, docs, or links help us respond faster.
           </p>
         </div>
       </aside>
     </div>
   </section>
 
-  <section class="section container">
+  <section class="section-compact container contact-routes">
     <SectionIntro
       reveal
-      label="Route selector"
+      label="Lane guide"
       title="Not sure which lane fits?"
-      description="Use the closest signal. The first conversation can correct the route."
+      description="Pick the closest match. The first conversation will clarify whether digital engineering or AEM is the right path."
     />
     <div class="card-grid" data-reveal-group>
-      <a class="article-card" href="/contact/#project-inquiry">
+      <a class="article-card card-interactive" href="/contact/#project-inquiry" data-cursor-label="Select →">
         <span class="article-meta">Digital Engineering</span>
         <h3>I need to launch a digital product from scratch.</h3>
       </a>
-      <a class="article-card" href="/contact/#project-inquiry">
+      <a class="article-card card-interactive" href="/contact/#project-inquiry" data-cursor-label="Select →">
         <span class="article-meta">Enterprise AEM</span>
         <h3>We need to migrate or scale our Adobe ecosystem.</h3>
       </a>
-      <a class="article-card" href="/contact/#project-inquiry">
+      <a class="article-card card-interactive" href="/contact/#project-inquiry" data-cursor-label="Select →">
         <span class="article-meta">AI & Data</span>
         <h3>I want to integrate AI into an existing workflow.</h3>
       </a>
-      <a class="article-card" href="/contact/#project-inquiry">
+      <a class="article-card card-interactive" href="/contact/#project-inquiry" data-cursor-label="Select →">
         <span class="article-meta">Exploratory</span>
         <h3>I have a rough idea and need help shaping it.</h3>
       </a>

@@ -1,0 +1,123 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import ContentLayout from "../components/ContentLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { site } from "../data/site";
+
+const studioValues = [
+  "Craft over shortcuts",
+  "Clear thinking",
+  "Reliable execution",
+  "Taste and restraint",
+  "Learning in public",
+];
+---
+
+<BaseLayout
+  title="About Geek Hoppers · Digital Engineering Studio"
+  description="Geek Hoppers is a Noida-based engineering studio for websites, web applications, AI workflows, data systems, and Adobe Experience Manager programs."
+  active="company"
+>
+  <PageHero
+    label="About"
+    title="A studio built for systems your team can keep running."
+    description="Geek Hoppers is an engineering studio in Noida. We work with startups, product teams, and enterprise programs that need clear architecture, fast interfaces, and honest handoff."
+    primaryHref="/contact/"
+    primaryLabel="Start a project"
+    secondaryHref="/careers/"
+    secondaryLabel="Careers"
+    visual="routing"
+    visualLabel="Studio lanes"
+  />
+
+  <section class="section-compact container">
+    <ContentLayout
+      navLabel="On this page"
+      navAriaLabel="About sections"
+      navItems={[
+        { id: "story", label: "Founding story" },
+        { id: "delivery", label: "What we deliver" },
+        { id: "values", label: "Values" },
+        { id: "clients", label: "Client context" },
+        { id: "location", label: "Location" },
+        { id: "team", label: "Team" },
+      ]}
+    >
+      <section id="story" class="content-section">
+        <p class="section-label section-label--accent">Founding story</p>
+        <h2 class="headline headline--tight">Small, senior-led engineering from Noida.</h2>
+        <p class="subhead">
+          Geek Hoppers is a software development and AI solutions company based in Noida, India,
+          working across digital engineering and enterprise Adobe Experience Manager (AEM) programs.
+          We keep engagements small and senior-led — the people who scope a project are the same
+          people who build it.
+        </p>
+      </section>
+
+      <section id="delivery" class="content-section">
+        <p class="section-label section-label--accent">What we deliver</p>
+        <h2 class="headline headline--tight">Websites, products, data, AI workflows, and AEM programs.</h2>
+        <p class="subhead">
+          Typical engagements include marketing sites, SaaS interfaces, internal tools,
+          analytics dashboards, AI-assisted workflows, and AEM component or migration work.
+        </p>
+      </section>
+
+      <section id="values" class="content-section">
+        <p class="section-label section-label--accent">Values</p>
+        <h2 class="headline headline--tight">The kind of work we respect.</h2>
+        <div class="card-grid about-values-grid">
+          {studioValues.map((value) => (
+            <div class="about-value-card card-interactive">
+              <h3>{value}</h3>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="clients" class="content-section content-section--inset">
+        <p class="section-label">Client context</p>
+        <h2 class="headline content-section__title">Experience across product and enterprise work.</h2>
+        <ul class="about-facts">
+          <li>15+ projects delivered</li>
+          <li>
+            Our engineers bring hands-on Adobe Experience Manager experience from enterprise projects
+            at previous companies — we're building our first AEM programs under the Geek Hoppers name.
+          </li>
+          <li>Work with startups, growing product teams, and enterprise marketing platforms</li>
+          <li>Category-level references available on request — we do not publish unverified praise</li>
+        </ul>
+      </section>
+
+      <section id="location" class="content-section">
+        <p class="section-label section-label--accent">Location</p>
+        <h2 class="headline headline--tight">Based in Noida. Remote-friendly delivery.</h2>
+        <p class="subhead">
+          The studio is headquartered in {site.location}. Most projects run as remote-first
+          engagements with structured async updates, shared documentation, and timezone-aware
+          check-ins for distributed product and marketing teams.
+        </p>
+        <p class="subhead">
+          On-site workshops or discovery sessions are available in the NCR region when a project
+          benefits from in-room architecture review or authoring walkthroughs.
+        </p>
+      </section>
+
+      <section id="team" class="content-section">
+        <p class="section-label section-label--accent">Team</p>
+        <h2 class="headline headline--tight">Engineers, designers, and AEM specialists.</h2>
+        <p class="subhead">
+          The studio is led by a small core team of full-stack engineers, interface designers,
+          and AEM platform specialists. Named profiles and leadership bios are being published
+          with client approval — for now, start with a project conversation and we will match
+          you with the right lane lead.
+        </p>
+        <div class="hero-actions content-actions">
+          <Button href="/contact/">Talk to the studio</Button>
+          <Button href={site.linkedin} variant="secondary">LinkedIn</Button>
+        </div>
+      </section>
+    </ContentLayout>
+  </section>
+</BaseLayout>

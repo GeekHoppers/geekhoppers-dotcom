@@ -7,9 +7,9 @@ import { getInspirationPath, getServicePath, inspirations, serviceLookup } from 
 ---
 
 <BaseLayout
-  title="Inspirations"
-  description="Geekhoppers reference directions for SaaS dashboards, e-commerce platforms, AI workflows, AEM content operations, startup MVPs, healthcare portals, and portfolio systems."
-  active="work"
+  title="Inspirations · Reference Directions"
+  description="Geek Hoppers reference directions for SaaS dashboards, e-commerce platforms, AI workflows, AEM content operations, startup MVPs, healthcare portals, and portfolio systems."
+  active="inspirations"
 >
   <PageHero
     label="References"
@@ -17,8 +17,8 @@ import { getInspirationPath, getServicePath, inspirations, serviceLookup } from 
     description="These are labeled concepts and service directions, not invented client case studies. Use them to point a project conversation toward the right shape."
     primaryHref="/contact/"
     primaryLabel="Start With a Reference"
-    secondaryHref="/wall-of-love/"
-    secondaryLabel="Client Notes"
+    secondaryHref="/work/"
+    secondaryLabel="View Work"
     visual="dashboard"
   />
 
@@ -35,11 +35,11 @@ import { getInspirationPath, getServicePath, inspirations, serviceLookup } from 
       reveal
       label="Reference index"
       title="Choose the closest direction."
-      description="Each page explains the fit, feature set, possible stack, and related Geekhoppers services."
+      description="Each page explains the fit, feature set, possible stack, and related Geek Hoppers services."
     />
     <div class="card-grid" data-reveal-group>
       {inspirations.map((item) => (
-        <a class="article-card" href={getInspirationPath(item)}>
+        <a class="article-card card-interactive" href={getInspirationPath(item)} data-cursor-label="View →">
           <span class="article-meta">{item.type} / {item.category}</span>
           <h2>{item.title}</h2>
           <p>{item.summary}</p>
@@ -62,7 +62,7 @@ import { getInspirationPath, getServicePath, inspirations, serviceLookup } from 
         {inspirations.slice(0, 4).map((item) => {
           const firstService = serviceLookup.get(item.serviceSlugs[0]);
           return firstService && (
-            <a class="article-card" href={getServicePath(firstService)} style="background: transparent; border-color: rgba(255,255,255,.16);">
+            <a class="article-card card-interactive" href={getServicePath(firstService)} data-cursor-label="View →" style="background: transparent; border-color: rgba(255,255,255,.16);">
               <span class="article-meta">Related service</span>
               <h3 style="color: var(--inverse-ink);">{firstService.title}</h3>
             </a>

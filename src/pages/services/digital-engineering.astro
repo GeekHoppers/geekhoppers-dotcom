@@ -9,7 +9,7 @@ import { digitalServices, getServicePath, processSteps } from "../../data/site";
 
 <BaseLayout
   title="Digital Engineering Services"
-  description="Geekhoppers digital engineering services for websites, web applications, AI workflows, data dashboards, and ongoing support."
+  description="Geek Hoppers digital engineering services for websites, web applications, AI workflows, data dashboards, and ongoing support."
   active="services"
 >
   <PageHero
@@ -31,7 +31,7 @@ import { digitalServices, getServicePath, processSteps } from "../../data/site";
     />
     <div class="card-grid">
       {digitalServices.map((service) => (
-        <a class="article-card" href={getServicePath(service)}>
+        <a class="article-card card-interactive" href={getServicePath(service)} data-cursor-label="View →">
           <span class="article-meta">Digital engineering</span>
           <h3>{service.title}</h3>
           <p>{service.description}</p>
@@ -66,13 +66,13 @@ import { digitalServices, getServicePath, processSteps } from "../../data/site";
       <div class="span-6">
         <SectionIntro
           label="Next step"
-          title="Start with the closest digital signal."
+          title="Start with the closest digital service."
           description="Even if the scope is not fully defined, the first inquiry can map the project into the right lane."
         />
         <Button href="/contact/?service=web-application-development">Start a Digital Inquiry</Button>
       </div>
       <div class="span-6">
-        <HeroVisual variant="stack" />
+        <HeroVisual variant="stack" label="Delivery flow" />
       </div>
     </div>
   </section>

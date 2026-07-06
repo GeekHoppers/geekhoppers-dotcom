@@ -1,0 +1,125 @@
+---
+const defaultGaMeasurementId = "G-CRR2480SV0";
+const configuredGaMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID?.trim();
+const gaId =
+  configuredGaMeasurementId && configuredGaMeasurementId !== "G-XXXXXXXXXX"
+    ? configuredGaMeasurementId
+    : defaultGaMeasurementId;
+---
+
+{gaId && (
+  <div class="cookie-consent" data-cookie-consent hidden>
+    <div class="cookie-consent__panel" role="dialog" aria-labelledby="cookie-consent-title" aria-live="polite">
+      <p id="cookie-consent-title" class="cookie-consent__title">Cookie preferences</p>
+      <p class="cookie-consent__copy">
+        We use cookies for essential site function and Google Analytics (GA4) to understand how visitors use the site.
+        You can accept analytics cookies or continue with essential cookies only.
+      </p>
+      <div class="cookie-consent__actions">
+        <button type="button" class="btn btn--compact" data-cookie-accept>Accept analytics</button>
+        <button type="button" class="btn btn--secondary btn--compact" data-cookie-essential>Essential only</button>
+      </div>
+    </div>
+  </div>
+)}
+
+<style>
+  .cookie-consent {
+    position: fixed;
+    inset: auto 1rem 1rem;
+    z-index: 120;
+    max-width: 26rem;
+  }
+
+  .cookie-consent__panel {
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: 0 12px 32px oklch(18% 0.02 258 / 0.12);
+  }
+
+  .cookie-consent__title {
+    margin: 0 0 0.45rem;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .cookie-consent__copy {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .cookie-consent__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+  }
+
+  .btn--compact {
+    min-height: 2.35rem;
+    padding-inline: 0.95rem;
+    font-size: 0.82rem;
+  }
+
+  @media (min-width: 48rem) {
+    .cookie-consent {
+      inset: auto 1.5rem 1.5rem auto;
+    }
+  }
+</style>
+
+{gaId && (
+  <script define:vars={{ gaId }}>
+    const storageKey = "gh-cookie-consent";
+    const banner = document.querySelector("[data-cookie-consent]");
+    const acceptButton = document.querySelector("[data-cookie-accept]");
+    const essentialButton = document.querySelector("[data-cookie-essential]");
+
+    const loadAnalytics = () => {
+      if (window.__ghGaLoaded) return;
+      window.__ghGaLoaded = true;
+
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+      document.head.appendChild(script);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      window.gtag = gtag;
+      gtag("js", new Date());
+      gtag("config", gaId, { anonymize_ip: true });
+    };
+
+    const hideBanner = () => {
+      if (!banner) return;
+      banner.hidden = true;
+    };
+
+    const stored = localStorage.getItem(storageKey);
+    if (stored === "analytics") {
+      loadAnalytics();
+    } else if (stored === "essential") {
+      hideBanner();
+    } else if (banner) {
+      banner.hidden = false;
+    }
+
+    acceptButton?.addEventListener("click", () => {
+      localStorage.setItem(storageKey, "analytics");
+      loadAnalytics();
+      hideBanner();
+    });
+
+    essentialButton?.addEventListener("click", () => {
+      localStorage.setItem(storageKey, "essential");
+      hideBanner();
+    });
+  </script>
+)}

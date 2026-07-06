@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Button from "../../components/Button.astro";
-import HeroVisual from "../../components/HeroVisual.astro";
+import ContentLayout from "../../components/ContentLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import SectionIntro from "../../components/SectionIntro.astro";
 import { getServicePath, serviceRouteEntries, serviceLookup, type Service } from "../../data/site";
@@ -30,7 +30,7 @@ const serviceJsonLd = {
   description: service.seoDescription,
   provider: {
     "@type": "Organization",
-    name: "Geekhoppers",
+    name: "Geek Hoppers",
   },
   areaServed: "Global",
   serviceType: service.group,
@@ -64,84 +64,91 @@ const serviceJsonLd = {
     </div>
   </section>
 
-  <section class="section container">
-    <div class="grid-12" style="align-items: start;">
-      <div class="span-5">
-        <SectionIntro
-          label="Capabilities"
-          title="What this service includes."
-          description={service.tagline}
-        />
-        <div class="chip-row">
-          {service.outcomes.map((outcome) => <span class="chip">{outcome}</span>)}
-        </div>
-      </div>
-      <div class="span-7 card-grid">
-        {service.capabilities.map((capability) => (
-          <div class="capability-card">
-            <span class="article-meta">Capability</span>
-            <h3>{capability}</h3>
+  <section class="section-compact container">
+    <ContentLayout
+      navLabel="On this page"
+      navAriaLabel="Service sections"
+      navItems={[
+        { id: "capabilities", label: "Capabilities" },
+        { id: "technology-stack", label: "Technology stack" },
+        { id: "delivery-process", label: "Delivery process" },
+        ...(relatedServices.length > 0 ? [{ id: "related-services", label: "Related services" }] : []),
+      ]}
+    >
+      <section id="capabilities" class="content-section">
+        <div class="grid-12" style="align-items: start;">
+          <div class="span-5">
+            <SectionIntro
+              label="Capabilities"
+              title="What this service includes."
+              description={service.tagline}
+            />
+            <div class="chip-row">
+              {service.outcomes.map((outcome) => <span class="chip">{outcome}</span>)}
+            </div>
           </div>
-        ))}
-      </div>
-    </div>
-  </section>
+          <div class="span-7 card-grid">
+            {service.capabilities.map((capability) => (
+              <div class="capability-card">
+                <span class="article-meta">Capability</span>
+                <h3>{capability}</h3>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-  <section class="section split-band">
-    <div class="container grid-12" style="align-items: center;">
-      <div class="span-5">
+      <section id="technology-stack" class="content-section content-section--inset">
         <span class="hud-label">Technology stack</span>
-        <h2 class="headline" style="margin: 1.2rem 0 1rem;">Tools are chosen around the system, not the other way around.</h2>
+        <h2 class="headline content-section__title">Tools are chosen around the system, not the other way around.</h2>
         <p class="subhead">
           The stack below represents common tooling for this work. Final choices depend on the current platform,
           team maturity, hosting constraints, and handoff requirements.
         </p>
-      </div>
-      <div class="span-7">
-        <div class="chip-row">
+        <div class="chip-row" style="margin-top: 1rem;">
           {service.techStack.map((tech) => <span class="chip">{tech}</span>)}
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <section class="section container">
-    <SectionIntro
-      label="Delivery process"
-      title="How the engagement usually moves."
-      description="The steps are intentionally explicit so project conversations start with sequence, ownership, and review points."
-    />
-    <div class="process-list">
-      {service.process.map((step, index) => (
-        <div class="process-step">
-          <span class="step-index">{String(index + 1).padStart(2, "0")}</span>
-          <div>
-            <h3>{step.title}</h3>
-            <p>{step.description}</p>
-          </div>
+      <section id="delivery-process" class="content-section">
+        <SectionIntro
+          label="Delivery process"
+          title="How the engagement usually moves."
+          description="The steps are intentionally explicit so project conversations start with sequence, ownership, and review points."
+        />
+        <div class="process-list">
+          {service.process.map((step, index) => (
+            <div class="process-step">
+              <span class="step-index">{String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </div>
+            </div>
+          ))}
         </div>
-      ))}
-    </div>
-  </section>
+      </section>
 
-  {relatedServices.length > 0 && (
-    <section class="section-tight container">
-      <SectionIntro
-        label="Related services"
-        title="Nearby service paths."
-        description="If this is close but not exact, these adjacent services may map better to the project."
-      />
-      <div class="card-grid">
-        {relatedServices.map((related) => (
-          <a class="article-card" href={getServicePath(related)}>
-            <span class="article-meta">{related.group}</span>
-            <h3>{related.title}</h3>
-            <p>{related.tagline}</p>
-          </a>
-        ))}
-      </div>
-    </section>
-  )}
+      {relatedServices.length > 0 && (
+        <section id="related-services" class="content-section">
+          <SectionIntro
+            label="Related services"
+            title="Nearby service paths."
+            description="If this is close but not exact, these adjacent services may map better to the project."
+          />
+          <div class="card-grid">
+            {relatedServices.map((related) => (
+              <a class="article-card" href={getServicePath(related)}>
+                <span class="article-meta">{related.group}</span>
+                <h3>{related.title}</h3>
+                <p>{related.tagline}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </ContentLayout>
+  </section>
 
   <section class="section split-band">
     <div class="container grid-12" style="align-items: center;">

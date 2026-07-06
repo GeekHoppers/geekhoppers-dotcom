@@ -1,20 +1,27 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import BlogCategoryFilter from "../../components/BlogCategoryFilter.astro";
 import PageHero from "../../components/PageHero.astro";
 import SectionIntro from "../../components/SectionIntro.astro";
-import { getBlogPath, posts } from "../../data/site";
+import { getBlogCategories, getBlogPath } from "../../lib/blog";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("blog")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+const categories = getBlogCategories(posts);
 ---
 
 <BaseLayout
-  title="Engineering Notes"
-  description="Engineering notes from Geekhoppers on scalable web applications, AI workflows, cybersecurity, and digital platform decisions."
+  title="Engineering Notes · Blog"
+  description="Engineering notes from Geek Hoppers on scalable web applications, AI workflows, cybersecurity, and digital platform decisions."
   active="blog"
 >
   <PageHero
     label="Engineering notes"
     title="Clear notes for teams building digital systems."
-    description="A compact library of architecture, product engineering, AI workflow, and platform notes from the Geekhoppers studio."
-    primaryHref="/blog/building-scalable-web-applications/"
+    description="A compact library of architecture, product engineering, AI workflow, and platform notes from the Geek Hoppers studio."
+    primaryHref={posts[0] ? getBlogPath(posts[0]) : "/blog/"}
     primaryLabel="Read Latest"
     secondaryHref="/contact/"
     secondaryLabel="Discuss a Build"
@@ -28,12 +35,21 @@ import { getBlogPath, posts } from "../../data/site";
       title="Latest field notes."
       description="The writing is intentionally practical: fewer predictions, more build decisions that affect real systems."
     />
-    <div class="article-grid" data-reveal-group>
+    <BlogCategoryFilter categories={categories} targetId="blog-index-grid" />
+    <div id="blog-index-grid" class="article-grid" data-reveal-group>
       {posts.map((post) => (
-        <a class="article-card" href={getBlogPath(post)}>
-          <span class="article-meta">{post.category} / {post.date} / {post.readTime}</span>
-          <h2>{post.title}</h2>
-          <p>{post.description}</p>
+        <a
+          class="article-card card-interactive"
+          href={getBlogPath(post)}
+          data-cursor-label="Read →"
+          data-blog-category={post.data.category}
+        >
+          <div class="article-card__top">
+            <span class="article-card__category" data-category={post.data.category}>{post.data.category}</span>
+            <span class="article-meta">{post.data.date.toISOString().slice(0, 10)} · {post.data.readTime}</span>
+          </div>
+          <h2>{post.data.title}</h2>
+          <p>{post.data.description}</p>
         </a>
       ))}
     </div>
@@ -49,8 +65,8 @@ import { getBlogPath, posts } from "../../data/site";
           AI, security, content platforms, and the practical constraints behind build decisions.
         </p>
       </div>
-      <div class="span-5 dashboard-visual" data-reveal="right" style="--d: 100ms;">
-        <div class="route-map">
+      <div class="span-5 editorial-topics" data-reveal="right" style="--d: 100ms;">
+        <div class="route-map route-map--on-dark">
           <div>architecture / scalability</div>
           <div>ai workflows / operations</div>
           <div>security / resilience</div>

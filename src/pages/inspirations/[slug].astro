@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Button from "../../components/Button.astro";
-import HeroVisual from "../../components/HeroVisual.astro";
+import ContentLayout from "../../components/ContentLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import SectionIntro from "../../components/SectionIntro.astro";
 import { getInspirationPath, getServicePath, inspirations, serviceLookup, type Inspiration } from "../../data/site";
@@ -29,7 +29,7 @@ const creativeWorkJsonLd = {
   description: inspiration.summary,
   creator: {
     "@type": "Organization",
-    name: "Geekhoppers",
+    name: "Geek Hoppers",
   },
 };
 ---
@@ -37,7 +37,7 @@ const creativeWorkJsonLd = {
 <BaseLayout
   title={inspiration.title}
   description={inspiration.summary}
-  active="work"
+  active="inspirations"
   canonicalPath={getInspirationPath(inspiration)}
   jsonLd={creativeWorkJsonLd}
 >
@@ -61,82 +61,89 @@ const creativeWorkJsonLd = {
     </div>
   </section>
 
-  <section class="section container">
-    <div class="grid-12" style="align-items: start;">
-      <div class="span-5">
-        <SectionIntro
-          label="Fit"
-          title="Who this direction fits."
-          description={inspiration.fit}
-        />
-        <Button href={`/contact/?inspiration=${inspiration.slug}`}>Start With This</Button>
-      </div>
-      <div class="span-7 card-grid">
-        {inspiration.features.map((feature) => (
-          <div class="capability-card">
-            <span class="article-meta">Pattern</span>
-            <h3>{feature}</h3>
+  <section class="section-compact container">
+    <ContentLayout
+      navLabel="On this page"
+      navAriaLabel="Reference sections"
+      navItems={[
+        { id: "fit", label: "Fit" },
+        { id: "possible-stack", label: "Possible stack" },
+        ...(relatedServices.length > 0 ? [{ id: "related-services", label: "Related services" }] : []),
+        ...(nearby.length > 0 ? [{ id: "nearby-references", label: "Nearby references" }] : []),
+      ]}
+    >
+      <section id="fit" class="content-section">
+        <div class="grid-12" style="align-items: start;">
+          <div class="span-5">
+            <SectionIntro
+              label="Fit"
+              title="Who this direction fits."
+              description={inspiration.fit}
+            />
+            <Button href={`/contact/?inspiration=${inspiration.slug}`}>Start With This</Button>
           </div>
-        ))}
-      </div>
-    </div>
-  </section>
+          <div class="span-7 card-grid">
+            {inspiration.features.map((feature) => (
+              <div class="capability-card">
+                <span class="article-meta">Pattern</span>
+                <h3>{feature}</h3>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-  <section class="section split-band">
-    <div class="container grid-12" style="align-items: center;">
-      <div class="span-5">
+      <section id="possible-stack" class="content-section content-section--inset">
         <span class="hud-label">Possible stack</span>
-        <h2 class="headline" style="margin: 1.2rem 0 1rem;">The final stack follows the constraints.</h2>
+        <h2 class="headline content-section__title">The final stack follows the constraints.</h2>
         <p class="subhead">
           This is a reference stack, not a promise. Discovery decides what should be built,
           integrated, migrated, or simplified.
         </p>
-      </div>
-      <div class="span-7">
-        <div class="chip-row">
+        <div class="chip-row" style="margin-top: 1rem;">
           {inspiration.techStack.map((tech) => <span class="chip">{tech}</span>)}
         </div>
-      </div>
-    </div>
+      </section>
+
+      {relatedServices.length > 0 && (
+        <section id="related-services" class="content-section">
+          <SectionIntro
+            label="Related services"
+            title="Service routes this reference touches."
+            description="Use these if you want to inspect the engineering capability behind this direction."
+          />
+          <div class="card-grid">
+            {relatedServices.map((service) => service && (
+              <a class="article-card" href={getServicePath(service)}>
+                <span class="article-meta">{service.group}</span>
+                <h3>{service.title}</h3>
+                <p>{service.tagline}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {nearby.length > 0 && (
+        <section id="nearby-references" class="content-section">
+          <SectionIntro
+            label="Nearby references"
+            title="Explore nearby directions."
+            description="Similar concepts and service references that may map closer to your project."
+          />
+          <div class="card-grid">
+            {nearby.map((item) => (
+              <a class="article-card" href={getInspirationPath(item)}>
+                <span class="article-meta">{item.type} / {item.category}</span>
+                <h3>{item.title}</h3>
+                <p>{item.summary}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </ContentLayout>
   </section>
-
-  {relatedServices.length > 0 && (
-    <section class="section container">
-      <SectionIntro
-        label="Related services"
-        title="Service routes this reference touches."
-        description="Use these if you want to inspect the engineering capability behind this direction."
-      />
-      <div class="card-grid">
-        {relatedServices.map((service) => service && (
-          <a class="article-card" href={getServicePath(service)}>
-            <span class="article-meta">{service.group}</span>
-            <h3>{service.title}</h3>
-            <p>{service.tagline}</p>
-          </a>
-        ))}
-      </div>
-    </section>
-  )}
-
-  {nearby.length > 0 && (
-    <section class="section-tight container">
-      <SectionIntro
-        label="Nearby references"
-        title="Explore nearby directions."
-        description="Similar concepts and service references that may map closer to your project."
-      />
-      <div class="card-grid">
-        {nearby.map((item) => (
-          <a class="article-card" href={getInspirationPath(item)}>
-            <span class="article-meta">{item.type} / {item.category}</span>
-            <h3>{item.title}</h3>
-            <p>{item.summary}</p>
-          </a>
-        ))}
-      </div>
-    </section>
-  )}
 
   <section class="section split-band">
     <div class="container grid-12" style="align-items: center;">

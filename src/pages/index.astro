@@ -6,39 +6,25 @@ import HeroVisual from "../components/HeroVisual.astro";
 import HomeHero from "../components/HomeHero.astro";
 import LaneCards from "../components/LaneCards.astro";
 import SectionIntro from "../components/SectionIntro.astro";
-import { getBlogPath, getInspirationPath, inspirations, posts } from "../data/site";
+import { getBlogPath } from "../lib/blog";
+import { getInspirationPath, inspirations } from "../data/site";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("blog"))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
 ---
 
 <BaseLayout
-  title="Geekhoppers | Reliable Digital Systems"
-  description="Geekhoppers designs and develops websites, web applications, AI workflows, data dashboards, and Adobe Experience Manager solutions for startups, growing teams, and enterprise programs."
+  title="Geek Hoppers | Reliable Digital Systems"
+  description="Geek Hoppers designs and develops websites, web applications, AI workflows, data dashboards, and Adobe Experience Manager solutions for startups, growing teams, and enterprise programs."
   active=""
+  home
 >
   <HomeHero
     title={"Build the digital system your team can <em>actually run</em>."}
-    description="Geekhoppers designs and ships websites, web applications, AI workflows, data dashboards, and Adobe Experience Manager programs with clear architecture, fast interfaces, and handoff logic your team can keep using."
+    description="We build the system, then hand it over so your team can run it. Clear architecture. No black boxes."
   />
-
-  <section class="proof-strip proof-strip--dossier">
-    <div class="container proof-grid">
-      <div class="proof-item" data-reveal>
-        <strong>01</strong>
-        <span>Clarify the brief</span>
-      </div>
-      <div class="proof-item" data-reveal>
-        <strong>02</strong>
-        <span>Map the architecture</span>
-      </div>
-      <div class="proof-item" data-reveal>
-        <strong>03</strong>
-        <span>Build the interface</span>
-      </div>
-      <div class="proof-item" data-reveal>
-        <strong>04</strong>
-        <span>Keep it useful</span>
-      </div>
-    </div>
-  </section>
 
   <section class="section decision-deck">
     <div class="container decision-deck__grid">
@@ -50,17 +36,17 @@ import { getBlogPath, getInspirationPath, inspirations, posts } from "../data/si
         <article>
           <span>Signal</span>
           <h3>What is the system supposed to make easier?</h3>
-          <p>We turn vague business intent into visible user flows, data needs, content rules, and risk points.</p>
+          <p>We map the brief into user flows, content rules, and integration risks before anyone writes production code.</p>
         </article>
         <article>
           <span>Shape</span>
           <h3>Where should the architecture bend?</h3>
-          <p>The implementation plan follows constraints: team ownership, CMS needs, integrations, release cadence, and future support.</p>
+          <p>CMS ownership, release cadence, and who maintains what after launch decide the stack — not the other way around.</p>
         </article>
         <article>
           <span>Ship</span>
           <h3>How does the team keep using it after launch?</h3>
-          <p>Performance, accessibility, authoring, analytics, and maintenance are designed into the build instead of patched later.</p>
+          <p>Authoring docs, performance budgets, and support paths are part of delivery — not a post-launch patch list.</p>
         </article>
       </div>
     </div>
@@ -79,7 +65,7 @@ import { getBlogPath, getInspirationPath, inspirations, posts } from "../data/si
 
   <section class="quote-band" data-reveal>
     <div class="container">
-      <p>Less theatre. More system.</p>
+      <p class="quote-band__statement">Less theatre.<br />More system.</p>
     </div>
   </section>
 
@@ -101,7 +87,7 @@ import { getBlogPath, getInspirationPath, inspirations, posts } from "../data/si
       </div>
       <div class="span-6" data-reveal>
         <div class="visual-frame visual-frame--dark">
-          <HeroVisual variant="stack" />
+          <HeroVisual variant="dashboard" label="AEM metrics" signalIndex={2} maxBars={5} />
         </div>
       </div>
     </div>
@@ -111,12 +97,17 @@ import { getBlogPath, getInspirationPath, inspirations, posts } from "../data/si
     <div class="container">
       <SectionIntro
         reveal
-        title="Selected references"
-        description="Concrete build directions that help teams choose the right project shape before a proposal."
+        label="Inspirations"
+        title="Reference directions to start a conversation."
+        description="Not client case studies — labeled concepts and service shapes you can use to frame a project brief."
       />
-      <div class="card-grid">
-        {inspirations.slice(0, 3).map((item) => (
-          <a class="article-card card-interactive" href={getInspirationPath(item)} data-reveal>
+      <div class="references-scroll">
+        {inspirations.slice(0, 6).map((item) => (
+          <a
+            class="article-card card-interactive"
+            href={getInspirationPath(item)}
+            data-cursor-label="View →"
+          >
             <span class="article-meta">{item.type} · {item.category}</span>
             <h3>{item.title}</h3>
             <p>{item.summary}</p>
@@ -124,7 +115,7 @@ import { getBlogPath, getInspirationPath, inspirations, posts } from "../data/si
         ))}
       </div>
       <div class="section-action">
-        <Button href="/inspirations/" variant="secondary" showArrow>View all references</Button>
+        <Button href="/inspirations/" variant="secondary" showArrow>All inspirations</Button>
       </div>
     </div>
   </section>
@@ -137,11 +128,14 @@ import { getBlogPath, getInspirationPath, inspirations, posts } from "../data/si
         description="Short essays on architecture, AI, security, and growth decisions."
       />
       <div class="article-grid">
-        {posts.slice(0, 3).map((post) => (
-          <a class="article-card card-interactive" href={getBlogPath(post)} data-reveal>
-            <span class="article-meta">{post.category} · {post.readTime}</span>
-            <h3>{post.title}</h3>
-            <p>{post.description}</p>
+        {posts.map((post) => (
+          <a class="article-card card-interactive" href={getBlogPath(post)} data-cursor-label="Read →">
+            <div class="article-card__top">
+              <span class="article-card__category" data-category={post.data.category}>{post.data.category}</span>
+              <span class="article-meta">{post.data.readTime}</span>
+            </div>
+            <h3>{post.data.title}</h3>
+            <p>{post.data.description}</p>
           </a>
         ))}
       </div>

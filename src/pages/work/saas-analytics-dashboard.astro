@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+
 import Button from "../../components/Button.astro";
 import PageHero from "../../components/PageHero.astro";
 import SectionIntro from "../../components/SectionIntro.astro";
@@ -7,8 +8,9 @@ import SectionIntro from "../../components/SectionIntro.astro";
 
 <BaseLayout
   title="SaaS Analytics Dashboard Direction"
-  description="A Geekhoppers work/lab direction for a refined SaaS analytics dashboard with dense information design, sharp hierarchy, and technical motion."
+  description="A Geek Hoppers work/lab direction for a refined SaaS analytics dashboard with dense information design, sharp hierarchy, and technical motion."
   active="work"
+  noindex
 >
   <PageHero
     label="Work lab"
@@ -73,15 +75,15 @@ import SectionIntro from "../../components/SectionIntro.astro";
       description="Operational users do not need a hero dashboard. They need an interface that keeps controls stable, data comparable, and anomalies easy to find."
     />
     <div class="card-grid">
-      <div class="capability-card">
+      <div class="capability-card card-interactive" data-cursor-label="Detail">
         <h3>Stable dimensions</h3>
         <p>Cards, controls, charts, and labels keep fixed proportions so new data does not shift the layout unexpectedly.</p>
       </div>
-      <div class="capability-card">
+      <div class="capability-card card-interactive" data-cursor-label="Detail">
         <h3>Semantic color</h3>
         <p>Indigo marks active signals and focus states. Neutral structure carries the rest of the interface.</p>
       </div>
-      <div class="capability-card">
+      <div class="capability-card card-interactive" data-cursor-label="Detail">
         <h3>Scan-first hierarchy</h3>
         <p>Typography and line work establish grouping before decorative elements appear.</p>
       </div>

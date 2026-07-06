@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
+import ContentLayout from "../components/ContentLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import { faqGroups } from "../data/site";
 
@@ -21,29 +22,30 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title="FAQ"
-  description="Answers to common questions about Geekhoppers services, AEM work, process, pricing, support, privacy, and project inquiries."
+  title="Frequently Asked Questions — AEM, Process & Services"
+  description="Answers to common questions about Geek Hoppers services, AEM work, process, pricing, support, privacy, and project inquiries."
   active=""
   jsonLd={faqJsonLd}
 >
   <PageHero
     label="FAQ"
     title="Answers before the first conversation."
-    description="Start here if you are comparing service lanes, trying to understand the project process, or checking how Geekhoppers handles AEM, support, pricing, and privacy."
+    description="Start here if you are comparing service lanes, trying to understand the project process, or checking how Geek Hoppers handles AEM, support, pricing, and privacy."
     primaryHref="/contact/"
-    primaryLabel="Contact Geekhoppers"
+    primaryLabel="Contact Geek Hoppers"
     secondaryHref="/services/"
     secondaryLabel="Explore Services"
-    visual="stack"
+    visual="none"
   />
 
-  <section class="section container faq-layout">
-    <nav class="faq-nav" aria-label="FAQ categories" data-reveal="left">
-      {faqGroups.map((group) => <a href={`#${group.id}`}>{group.title}</a>)}
-    </nav>
-    <div data-reveal="right" style="--d: 80ms;">
+  <section class="section-compact container">
+    <ContentLayout
+      navLabel="Topics"
+      navAriaLabel="FAQ categories"
+      navItems={faqGroups.map((group) => ({ id: group.id, label: group.title }))}
+    >
       {faqGroups.map((group) => (
-        <section class="faq-group" id={group.id} data-reveal>
+        <section class="faq-group" id={group.id}>
           <h2>{group.title}</h2>
           {group.id === "aem" && (
             <div class="status-note" style="margin-bottom: 1rem;">
@@ -64,7 +66,7 @@ const faqJsonLd = {
           ))}
         </section>
       ))}
-      <div class="sharp-panel" data-reveal style="padding: clamp(1.5rem, 4vw, 2.5rem);">
+      <div class="sharp-panel" style="padding: clamp(1.5rem, 4vw, 2.5rem);">
         <h2 class="headline" style="margin-bottom: 1rem;">Still deciding what to ask?</h2>
         <p class="subhead">
           Send the rough version. We will help clarify whether you need a website,
@@ -75,6 +77,6 @@ const faqJsonLd = {
           <Button href="/services/" variant="secondary">Explore Services</Button>
         </div>
       </div>
-    </div>
+    </ContentLayout>
   </section>
 </BaseLayout>

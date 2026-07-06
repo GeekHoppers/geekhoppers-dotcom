@@ -1,0 +1,25 @@
+---
+export type ContentNavItem = {
+  id: string;
+  label: string;
+};
+
+interface Props {
+  items: ContentNavItem[];
+  label?: string;
+  ariaLabel?: string;
+}
+
+const { items, label = "On this page", ariaLabel = "Page sections" } = Astro.props;
+---
+
+<nav class="content-nav" data-content-nav aria-label={ariaLabel}>
+  <p class="content-nav__label">{label}</p>
+  <ol class="content-nav__list">
+    {items.map((item) => (
+      <li>
+        <a href={`#${item.id}`} data-content-nav-link>{item.label}</a>
+      </li>
+    ))}
+  </ol>
+</nav>

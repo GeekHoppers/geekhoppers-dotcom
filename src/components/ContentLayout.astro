@@ -1,0 +1,18 @@
+---
+import ContentNav, { type ContentNavItem } from "./ContentNav.astro";
+
+interface Props {
+  navItems: ContentNavItem[];
+  navLabel?: string;
+  navAriaLabel?: string;
+}
+
+const { navItems, navLabel, navAriaLabel } = Astro.props;
+---
+
+<div class="content-layout">
+  <ContentNav items={navItems} label={navLabel} ariaLabel={navAriaLabel} />
+  <div class="content-layout__body" data-content-body>
+    <slot />
+  </div>
+</div>

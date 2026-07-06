@@ -1,36 +1,5 @@
-:root {
-  color-scheme: light;
-  --surface: oklch(99.4% 0.003 265);
-  --surface-subtle: oklch(96.8% 0.006 265);
-  --surface-raised: oklch(100% 0 0);
-  --surface-low: var(--surface-subtle);
-  --surface-mid: oklch(93% 0.008 265);
-  --ink: oklch(19% 0.025 265);
-  --muted: oklch(38% 0.024 255);
-  --faint: oklch(50% 0.018 250);
-  --line: oklch(19% 0.025 265 / 0.11);
-  --line-strong: oklch(19% 0.025 265 / 0.24);
-  --accent: oklch(48% 0.2 275);
-  --accent-strong: oklch(42% 0.21 275);
-  --accent-soft: oklch(94% 0.03 275);
-  --inverse: oklch(19% 0.025 265);
-  --inverse-ink: oklch(96% 0.008 265);
-  --danger: oklch(52% 0.18 28);
-
-  --font-display: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-  --container: 1120px;
-  --page-x: clamp(1.5rem, 5vw, 4rem);
-  --section-y: clamp(5rem, 9vw, 7.5rem);
-  --gutter: clamp(1.25rem, 2vw, 1.75rem);
-  --radius: 0px;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
-  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --header-height: 4.25rem;
-}
+@import "./tokens.css";
+@import "./site-overrides.css";
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -47,7 +16,7 @@ body {
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.65;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -96,10 +65,11 @@ p, li { text-wrap: pretty; }
 
 .section {
   padding-block: var(--section-y);
-  content-visibility: auto;
-  contain-intrinsic-size: auto 600px;
 }
-.section-tight { padding-block: clamp(3rem, 6vw, 4.5rem); }
+.section-tight { padding-block: clamp(1.75rem, 3.5vw, 2.75rem); }
+.section-compact { padding-block: clamp(1.5rem, 3vw, 2.25rem); }
+.contact-inquiry { padding-bottom: clamp(1.25rem, 3vw, 2rem); }
+.contact-routes { padding-top: clamp(1.25rem, 3vw, 2rem); }
 .section-action {
   margin-top: 2rem;
   display: flex;
@@ -382,11 +352,7 @@ p, li { text-wrap: pretty; }
   width: 2.125rem;
   height: 2.125rem;
   flex-shrink: 0;
-  border-radius: calc(var(--radius) - 1px);
   object-fit: contain;
-  background: var(--ink);
-  border: 1px solid var(--line-strong);
-  padding: 0.22rem;
 }
 
 .brand--footer .brand-logo {
@@ -746,14 +712,17 @@ p, li { text-wrap: pretty; }
 .hero-title {
   max-width: min(10ch, 100%);
   margin-bottom: clamp(1rem, 2vw, 1.35rem);
-  color: oklch(99% 0.004 260);
   font-size: clamp(3.8rem, 7.7vw, 7rem);
   letter-spacing: 0;
   line-height: 0.92;
+}
+
+.hero--living .hero-title {
+  color: oklch(99% 0.004 260);
   text-shadow: 0 0 36px oklch(60% 0.18 250 / 0.22);
 }
 
-.hero-title em {
+.hero--living .hero-title em {
   display: inline-block;
   color: oklch(78% 0.16 250);
   text-shadow: 0 0 26px oklch(66% 0.2 250 / 0.38);
@@ -1077,9 +1046,11 @@ p, li { text-wrap: pretty; }
   padding: 0.85rem;
 }
 
-.mini-chart i {
+.mini-chart i,
+.mini-chart__bar i {
   display: block;
   flex: 1;
+  width: 100%;
   height: var(--bar);
   border-radius: 2px 2px 0 0;
   background: var(--accent);
@@ -1220,6 +1191,67 @@ p, li { text-wrap: pretty; }
   height: 0.45rem;
   border-radius: 50%;
   background: var(--accent);
+}
+
+.journal-page--filled {
+  gap: 0.75rem;
+}
+
+.journal-page__title,
+.inquiry-card--filled > span {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.journal-page__list {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.journal-page__note {
+  margin: 0;
+  color: var(--faint);
+  font-size: 0.78rem;
+}
+
+.inquiry-card--filled p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.inquiry-card--filled strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.inquiry-path--filled {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.about-facts {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.about-facts li + li {
+  margin-top: 0.45rem;
 }
 
 @keyframes stack-enter {
@@ -2059,41 +2091,9 @@ html.motion-ready .process-list.is-in::before {
 
 
 /* FAQ */
-.faq-layout {
-  display: grid;
-  grid-template-columns: 14rem minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: start;
-}
 
-.faq-nav {
-  position: sticky;
-  top: calc(var(--header-height) + 1rem);
-  display: grid;
-  gap: 0.25rem;
-}
 
-.faq-nav a {
-  border-left: 2px solid var(--line);
-  color: var(--muted);
-  font-size: 0.84rem;
-  font-weight: 500;
-  padding: 0.45rem 0.75rem;
-  transition:
-    border-color 220ms var(--ease-standard),
-    color 220ms var(--ease-standard),
-    padding-left 280ms var(--ease-out),
-    background-color 220ms var(--ease-standard);
-}
-
-.faq-nav a:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  padding-left: 1rem;
-  background: oklch(48% 0.2 275 / 0.04);
-}
-
-.faq-group { scroll-margin-top: calc(var(--header-height) + 1.5rem); margin-bottom: 2.5rem; }
+.faq-group { scroll-margin-top: calc(var(--header-height) + 1rem); margin-bottom: 1.5rem; }
 
 .faq-group h2 {
   border-bottom: 1px solid var(--line);
@@ -2171,21 +2171,115 @@ html.motion-ready .process-list.is-in::before {
   transform: translateY(0);
 }
 
-/* Article & legal */
-.article-shell {
+/* Unified content navigation (legal, FAQ, blog, services, inspirations) */
+.content-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 14rem;
-  gap: clamp(2rem, 4vw, 3rem);
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  align-items: start;
 }
 
-.article-body { max-width: 68ch; }
+.content-nav {
+  position: sticky;
+  top: calc(var(--header-height) + 0.75rem);
+  align-self: start;
+  max-height: calc(100dvh - var(--header-height) - 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-subtle);
+  padding: 0.75rem;
+}
 
-.timeline--article {
-  margin-top: 1.25rem;
+.content-nav__label {
+  margin: 0 0 0.55rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.content-nav__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.1rem;
+}
+
+.content-nav a {
+  display: block;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.35;
+  padding: 0.4rem 0.65rem;
+  transition:
+    border-color 180ms var(--ease-standard),
+    color 180ms var(--ease-standard),
+    background-color 180ms var(--ease-standard);
+}
+
+.content-nav a:hover,
+.content-nav a.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: oklch(48% 0.2 275 / 0.04);
+}
+
+.content-nav a.is-active {
+  font-weight: 600;
+}
+
+.content-layout__body {
+  min-width: 0;
+}
+
+.content-layout__body [id] {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.content-section + .content-section {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  padding-top: clamp(1.5rem, 3vw, 2.25rem);
+  border-top: 1px solid var(--line);
+}
+
+.content-section--inset {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-subtle);
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.content-section--inset + .content-section,
+.content-section + .content-section--inset {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  padding-top: clamp(1.5rem, 3vw, 2.25rem);
+  border-top: 1px solid var(--line);
+}
+
+.content-section__title {
+  margin: 0.85rem 0 0.75rem;
+}
+
+.content-actions {
+  margin-top: 1.5rem;
+}
+
+.article-body {
+  max-width: 68ch;
 }
 
 .headline--cta {
   margin: 1.2rem 0 1rem;
+}
+
+.article-body section:first-child h2 {
+  margin-top: 0;
 }
 
 .article-body h2 {
@@ -2219,41 +2313,22 @@ html.motion-ready .process-list.is-in::before {
   line-height: 1.2;
 }
 
-.article-aside {
-  position: sticky;
-  top: calc(var(--header-height) + 1rem);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface-subtle);
-  padding: 1rem;
+.legal-status {
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
 }
 
-.legal-layout {
-  display: grid;
-  grid-template-columns: 14rem minmax(0, 1fr);
-  gap: clamp(2rem, 4vw, 3rem);
-}
-
-.legal-nav {
-  position: sticky;
-  top: calc(var(--header-height) + 1rem);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface-subtle);
-  padding: 0.85rem;
-}
-
-.legal-nav a {
-  display: block;
-  color: var(--muted);
-  font-size: 0.9rem;
-  padding: 0.35rem 0;
+.legal-status p {
+  margin: 0.75rem 0 0;
 }
 
 .legal-content section {
-  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+  scroll-margin-top: calc(var(--header-height) + 1rem);
   border-bottom: 1px solid var(--line);
-  padding-block: 1.5rem;
+  padding-block: 1rem;
+}
+
+.legal-content section:first-child {
+  padding-top: 0;
 }
 
 .legal-content h2 {
@@ -2462,6 +2537,18 @@ html.motion-ready .hero--living.is-sequenced [data-entrance] {
   }
 }
 
+/* Static pages — no reveal gating */
+html.static-page [data-reveal],
+html.static-page [data-reveal-group] > *,
+html.static-page [data-reveal-auto],
+html.reduced-motion [data-reveal],
+html.reduced-motion [data-reveal-group] > *,
+html.reduced-motion [data-reveal-auto] {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
+
 /* Scroll reveal — content visible without JS */
 [data-reveal],
 [data-reveal-group] > * {
@@ -2576,12 +2663,10 @@ html.motion-ready [data-reveal="right"].is-in {
 /* Build map — vertical phase stack */
 .build-map {
   padding-block: var(--section-y);
-  content-visibility: auto;
-  contain-intrinsic-size: auto 720px;
 }
 
 .build-map-head {
-  margin-bottom: clamp(2rem, 4vw, 3rem);
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
 }
 
 .build-map-stack {
@@ -2814,12 +2899,16 @@ html.motion-ready [data-reveal="right"].is-in {
     grid-template-columns: 1fr;
   }
 
-  .lane-grid, .footer-grid, .faq-layout,
-  .article-shell, .legal-layout {
+  .lane-grid, .footer-grid, .content-layout,
+  .content-layout {
     grid-template-columns: 1fr;
   }
 
-  .faq-nav, .article-aside, .legal-nav { position: static; }
+  .content-nav {
+    position: static;
+    max-height: none;
+    order: -1;
+  }
 
   .footer-cta-copy, .footer-cta-action { grid-column: 1; }
   .footer-cta-action { justify-content: flex-start; }
@@ -3003,17 +3092,6 @@ html.motion-ready [data-reveal="right"].is-in {
 /* ==========================================================================
    Dossier System Pass
    ========================================================================== */
-:root {
-  --signal: oklch(51% 0.21 274);
-  --signal-blue: oklch(58% 0.18 238);
-  --signal-ink: oklch(13% 0.025 258);
-  --signal-paper: oklch(98.8% 0.006 255);
-  --signal-panel: oklch(100% 0 0);
-  --signal-wash: oklch(94.5% 0.018 260);
-  --signal-rule: oklch(18% 0.025 258 / 0.14);
-  --container: 1280px;
-}
-
 html {
   background:
     linear-gradient(90deg, oklch(20% 0.02 258 / 0.035) 1px, transparent 1px),
@@ -3044,9 +3122,9 @@ body {
 }
 
 .brand-logo {
-  background: var(--ink);
-  border: 1px solid var(--line-strong);
-  padding: 0.22rem;
+  background: transparent;
+  border: none;
+  padding: 0;
 }
 
 .brand-name {
@@ -3127,10 +3205,10 @@ body {
 
 /* Home hero */
 .hero--dossier {
-  min-height: calc(100svh - var(--header-height));
+  min-height: auto;
   display: grid;
-  align-items: center;
-  padding-block: clamp(3rem, 7vw, 6rem) clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem);
   background:
     linear-gradient(180deg, oklch(100% 0 0 / 0.74), oklch(96.8% 0.015 255 / 0.88)),
     radial-gradient(ellipse 60% 44% at 72% 35%, oklch(57% 0.18 250 / 0.18), transparent 72%);
@@ -3169,14 +3247,14 @@ body {
 .hero-dossier__top {
   border-bottom: 1px solid var(--signal-rule);
   padding-bottom: clamp(1rem, 2vw, 1.3rem);
-  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+  margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem);
 }
 
 .hero-dossier__grid {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(22rem, 0.8fr);
-  gap: clamp(2rem, 6vw, 5rem);
-  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
 }
 
 .hero-dossier__copy {
@@ -3225,7 +3303,7 @@ body {
 
 .hero-board__surface {
   position: relative;
-  min-height: clamp(21rem, 35vw, 31rem);
+  min-height: clamp(16rem, 28vw, 22rem);
   overflow: hidden;
   background:
     linear-gradient(90deg, var(--signal-rule) 1px, transparent 1px),
@@ -3262,7 +3340,7 @@ body {
 }
 
 .route-path--hot {
-  stroke: var(--signal);
+  stroke: var(--amber, oklch(72% 0.17 55));
   stroke-width: 2.2;
   stroke-dasharray: 15 10;
   animation: route-pulse 4.4s linear infinite;
@@ -3309,8 +3387,8 @@ body {
 
 .hero-dossier__ledger {
   border-top: 1px solid var(--signal-rule);
-  margin-top: clamp(2rem, 5vw, 4.25rem);
-  padding-top: 1rem;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: 0.85rem;
 }
 
 @keyframes scan-pass {
@@ -3325,7 +3403,7 @@ body {
 
 /* Shared page heroes */
 .hero:not(.hero--dossier):not(.hero--living) {
-  padding-block: clamp(4rem, 8vw, 7rem);
+  padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
   background:
     linear-gradient(180deg, oklch(100% 0 0 / 0.76), oklch(96.8% 0.012 255 / 0.9));
   border-bottom: 1px solid var(--signal-rule);
@@ -3684,8 +3762,7 @@ body {
 .dashboard-visual,
 .sharp-panel,
 .contact-panel,
-.article-aside,
-.legal-nav {
+.content-nav {
   border-color: var(--signal-rule);
   background: oklch(100% 0 0 / 0.72);
 }
@@ -3914,7 +3991,6 @@ html.motion-ready [data-reveal-auto].is-in {
    Full Turbo Cohesion Pass
    ========================================================================== */
 :root {
-  --accent: var(--signal);
   --accent-strong: oklch(43% 0.2 274);
   --accent-soft: oklch(94% 0.035 268);
   --surface: var(--signal-paper);
@@ -4085,6 +4161,7 @@ body {
 }
 
 .trace.live {
+  stroke: var(--amber, oklch(72% 0.17 55));
   animation: route-pulse 5.4s linear infinite;
 }
 
@@ -4101,8 +4178,8 @@ body {
   justify-content: space-between;
   gap: 1rem;
   border-bottom: 1px solid var(--signal-rule);
-  padding-bottom: 1rem;
-  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  padding-bottom: 0.85rem;
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
   color: oklch(38% 0.03 255);
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -4223,22 +4300,6 @@ body {
 
 .proof-strip--dossier .proof-item {
   position: relative;
-  overflow: hidden;
-}
-
-.proof-strip--dossier .proof-item::after {
-  content: "";
-  position: absolute;
-  inset: auto 1.25rem 1rem;
-  height: 1px;
-  background: linear-gradient(90deg, oklch(82% 0.15 270), transparent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 420ms var(--ease-out);
-}
-
-.proof-strip--dossier .proof-item:hover::after {
-  transform: scaleX(1);
 }
 
 .decision-deck {
@@ -4301,6 +4362,10 @@ body {
   .article-grid > .article-card:first-child .article-meta,
   .article-grid > .article-card:first-child p {
     color: oklch(94% 0.012 255 / 0.78);
+  }
+
+  .article-grid > .article-card:first-child .article-card__top {
+    width: 100%;
   }
 
   .article-grid > .article-card:first-child h2,
@@ -4564,4 +4629,557 @@ html.motion-ready .build-map-stack.is-in::before {
   .contact-panel {
     transform: none !important;
   }
+}
+
+/* ==========================================================================
+   Awwwards Cohesion — Motion & Identity Upgrade
+   Inspired by: Linear, Stripe, Vercel, Obys, Locomotive, Basement, Raycast
+   ========================================================================== */
+
+/* --- Extended Color Tokens --- */
+:root {
+  --signal-violet: oklch(47% 0.23 290);     /* deeper purple for AEM */
+  --signal-glow: oklch(72% 0.18 265);       /* lighter glow/hover accent */
+  --amber: oklch(72% 0.17 55);              /* "live" status — technical amber */
+  --amber-dim: oklch(55% 0.14 55);
+  --surface-glass: oklch(100% 0 0 / 0.65);
+  --surface-frost: oklch(97% 0.008 260 / 0.88);
+}
+
+/* --- Letter-spacing at Display Scale --- */
+/* Optical tightening at large sizes: characters pull together */
+.hero-title {
+  letter-spacing: -0.02em;
+}
+
+.quote-band p {
+  letter-spacing: -0.04em;
+}
+
+.display {
+  letter-spacing: -0.012em;
+}
+
+/* --- HUD Label Typing Cursor Blink --- */
+/* Terminal DNA à la Basement Studio */
+.hud-label::after,
+.hero-hud::after {
+  content: "";
+  display: inline-block;
+  width: 0.48em;
+  height: 0.82em;
+  margin-left: 0.22em;
+  background: var(--signal);
+  animation: cursor-blink 1.15s step-end infinite;
+  vertical-align: middle;
+  opacity: 0;
+  transition: opacity 300ms;
+}
+
+.hero--dossier .hud-label::after,
+.hero--dossier .hero-hud::after {
+  opacity: 1;
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* --- Kinetic Quote Band — Giant Typographic Treatment --- */
+/* "Less theatre. More system." à la Obys Agency */
+.quote-band {
+  overflow: hidden;
+  min-height: clamp(22rem, 40vw, 36rem);
+  position: relative;
+}
+
+.quote-band p {
+  font-size: clamp(4rem, 11.5vw, 9.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  max-width: none;
+  position: relative;
+}
+
+.quote-band__statement {
+  display: block;
+}
+
+.quote-band .container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: inherit;
+}
+
+/* Shimmer sweep across the quote band */
+.quote-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, oklch(100% 0 0 / 0.1) 50%, transparent 68%);
+  animation: quote-shimmer 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes quote-shimmer {
+  0%, 30%  { transform: translateX(-120%); }
+  70%, 100% { transform: translateX(120%); }
+}
+
+/* --- Ambient Hero Field Word Drift --- */
+/* Slow atmospheric movement à la Framer */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-field-word--one {
+    animation: field-drift-a 22s ease-in-out infinite alternate;
+  }
+  .hero-field-word--two {
+    animation: field-drift-b 28s ease-in-out infinite alternate;
+  }
+  .hero-field-word--three {
+    animation: field-drift-c 19s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes field-drift-a {
+  from { transform: rotate(-2deg) translate(0, 0); }
+  to   { transform: rotate(-3.5deg) translate(-2%, 2.5%); }
+}
+@keyframes field-drift-b {
+  from { transform: rotate(0deg) translate(0, 0); }
+  to   { transform: rotate(1.5deg) translate(2%, -1.5%); }
+}
+@keyframes field-drift-c {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-2deg) translate(-1.5%, 1%); }
+}
+
+/* --- 3D Perspective Card Tilt --- */
+/* Premium hover feel à la Stripe / Raycast */
+.article-card,
+.capability-card,
+.lane-card,
+.build-map-card,
+.contact-panel {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.article-card:hover,
+.capability-card:hover {
+  box-shadow:
+    0 8px 0 oklch(18% 0.025 258 / 0.06),
+    0 0 0 1px oklch(51% 0.21 274 / 0.15),
+    0 0 28px oklch(51% 0.21 274 / 0.06);
+}
+
+/* Card prismatic border glow on hover */
+.article-card::before,
+.capability-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, oklch(58% 0.18 238 / 0.3), oklch(51% 0.21 274 / 0.15), oklch(47% 0.23 290 / 0.2));
+  opacity: 0;
+  transition: opacity 320ms var(--ease-standard);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.article-card:hover::before,
+.capability-card:hover::before {
+  opacity: 1;
+}
+
+/* --- Amber Live Trace for SVG Routing --- */
+/* "Active" status signal à la Basement / technical brand */
+.route-path--hot,
+.trace.live {
+  stroke: var(--signal);
+}
+
+/* Highlight the active lane path with amber pulse */
+.hero-board__surface[data-hover-lane="digital"] .route-path--one,
+.hero-board__surface[data-lane-active="digital"] .route-path--one {
+  stroke: var(--amber);
+  stroke-width: 2.8;
+  filter: drop-shadow(0 0 5px oklch(72% 0.17 55 / 0.5));
+}
+
+.hero-board__surface[data-hover-lane="aem"] .route-path--two,
+.hero-board__surface[data-lane-active="aem"] .route-path--two {
+  stroke: var(--signal-blue);
+  stroke-width: 2.8;
+  filter: drop-shadow(0 0 5px oklch(58% 0.18 238 / 0.5));
+}
+
+.hero-board__surface[data-hover-lane="operate"] .route-path--three,
+.hero-board__surface[data-lane-active="operate"] .route-path--three {
+  stroke: var(--signal-violet);
+  stroke-width: 2.8;
+  filter: drop-shadow(0 0 5px oklch(47% 0.23 290 / 0.5));
+}
+
+/* Dim non-active paths when a lane is active */
+.hero-board__surface[data-lane-active] .route-path--hot {
+  opacity: 0.25;
+  stroke-width: 1.8;
+  transition: opacity 320ms var(--ease-standard), stroke-width 280ms var(--ease-out), filter 300ms;
+}
+
+.hero-board__surface[data-hover-lane="digital"] .route-path--one,
+.hero-board__surface[data-hover-lane="aem"] .route-path--two,
+.hero-board__surface[data-hover-lane="operate"] .route-path--three,
+.hero-board__surface[data-lane-active="digital"] .route-path--one,
+.hero-board__surface[data-lane-active="aem"] .route-path--two,
+.hero-board__surface[data-lane-active="operate"] .route-path--three {
+  opacity: 1;
+}
+
+/* Signal node breathe animation */
+.route-node--hub,
+.route-node--source {
+  animation: node-breathe 3s ease-in-out infinite;
+}
+
+@keyframes node-breathe {
+  0%, 100% { opacity: 0.7; r: 6; }
+  50%       { opacity: 1;   r: 7.5; }
+}
+
+/* --- Iridescent AEM Split Band --- */
+/* Premium gradient à la Stripe */
+.split-band {
+  background:
+    linear-gradient(90deg, oklch(100% 0 0 / 0.048) 1px, transparent 1px),
+    linear-gradient(180deg, oklch(100% 0 0 / 0.048) 1px, transparent 1px),
+    radial-gradient(ellipse 60% 45% at 88% 20%, oklch(58% 0.18 238 / 0.22), transparent 65%),
+    radial-gradient(ellipse 45% 55% at 10% 80%, oklch(47% 0.23 290 / 0.16), transparent 68%),
+    var(--signal-ink);
+  background-size: 4rem 4rem, 4rem 4rem, auto, auto, auto;
+}
+
+/* --- CTA Band Shimmer Sweep --- */
+.cta-band {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, oklch(100% 0 0 / 0.055) 50%, transparent 64%);
+  animation: cta-shimmer 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes cta-shimmer {
+  0%, 35%  { transform: translateX(-120%); }
+  75%, 100% { transform: translateX(120%); }
+}
+
+/* --- Marquee Band Styling --- */
+.marquee-band {
+  overflow: hidden;
+  border-block: 1px solid var(--signal-rule);
+  background: var(--signal-ink);
+  padding-block: 1rem;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 3.5rem;
+  width: max-content;
+  animation: marquee-scroll 36s linear infinite;
+}
+
+.marquee-band:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.marquee-item {
+  color: var(--signal);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--signal-rule);
+  transition: border-color 220ms var(--ease-standard), color 220ms var(--ease-standard), background-color 220ms var(--ease-standard);
+}
+
+.marquee-item:hover {
+  border-color: oklch(51% 0.21 274 / 0.4);
+  background: oklch(51% 0.21 274 / 0.06);
+  color: var(--signal);
+}
+
+/* --- References Horizontal Scroll --- */
+/* Horizontal browse à la Obys Agency */
+.references-scroll {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0;
+  gap: var(--gutter);
+  padding-bottom: 1.5rem;
+  margin-top: 2rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--signal-rule) transparent;
+  cursor: grab;
+}
+
+.references-scroll:active {
+  cursor: grabbing;
+}
+
+.references-scroll::-webkit-scrollbar {
+  height: 3px;
+}
+
+.references-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.references-scroll::-webkit-scrollbar-thumb {
+  background: var(--signal);
+  border-radius: 0;
+}
+
+.references-scroll > .article-card {
+  scroll-snap-align: start;
+  flex: 0 0 min(28rem, 80vw);
+  min-height: 16rem;
+}
+
+/* Hover preview overlay — disabled in horizontal reference scroll */
+.references-scroll .article-card__preview {
+  display: none;
+}
+
+/* --- Footer Ambient Glow --- */
+/* Cursor-following glow à la SiteMotion's footer enhancement */
+.footer {
+  position: relative;
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 40% at var(--footer-glow-x, 50%) 0%,
+    oklch(51% 0.21 274 / 0.07),
+    transparent 65%
+  );
+  pointer-events: none;
+  transition: background 0.6s ease;
+}
+
+/* Footer brand reveal animation */
+.brand--footer {
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+}
+
+.brand--footer:not(.is-visible) {
+  opacity: 1;
+  transform: none;
+}
+
+.brand--footer.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Branded Page Wipe Transition --- */
+/* Clip-path wipe à la Locomotive */
+::view-transition-old(root) {
+  animation: page-wipe-out 380ms cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: page-wipe-in 480ms cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+@keyframes page-wipe-out {
+  to {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.6;
+  }
+}
+
+@keyframes page-wipe-in {
+  from {
+    clip-path: inset(0 0 0 100%);
+    opacity: 0.6;
+  }
+  to {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+}
+
+/* --- Marquee Band Separator Dots --- */
+.marquee-item::before {
+  content: "·";
+  display: inline;
+  margin-right: 3.5rem;
+  color: var(--signal-rule);
+  opacity: 0.6;
+}
+
+.marquee-item:first-child::before {
+  display: none;
+}
+
+/* --- Enhanced Section Intro Reveal --- */
+/* Tighter stagger à la Linear */
+html.motion-ready [data-reveal-group].is-in > *:nth-child(1) { animation-delay: 0ms; }
+html.motion-ready [data-reveal-group].is-in > *:nth-child(2) { animation-delay: 30ms; }
+html.motion-ready [data-reveal-group].is-in > *:nth-child(3) { animation-delay: 60ms; }
+html.motion-ready [data-reveal-group].is-in > *:nth-child(4) { animation-delay: 90ms; }
+html.motion-ready [data-reveal-group].is-in > *:nth-child(5) { animation-delay: 120ms; }
+html.motion-ready [data-reveal-group].is-in > *:nth-child(6) { animation-delay: 150ms; }
+
+/* --- Build Map Progress Indicator — Enhanced --- */
+.build-map-card__index {
+  position: relative;
+}
+
+.build-map-card:hover .build-map-card__index {
+  color: var(--amber);
+  transition: color 280ms var(--ease-standard);
+}
+
+/* --- Keyboard Shortcut Badges on Hero Board --- */
+.hero-board__kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.3rem;
+  border: 1px solid oklch(18% 0.025 258 / 0.2);
+  background: oklch(99% 0 0 / 0.7);
+  color: var(--signal);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  transition: opacity 200ms;
+}
+
+.lane-pill:hover .hero-board__kbd,
+.lane-pill.is-active .hero-board__kbd {
+  opacity: 1;
+}
+
+/* --- Section Label Horizontal Rule Enhancement --- */
+.section-label::before {
+  transition: width 400ms var(--ease-out);
+}
+
+.section-intro.is-in .section-label::before {
+  width: 2.5rem;
+}
+
+/* --- Enhanced Proof Strip Number Counters --- */
+.proof-strip--dossier .proof-item strong {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  transition: color 200ms var(--ease-standard);
+}
+
+.proof-strip--dossier .proof-item:hover strong {
+  color: oklch(85% 0.18 270);
+}
+
+/* --- Scan line enhanced visibility --- */
+.scanline {
+  background: linear-gradient(180deg, transparent, oklch(57% 0.19 274 / 0.22), transparent);
+}
+
+/* --- Lane Card Prismatic Hover --- */
+.lane-card:nth-child(1):hover {
+  background:
+    radial-gradient(ellipse 60% 50% at var(--px, 50%) var(--py, 50%), oklch(58% 0.18 238 / 0.14), transparent 65%),
+    var(--signal-ink);
+}
+
+.lane-card:nth-child(2):hover {
+  background:
+    radial-gradient(ellipse 60% 50% at var(--px, 50%) var(--py, 50%), oklch(51% 0.21 274 / 0.12), transparent 65%),
+    linear-gradient(135deg, transparent 0 50%, oklch(58% 0.18 238 / 0.13) 50% 50.5%, transparent 50.5% 100%),
+    var(--signal-panel);
+}
+
+/* --- Decision Deck Article Enhanced --- */
+.decision-deck__body article:hover h3 {
+  color: var(--accent);
+  transition: color 220ms var(--ease-standard);
+}
+
+/* --- Enhanced HUD Labels --- */
+.hud-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* --- Contact Form Enhanced Focus States --- */
+.form-field {
+  transition: transform 200ms var(--ease-out);
+}
+
+.form-field:focus-within {
+  transform: translateY(-2px);
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  border-color: var(--signal);
+  box-shadow: 0 0 0 3px oklch(51% 0.21 274 / 0.12), 0 0 0 1px oklch(51% 0.21 274 / 0.5);
+  outline: none;
+}
+
+/* --- CTA Subhead enhanced --- */
+.cta-band .subhead {
+  color: oklch(90% 0.012 255 / 0.8);
+}
+
+/* --- Global scroll smoothness (non-Lenis fallback) --- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* --- Reduce motion: disable all new animations --- */
+@media (prefers-reduced-motion: reduce) {
+  body::after { display: none; }
+  .hud-label::after,
+  .hero-hud::after { animation: none; opacity: 1; }
+  .hero-field-word--one,
+  .hero-field-word--two,
+  .hero-field-word--three { animation: none; }
+  .quote-band::after { animation: none; }
+  .cta-band::after { animation: none; }
+  .marquee-track { animation: none; }
+  .brand--footer { opacity: 1; transform: none; }
+  .article-card,
+  .capability-card { transform: none !important; }
+  .route-node--hub,
+  .route-node--source { animation: none; }
 }
