@@ -73,7 +73,7 @@ const gaId =
 </style>
 
 {gaId && (
-  <script define:vars={{ gaId }}>
+  <script is:inline define:vars={{ gaId }}>
     const storageKey = "gh-cookie-consent";
     const banner = document.querySelector("[data-cookie-consent]");
     const acceptButton = document.querySelector("[data-cookie-accept]");
@@ -83,18 +83,10 @@ const gaId =
       if (window.__ghGaLoaded) return;
       window.__ghGaLoaded = true;
 
-      const script = document.createElement("script");
-      script.async = true;
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
-      document.head.appendChild(script);
-
       window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        window.dataLayer.push(arguments);
-      }
-      window.gtag = gtag;
+      const gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
       gtag("js", new Date());
-      gtag("config", gaId, { anonymize_ip: true });
+      gtag("config", gaId);
     };
 
     const hideBanner = () => {

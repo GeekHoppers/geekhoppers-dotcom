@@ -5,6 +5,12 @@ import HeroVisual from "../../components/HeroVisual.astro";
 import PageHero from "../../components/PageHero.astro";
 import SectionIntro from "../../components/SectionIntro.astro";
 import { digitalServices, getServicePath, processSteps } from "../../data/site";
+
+const engagementSignals = [
+  "You have a product, workflow, or website that needs to become a usable system.",
+  "The team needs design, frontend, backend, data, AI, or maintenance decisions connected.",
+  "You want a smaller senior build lane instead of a vague agency handoff.",
+];
 ---
 
 <BaseLayout
@@ -40,6 +46,20 @@ import { digitalServices, getServicePath, processSteps } from "../../data/site";
     </div>
   </section>
 
+  <section class="section-compact container">
+    <div class="grid-12 grid-align-start">
+      <div class="span-5" data-reveal="left">
+        <p class="hud-label">Engagement fit</p>
+        <h2 class="headline headline--tight" style="margin: 1.2rem 0 1rem;">Use this lane when the work crosses design, data, product, and delivery.</h2>
+      </div>
+      <div class="span-7 route-map" data-reveal="right">
+        {engagementSignals.map((signal) => (
+          <div>{signal}</div>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="section split-band">
     <div class="container grid-12" style="align-items: center;">
       <div class="span-5">
@@ -58,6 +78,32 @@ import { digitalServices, getServicePath, processSteps } from "../../data/site";
           </div>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <SectionIntro
+      reveal
+      label="Digital handoff"
+      title="The build should be understandable after launch."
+      description="Useful delivery includes the system, but also the docs, ownership rules, and operational habits that keep it from drifting."
+    />
+    <div class="card-grid" data-reveal-group>
+      <article class="article-card">
+        <span class="article-meta">Product shape</span>
+        <h3>Flows, states, and component rules</h3>
+        <p>The interface should make repeated workflows easier to scan, compare, and act on.</p>
+      </article>
+      <article class="article-card">
+        <span class="article-meta">Technical shape</span>
+        <h3>Architecture, APIs, and data boundaries</h3>
+        <p>The implementation should make ownership, integrations, and future changes clear.</p>
+      </article>
+      <article class="article-card">
+        <span class="article-meta">Operate shape</span>
+        <h3>Monitoring, support, and next releases</h3>
+        <p>The handoff should explain what to watch, how to change it, and when to improve it.</p>
+      </article>
     </div>
   </section>
 

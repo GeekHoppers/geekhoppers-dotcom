@@ -5,6 +5,12 @@ import ContentLayout from "../components/ContentLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import { faqGroups } from "../data/site";
 
+const questionRoutes = [
+  { label: "Choosing a lane", href: "#services", copy: "Use this when you are comparing website, app, AI, data, support, or AEM work." },
+  { label: "AEM specifics", href: "#aem", copy: "Use this for Sites, Edge Delivery Services, DAM, Forms, Commerce, or Cloud Service questions." },
+  { label: "Starting a project", href: "#process", copy: "Use this when you want to understand discovery, scope, timelines, or collaboration." },
+];
+
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -37,6 +43,18 @@ const faqJsonLd = {
     secondaryLabel="Explore Services"
     visual="none"
   />
+
+  <section class="section-tight container">
+    <div class="card-grid" data-reveal-group>
+      {questionRoutes.map((route) => (
+        <a class="article-card card-interactive" href={route.href} data-cursor-label="Jump →">
+          <span class="article-meta">Question route</span>
+          <h3>{route.label}</h3>
+          <p>{route.copy}</p>
+        </a>
+      ))}
+    </div>
+  </section>
 
   <section class="section-compact container">
     <ContentLayout
@@ -78,5 +96,26 @@ const faqJsonLd = {
         </div>
       </div>
     </ContentLayout>
+  </section>
+
+  <section class="section split-band">
+    <div class="container grid-12" style="align-items: center;">
+      <div class="span-6" data-reveal="left">
+        <span class="hud-label">Before inquiry</span>
+        <h2 class="headline" style="margin: 1.2rem 0 1rem;">A rough question is enough if the constraints are honest.</h2>
+        <p class="subhead">
+          The first conversation can start with uncertainty. What helps most is knowing the
+          outcome, the current system, the timeline, and the decision you need to make next.
+        </p>
+      </div>
+      <div class="span-6" data-reveal="right">
+        <div class="route-map route-map--on-dark">
+          <div>outcome / what should change</div>
+          <div>system / what already exists</div>
+          <div>constraint / timeline, team, platform</div>
+          <div>decision / what needs clarity</div>
+        </div>
+      </div>
+    </div>
   </section>
 </BaseLayout>

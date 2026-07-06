@@ -13,7 +13,7 @@ export function getStaticPaths() {
   }));
 }
 
-const { service, routeSlug, isAlias } = Astro.props as {
+const { service, isAlias } = Astro.props as {
   service: Service;
   routeSlug: string;
   isAlias: boolean;

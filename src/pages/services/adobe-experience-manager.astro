@@ -5,6 +5,12 @@ import HeroVisual from "../../components/HeroVisual.astro";
 import PageHero from "../../components/PageHero.astro";
 import SectionIntro from "../../components/SectionIntro.astro";
 import { aemServices, getServicePath } from "../../data/site";
+
+const aemFitSignals = [
+  "You need authorable enterprise pages, not one-off static templates.",
+  "AEM performance, governance, DAM, Forms, Commerce, or Cloud Service constraints are shaping the work.",
+  "Content authors, release teams, and platform owners need the same operating model.",
+];
 ---
 
 <BaseLayout
@@ -40,6 +46,25 @@ import { aemServices, getServicePath } from "../../data/site";
     </div>
   </section>
 
+  <section class="section-compact container">
+    <div class="grid-12 grid-align-start">
+      <div class="span-5" data-reveal="left">
+        <p class="hud-label">Good fit when</p>
+        <h2 class="headline headline--tight" style="margin: 1.2rem 0 1rem;">The platform needs operating discipline, not just components.</h2>
+      </div>
+      <div class="span-7 process-list" data-reveal="right">
+        {aemFitSignals.map((signal, index) => (
+          <div class="process-step">
+            <span class="step-index">A{index + 1}</span>
+            <div>
+              <h3>{signal}</h3>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="section split-band">
     <div class="container grid-12" style="align-items: center;">
       <div class="span-6">
@@ -57,6 +82,32 @@ import { aemServices, getServicePath } from "../../data/site";
       <div class="span-6">
         <HeroVisual variant="dashboard" label="Platform metrics" />
       </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <SectionIntro
+      reveal
+      label="AEM handoff"
+      title="The useful output is a platform your team can operate."
+      description="AEM work should leave behind clear authoring rules, component boundaries, release paths, and support notes."
+    />
+    <div class="card-grid" data-reveal-group>
+      <article class="article-card">
+        <span class="article-meta">Authoring model</span>
+        <h3>Templates, components, and content rules</h3>
+        <p>Authors need predictable page patterns, clear fields, and guardrails that keep the site maintainable.</p>
+      </article>
+      <article class="article-card">
+        <span class="article-meta">Engineering model</span>
+        <h3>Reusable code and release discipline</h3>
+        <p>Developers need component boundaries, review paths, and performance expectations that survive handoff.</p>
+      </article>
+      <article class="article-card">
+        <span class="article-meta">Support model</span>
+        <h3>Monitoring, fixes, and incremental improvement</h3>
+        <p>After launch, the system needs a way to absorb content requests, defects, and platform updates.</p>
+      </article>
     </div>
   </section>
 </BaseLayout>

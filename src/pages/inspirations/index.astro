@@ -1,9 +1,14 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Button from "../../components/Button.astro";
 import PageHero from "../../components/PageHero.astro";
 import SectionIntro from "../../components/SectionIntro.astro";
 import { getInspirationPath, getServicePath, inspirations, serviceLookup } from "../../data/site";
+
+const protocolSteps = [
+  "Pick the closest reference direction.",
+  "Add your constraints: users, content, data, integrations, compliance, and timeline.",
+  "Use the first conversation to turn the reference into a scoped build path.",
+];
 ---
 
 <BaseLayout
@@ -17,8 +22,6 @@ import { getInspirationPath, getServicePath, inspirations, serviceLookup } from 
     description="These are labeled concepts and service directions, not invented client case studies. Use them to point a project conversation toward the right shape."
     primaryHref="/contact/"
     primaryLabel="Start With a Reference"
-    secondaryHref="/work/"
-    secondaryLabel="View Work"
     visual="dashboard"
   />
 
@@ -48,6 +51,29 @@ import { getInspirationPath, getServicePath, inspirations, serviceLookup } from 
     </div>
   </section>
 
+  <section class="section-compact container">
+    <div class="grid-12 grid-align-start">
+      <div class="span-5" data-reveal="left">
+        <p class="hud-label">Reference protocol</p>
+        <h2 class="headline headline--tight" style="margin: 1.2rem 0 1rem;">Use references without pretending they are case studies.</h2>
+        <p class="subhead">
+          These pages help you name a direction. The real project still needs discovery,
+          constraints, content rules, and a delivery plan.
+        </p>
+      </div>
+      <div class="span-7 process-list" data-reveal="right">
+        {protocolSteps.map((step, index) => (
+          <div class="process-step">
+            <span class="step-index">0{index + 1}</span>
+            <div>
+              <h3>{step}</h3>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="section split-band">
     <div class="container grid-12" style="align-items: center;">
       <div class="span-6" data-reveal="left">
@@ -69,6 +95,32 @@ import { getInspirationPath, getServicePath, inspirations, serviceLookup } from 
           );
         })}
       </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <SectionIntro
+      reveal
+      label="Handoff value"
+      title="Each reference should shorten discovery, not replace it."
+      description="Bring the closest direction to the inquiry form and add what is different about your team, platform, and constraints."
+    />
+    <div class="card-grid" data-reveal-group>
+      <article class="article-card">
+        <span class="article-meta">What it gives us</span>
+        <h3>A shared visual and product vocabulary</h3>
+        <p>References make it easier to discuss density, navigation, dashboards, authoring, and workflow shape.</p>
+      </article>
+      <article class="article-card">
+        <span class="article-meta">What it does not replace</span>
+        <h3>Discovery, data model, and technical scope</h3>
+        <p>The final build still depends on your users, content sources, integrations, governance, and launch path.</p>
+      </article>
+      <article class="article-card">
+        <span class="article-meta">Best next action</span>
+        <h3>Send one reference with your constraints</h3>
+        <p>Use the inquiry form to attach a reference, timeline, and the roughest version of the outcome you need.</p>
+      </article>
     </div>
   </section>
 </BaseLayout>

@@ -12,33 +12,79 @@ export type ContactFormField =
   | "privacyConsent"
   | "sourceContext";
 
-const fieldEnvKeys: Record<ContactFormField, string> = {
-  fullName: "PUBLIC_GOOGLE_FORM_ENTRY_FULL_NAME",
-  workEmail: "PUBLIC_GOOGLE_FORM_ENTRY_WORK_EMAIL",
-  phone: "PUBLIC_GOOGLE_FORM_ENTRY_PHONE",
-  company: "PUBLIC_GOOGLE_FORM_ENTRY_COMPANY",
-  serviceLane: "PUBLIC_GOOGLE_FORM_ENTRY_SERVICE_LANE",
-  projectType: "PUBLIC_GOOGLE_FORM_ENTRY_PROJECT_TYPE",
-  timeline: "PUBLIC_GOOGLE_FORM_ENTRY_TIMELINE",
-  referenceLink: "PUBLIC_GOOGLE_FORM_ENTRY_REFERENCE_LINK",
-  inspirationContext: "PUBLIC_GOOGLE_FORM_ENTRY_INSPIRATION_CONTEXT",
-  projectBrief: "PUBLIC_GOOGLE_FORM_ENTRY_PROJECT_BRIEF",
-  privacyConsent: "PUBLIC_GOOGLE_FORM_ENTRY_PRIVACY_CONSENT",
-  sourceContext: "PUBLIC_GOOGLE_FORM_ENTRY_SOURCE_CONTEXT",
+const fieldEnvKeys: Record<ContactFormField, string[]> = {
+  fullName: ["PUBLIC_GOOGLE_FORM_ENTRY_FULL_NAME"],
+  workEmail: ["PUBLIC_GOOGLE_FORM_ENTRY_WORK_EMAIL"],
+  phone: ["PUBLIC_GOOGLE_FORM_ENTRY_PHONE"],
+  company: ["PUBLIC_GOOGLE_FORM_ENTRY_COMPANY"],
+  serviceLane: ["PUBLIC_GOOGLE_FORM_ENTRY_SERVICE_LANE"],
+  projectType: ["PUBLIC_GOOGLE_FORM_ENTRY_PROJECT_TYPE"],
+  timeline: ["PUBLIC_GOOGLE_FORM_ENTRY_TIMELINE"],
+  referenceLink: ["PUBLIC_GOOGLE_FORM_ENTRY_REFERENCE_LINK"],
+  inspirationContext: ["PUBLIC_GOOGLE_FORM_ENTRY_INSPIRATION_CONTEXT"],
+  projectBrief: ["PUBLIC_GOOGLE_FORM_ENTRY_PROJECT_BRIEF"],
+  privacyConsent: ["PUBLIC_GOOGLE_FORM_ENTRY_PRIVACY_CONSENT", "PUBLIC_GOOGLE_FORM_ENTRY_CONSENT"],
+  sourceContext: ["PUBLIC_GOOGLE_FORM_ENTRY_SOURCE_CONTEXT"],
 };
 
+const verifiedGoogleFormEntries: Record<string, Partial<Record<ContactFormField, string>>> = {
+  "1FAIpQLScVaJsJcua5WDri8Cm2JGcCL-Vnq0kuE-8vM1sjTg9K3LUlTw": {
+    fullName: "entry.1255992029",
+    workEmail: "entry.1853394555",
+    phone: "entry.48575215",
+    company: "entry.775194170",
+    serviceLane: "entry.2125420221",
+    projectType: "entry.1903485282",
+    timeline: "entry.1289358541",
+    referenceLink: "entry.210871435",
+    inspirationContext: "entry.2067575591",
+    projectBrief: "entry.1393982259",
+    privacyConsent: "entry.2122065498",
+  },
+};
+
+const requiredGoogleFormFields: ContactFormField[] = [
+  "fullName",
+  "workEmail",
+  "phone",
+  "projectType",
+  "projectBrief",
+  "privacyConsent",
+];
+
+function getConfiguredEnvValue(envKey: string) {
+  const value = import.meta.env[envKey];
+  if (typeof value !== "string") return "";
+
+  const trimmed = value.trim();
+  if (!trimmed || /X{3,}/i.test(trimmed)) return "";
+  return trimmed;
+}
+
+function getConfiguredFormId() {
+  return getConfiguredEnvValue("PUBLIC_GOOGLE_FORM_ACTION").match(/\/d\/e\/([^/]+)\//)?.[1] ?? "";
+}
+
 export function getContactFormAction() {
-  return import.meta.env.PUBLIC_GOOGLE_FORM_ACTION?.trim() || "";
+  const action = getConfiguredEnvValue("PUBLIC_GOOGLE_FORM_ACTION");
+  if (!action.startsWith("https://docs.google.com/forms/")) return "";
+  return action;
 }
 
 export function isContactFormConfigured() {
-  return Boolean(getContactFormAction());
+  return Boolean(getContactFormAction()) && requiredGoogleFormFields.every((field) => getGoogleFormEntryId(field));
 }
 
 export function getGoogleFormEntryId(field: ContactFormField) {
-  const envKey = fieldEnvKeys[field];
-  const value = import.meta.env[envKey];
-  return typeof value === "string" ? value.trim() : "";
+  const verifiedEntryId = verifiedGoogleFormEntries[getConfiguredFormId()]?.[field];
+  if (verifiedEntryId) return verifiedEntryId;
+
+  for (const envKey of fieldEnvKeys[field]) {
+    const value = getConfiguredEnvValue(envKey);
+    if (value) return value;
+  }
+
+  return "";
 }
 
 export function mapContactFormToGoogleEntries(formData: FormData) {

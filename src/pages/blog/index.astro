@@ -10,6 +10,24 @@ const posts = (await getCollection("blog")).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
 const categories = getBlogCategories(posts);
+
+const readingLanes = [
+  {
+    label: "Architecture",
+    title: "Scale decisions",
+    description: "How structure, performance budgets, and deployment choices affect the system after launch.",
+  },
+  {
+    label: "AI operations",
+    title: "Useful automation",
+    description: "Where AI can reduce real workflow load, and where teams need evaluation, logs, and fallbacks.",
+  },
+  {
+    label: "Trust",
+    title: "Security habits",
+    description: "Practical controls for teams that need to protect forms, data, access, and uptime.",
+  },
+];
 ---
 
 <BaseLayout
@@ -55,6 +73,30 @@ const categories = getBlogCategories(posts);
     </div>
   </section>
 
+  <section class="section-compact container">
+    <div class="grid-12 grid-align-start">
+      <div class="span-5" data-reveal="left">
+        <p class="hud-label">Reading lanes</p>
+        <h2 class="headline headline--tight" style="margin: 1.2rem 0 1rem;">Use the notes as a planning map.</h2>
+        <p class="subhead">
+          Each article is meant to make one operating decision clearer: what to build,
+          what to defer, what to protect, and what a team should be able to maintain.
+        </p>
+      </div>
+      <div class="span-7">
+        <div class="route-map" data-reveal-group>
+          {readingLanes.map((lane) => (
+            <div>
+              <span class="article-meta">{lane.label}</span>
+              <strong>{lane.title}</strong>
+              <p>{lane.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section-tight split-band">
     <div class="container grid-12" style="align-items: center;">
       <div class="span-7" data-reveal="left">
@@ -71,6 +113,28 @@ const categories = getBlogCategories(posts);
           <div>ai workflows / operations</div>
           <div>security / resilience</div>
           <div>aem / content platforms</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="sharp-panel panel-padding" data-reveal>
+      <div class="grid-12 grid-align-center">
+        <div class="span-7">
+          <span class="hud-label">Editorial protocol</span>
+          <h2 class="headline headline--tight" style="margin: 1.2rem 0 1rem;">No prediction theatre. Only buildable notes.</h2>
+          <p class="subhead">
+            When a topic is too broad, we narrow it to the implementation decisions a founder,
+            product owner, or platform team can actually use in a scope conversation.
+          </p>
+        </div>
+        <div class="span-5">
+          <div class="notice-row" style="border-top: 0; padding-top: 0;">
+            <span>Concrete constraints</span>
+            <span>Plain language</span>
+            <span>Launch relevance</span>
+          </div>
         </div>
       </div>
     </div>

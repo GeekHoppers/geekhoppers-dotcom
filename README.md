@@ -1,6 +1,6 @@
-# Geekhoppers Web
+# Geek Hoppers Web
 
-Astro static site rebuilt from the Geekhoppers Stitch HTML/CSS exports and the older React site content.
+Astro static site rebuilt from the Geek Hoppers Stitch HTML/CSS exports and the older React site content.
 
 ## Why Astro
 
@@ -39,8 +39,28 @@ https://punisher-approve-diligence.ngrok-free.dev
 Set `SITE_URL` when building for production:
 
 ```bash
-SITE_URL=https://geekhoppers.com npm run build
+SITE_URL=https://www.geekhoppers.com npm run build
 ```
+
+The contact form posts to Google Forms when these public build-time variables are set:
+
+```bash
+PUBLIC_GOOGLE_FORM_ACTION=https://docs.google.com/forms/d/e/.../formResponse
+PUBLIC_GOOGLE_FORM_ENTRY_FULL_NAME=entry....
+PUBLIC_GOOGLE_FORM_ENTRY_WORK_EMAIL=entry....
+PUBLIC_GOOGLE_FORM_ENTRY_PROJECT_BRIEF=entry....
+PUBLIC_GOOGLE_FORM_ENTRY_CONSENT=entry....
+# PUBLIC_GOOGLE_FORM_ENTRY_PRIVACY_CONSENT is also supported.
+```
+
+Local section subdomains are supported by the dev server:
+
+```text
+http://blog.localhost:4321/
+http://inspirations.localhost:4321/
+```
+
+Production rewrites are configured for `blog.geekhoppers.com` and `inspirations.geekhoppers.com`.
 
 ## Route Coverage
 
@@ -51,15 +71,13 @@ SITE_URL=https://geekhoppers.com npm run build
 - 11 generated service detail pages plus legacy aliases
 - `/inspirations/`
 - 8 generated inspiration/reference pages
-- `/work/saas-analytics-dashboard/`
 - `/blog/`
 - 5 generated blog posts plus the previous scalable-app alias
 - `/faq/`
 - `/careers/`
-- `/wall-of-love/`
 - `/contact/`
-- `/privacy/` and `/privacy-policy/`
-- `/terms/` and `/terms-of-service/`
+
+Hidden but retained routes are excluded from public navigation and sitemap output until approved: `/work/`, `/wall-of-love/`, `/privacy/`, and `/terms/` plus their aliases/details.
 
 ## Source Audits
 

@@ -12,15 +12,12 @@
   const finePointer = window.matchMedia("(pointer: fine)").matches;
   const root = document.documentElement;
 
-  const isHome = () => document.querySelector(".hero--dossier") !== null;
-
   const setPageMode = () => {
     root.classList.remove("motion-ready", "static-page", "reduced-motion");
     if (reduced) {
       root.classList.add("reduced-motion");
     } else {
-      // Keep content visible — reveal gating hid sections when motion did not init.
-      root.classList.add("static-page");
+      root.classList.add("motion-ready");
     }
   };
 
@@ -495,19 +492,18 @@
       const setActive = (id: string) => {
         if (activeId === id) return;
         activeId = id;
-        let activeLink: HTMLAnchorElement | null = null;
 
         links.forEach((link) => {
           const active = link.getAttribute("href") === `#${id}`;
           link.classList.toggle("is-active", active);
           if (active) {
             link.setAttribute("aria-current", "location");
-            activeLink = link;
           } else {
             link.removeAttribute("aria-current");
           }
         });
 
+        const activeLink = links.find((link) => link.getAttribute("href") === `#${id}`);
         if (activeLink && nav.scrollHeight > nav.clientHeight + 4) {
           activeLink.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
         }
@@ -553,6 +549,7 @@
 
       setPageMode();
       showStaticContent();
+      initReveals();
       bindHeaderScroll();
       initAnchors(cleanups);
       initContentNav(cleanups);
@@ -561,11 +558,9 @@
       initRoutingVisuals(cleanups);
       initDashboardPanels(cleanups);
 
-      if (isHome()) {
-        initLivingHero(cleanups);
-        initPointerEffects(cleanups);
-        initFooter(cleanups);
-      }
+      initLivingHero(cleanups);
+      initPointerEffects(cleanups);
+      initFooter(cleanups);
     } catch (error) {
       console.error("SiteMotion init failed:", error);
       root.classList.add("static-page");
