@@ -21,6 +21,7 @@ const activeIndex = Math.min(Math.max(signalIndex, 0), dashboardSignals.length -
 const chartSignals = dashboardSignals.slice(0, maxBars);
 const defaultSignal = dashboardSignals[activeIndex]!;
 const defaultCells: DashboardCell[] = defaultSignal.cells;
+const routingDiagramLabel = label ? `${label} routing diagram` : "Technical routing diagram";
 ---
 
 {variant === "routing" && (
@@ -38,7 +39,7 @@ const defaultCells: DashboardCell[] = defaultSignal.cells;
         <button type="button" class="routing-lane-tab" data-routing-lane="core" role="tab" aria-selected="false">Core</button>
       </div>
     )}
-    <svg viewBox="0 0 420 420" role="img" aria-label="">
+    <svg viewBox="0 0 420 420" role="img" aria-label={interactive ? routingDiagramLabel : undefined} aria-hidden={interactive ? undefined : "true"}>
       <path class="trace ghost" d="M42 210 H142 L242 102 H374" />
       <path class="trace ghost" d="M142 210 L242 318 H374" />
       <path class="trace ghost" d="M42 210 H142 L242 210 H374" />
@@ -119,7 +120,7 @@ const defaultCells: DashboardCell[] = defaultSignal.cells;
 {variant === "stack" && (
   <div class="visual-panel visual-routing visual-stack" data-routing-visual aria-hidden="true">
     {label && <span class="visual-tag">{label}</span>}
-    <svg viewBox="0 0 420 420" role="img" aria-label="">
+    <svg viewBox="0 0 420 420" aria-hidden="true">
       <path class="trace ghost" d="M42 210 H142 L242 102 H374" />
       <path class="trace ghost" d="M142 210 L242 318 H374" />
       <path class="trace live one" d="M42 210 H142 L242 102 H374" />

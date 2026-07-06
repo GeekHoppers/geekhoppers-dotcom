@@ -1,5 +1,6 @@
 ---
 import { aemServices, digitalServices, getServicePath, isNavItemVisible, navItems } from "../data/site";
+import BrandLogo from "./BrandLogo.astro";
 import Button from "./Button.astro";
 
 interface Props {
@@ -16,7 +17,7 @@ const primaryNavItems = navItems.filter(
   <span class="site-progress" aria-hidden="true"></span>
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="Geek Hoppers home">
-      <img class="brand-logo" src="/gh-logo.png" alt="" width="34" height="34" decoding="async" />
+      <BrandLogo />
       <span class="brand-name">Geek Hoppers</span>
     </a>
     <nav id="site-nav" class="site-nav" data-site-nav aria-label="Primary navigation">

@@ -1,85 +1,509 @@
-# Geek Hoppers Web
+# Geek Hoppers Web — Codebase Wiki
 
-Astro static site rebuilt from the Geek Hoppers Stitch HTML/CSS exports and the older React site content.
+Astro 7 static site for [Geek Hoppers](https://www.geekhoppers.com): digital engineering studio marketing, services, blog, inspirations, careers, and contact. Rebuilt from Stitch HTML/CSS exports and legacy React site content.
 
-## Why Astro
+---
 
-The site is mostly public marketing, service, blog, legal, and reference content. Astro keeps the output static, crawlable, fast, and low-JavaScript. Next.js was considered, but static export adds more framework surface for this project without improving the current needs.
+## Table of contents
 
-## Stack
+1. [Quick start](#quick-start)
+2. [Architecture](#architecture)
+3. [Directory map](#directory-map)
+4. [Routing & pages](#routing--pages)
+5. [Data layer (`src/data/site.ts`)](#data-layer-srcdatasitets)
+6. [Content collections (blog)](#content-collections-blog)
+7. [Layouts & components](#layouts--components)
+8. [Styling & design system](#styling--design-system)
+9. [Client JavaScript](#client-javascript)
+10. [Contact form & Google Forms](#contact-form--google-forms)
+11. [Analytics & cookies](#analytics--cookies)
+12. [SEO & structured data](#seo--structured-data)
+13. [Subdomains & redirects](#subdomains--redirects)
+14. [Deployment & headers](#deployment--headers)
+15. [Performance & Lighthouse](#performance--lighthouse)
+16. [Responsive behavior](#responsive-behavior)
+17. [Feature flags & hidden routes](#feature-flags--hidden-routes)
+18. [Environment variables](#environment-variables)
+19. [Adding content](#adding-content)
+20. [Source audits](#source-audits)
 
-- Astro 7 static output
-- Typed content matrix in `src/data/site.ts`
-- Reusable Astro layouts/components
-- Global CSS design system with OKLCH tokens
-- `@astrojs/sitemap` for sitemap generation
-- Minimal client JavaScript for mobile navigation and contact context prefill
+---
 
-## Commands
+## Quick start
 
 ```bash
 npm install
-npm run dev
-npm run build
-npm run preview
+npm run dev      # http://127.0.0.1:4321/
+npm run build    # outputs to dist/
+npm run preview  # serves dist/ locally
+npm run check    # Astro + TypeScript diagnostics
+npm run validate # check + build
 ```
 
-Local development runs at:
-
-```text
-http://127.0.0.1:4321/
-```
-
-The current working review URL is:
-
-```text
-https://punisher-approve-diligence.ngrok-free.dev
-```
-
-Set `SITE_URL` when building for production:
+Production build with canonical site URL:
 
 ```bash
 SITE_URL=https://www.geekhoppers.com npm run build
 ```
 
-The contact form posts to Google Forms when these public build-time variables are set:
-
-```bash
-PUBLIC_GOOGLE_FORM_ACTION=https://docs.google.com/forms/d/e/.../formResponse
-PUBLIC_GOOGLE_FORM_ENTRY_FULL_NAME=entry....
-PUBLIC_GOOGLE_FORM_ENTRY_WORK_EMAIL=entry....
-PUBLIC_GOOGLE_FORM_ENTRY_PROJECT_BRIEF=entry....
-PUBLIC_GOOGLE_FORM_ENTRY_CONSENT=entry....
-# PUBLIC_GOOGLE_FORM_ENTRY_PRIVACY_CONSENT is also supported.
-```
-
-Local section subdomains are supported by the dev server:
+Local section subdomains (dev/preview only):
 
 ```text
 http://blog.localhost:4321/
 http://inspirations.localhost:4321/
 ```
 
-Production rewrites are configured for `blog.geekhoppers.com` and `inspirations.geekhoppers.com`.
+---
 
-## Route Coverage
+## Architecture
 
-- `/`
-- `/services/`
-- `/services/digital-engineering/`
-- `/services/adobe-experience-manager/`
-- 11 generated service detail pages plus legacy aliases
-- `/inspirations/`
-- 8 generated inspiration/reference pages
-- `/blog/`
-- 5 generated blog posts plus the previous scalable-app alias
-- `/faq/`
-- `/careers/`
-- `/contact/`
+| Layer | Choice | Why |
+|-------|--------|-----|
+| Framework | Astro 7, `output: "static"` | Fast, crawlable, minimal JS for a marketing site |
+| Content | Typed matrix in `site.ts` + Astro Content Collections for blog | Single source of truth; MD posts with schema validation |
+| Styling | Global CSS + OKLCH tokens | No runtime CSS-in-JS; design tokens in `tokens.css` |
+| JS | Small islands in components | Mobile nav, motion, contact form, cookie consent |
+| Sitemap | `@astrojs/sitemap` | Auto-generated; filters hidden routes |
+| Deploy target | Static host (Cloudflare Pages, Netlify, etc.) | `public/_headers`, `public/_redirects` |
 
-Hidden but retained routes are excluded from public navigation and sitemap output until approved: `/work/`, `/wall-of-love/`, `/privacy/`, and `/terms/` plus their aliases/details.
+```
+src/
+├── pages/          File-based routes (Astro)
+├── layouts/        BaseLayout shell
+├── components/     Reusable UI blocks
+├── data/site.ts    Services, FAQ, inspirations, careers, legal, nav
+├── content/blog/   Markdown posts
+├── lib/            Contact form + blog helpers
+├── styles/         tokens, fonts, global, overrides
+└── utils/          slugify, trustedHtml
+```
 
-## Source Audits
+---
+
+## Directory map
+
+### `src/pages/`
+
+| Path | Purpose |
+|------|---------|
+| `index.astro` | Homepage — hero, lanes, build map, AEM band, inspirations, blog teaser |
+| `about.astro` | Studio story, values, location, team |
+| `contact.astro` | Inquiry form + direct contact panels |
+| `careers.astro` | Open roles from `openRoles` |
+| `faq.astro` | FAQ groups + JSON-LD `FAQPage` |
+| `services.astro` | Services index |
+| `services/[slug].astro` | Generated service detail pages + aliases |
+| `services/digital-engineering.astro` | Digital lane overview |
+| `services/adobe-experience-manager.astro` | AEM lane overview |
+| `blog/index.astro` | Blog listing + category filter |
+| `blog/[slug].astro` | Blog post pages |
+| `inspirations/index.astro` | Reference concepts index |
+| `inspirations/[slug].astro` | Inspiration detail pages |
+| `work/`, `wall-of-love/` | Hidden until `publicFeatures` enabled |
+| `privacy*`, `terms*` | Legal (hidden from nav/sitemap when flag off) |
+| `404.astro` | Not found |
+
+### `src/components/`
+
+| Component | Role |
+|-----------|------|
+| `BaseLayout` (in `layouts/`) | HTML shell, meta, JSON-LD, fonts, header/footer |
+| `Header.astro` | Primary nav, services dropdown, mobile menu |
+| `Footer.astro` | Compact footer bar + social links |
+| `HomeHero.astro` | Homepage dossier hero + routing board tabs |
+| `PageHero.astro` | Inner-page hero with optional `HeroVisual` |
+| `HeroVisual.astro` | Routing / dashboard / stack / inquiry / journal visuals |
+| `LaneCards.astro` | Digital vs AEM lane cards |
+| `BuildMap.astro` | Process timeline section |
+| `SectionIntro.astro` | Reusable section label + headline + description |
+| `Button.astro` | Primary / secondary CTA links |
+| `ContactForm.astro` | Google Forms–backed inquiry form |
+| `CookieConsent.astro` | GA4 consent banner |
+| `SiteMotion.astro` | Scroll, reveal, routing, dashboard interactivity |
+| `ContentLayout.astro` + `ContentNav.astro` | Sidebar nav for long-form pages |
+| `BlogCategoryFilter.astro` | Client-side blog category chips |
+| `BrandLogo.astro` | Inline SVG logo (header/footer) |
+| `LegalDocument.astro` | Privacy/terms renderer |
+| `HUDLabel.astro`, `SignalDiagram.astro` | Technical UI accents |
+
+### `src/lib/`
+
+| File | Role |
+|------|------|
+| `contactForm.ts` | Google Form action URL, entry ID mapping, validation |
+| `blog.ts` | Blog paths, dates, categories |
+
+### `public/`
+
+| Asset | Role |
+|-------|------|
+| `fonts/` | Self-hosted Geist + Schibsted Grotesk WOFF2 |
+| `favicon.svg`, `site.webmanifest` | PWA metadata |
+| `og.png` | Default Open Graph image |
+| `_headers` | Security headers (CSP, HSTS-related, etc.) |
+| `_redirects` | Subdomain + apex → www rules |
+| `robots.txt` | Crawler rules |
+
+---
+
+## Routing & pages
+
+### Public routes (in nav + sitemap)
+
+- `/` — Homepage
+- `/services/`, `/services/digital-engineering/`, `/services/adobe-experience-manager/`
+- 11 service detail slugs + legacy aliases (see `serviceRouteEntries` in `site.ts`)
+- `/inspirations/` + 8 inspiration slugs
+- `/blog/` + 5 posts (+ `building-scalable-web-applications` alias)
+- `/about/`, `/faq/`, `/careers/`, `/contact/`
+
+### Hidden routes (`publicFeatures` in `site.ts`)
+
+Controlled by flags in `src/data/site.ts`:
+
+```ts
+export const publicFeatures = {
+  work: false,
+  wallOfLove: false,
+  legalPages: false,
+};
+```
+
+When `false`: routes exist in code but are excluded from nav, sitemap, and should not be linked publicly.
+
+---
+
+## Data layer (`src/data/site.ts`)
+
+Central typed content matrix. Key exports:
+
+| Export | Contents |
+|--------|----------|
+| `site` | Name, URL, email, phone, location, social |
+| `navItems`, `visibleNavItems`, `isNavItemVisible()` | Header/footer navigation |
+| `services`, `digitalServices`, `aemServices` | Full service catalog |
+| `serviceLookup`, `serviceRouteEntries`, `getServicePath()` | Slug routing + aliases |
+| `inspirations`, `getInspirationPath()` | Reference concept cards |
+| `faqGroups` | FAQ sections + Q&A pairs |
+| `openRoles`, `careerLanes` | Careers page |
+| `heroLanes`, `dashboardSignals` | Homepage hero + dashboard visual data |
+| `processSteps`, `inventory` | Build map / process copy |
+| `legalDocs` | Privacy + terms content |
+| `workProjects`, `proofNotes` | Work page (hidden) |
+
+**To add a service:** extend the `services` array with `slug`, `group`, `outcomes`, `capabilities`, `techStack`, `process`, `related`, `seoDescription`. Aliases go in `aliases?: string[]`.
+
+**To add an inspiration:** extend `inspirations` with `slug`, `title`, `summary`, `type`, `category`.
+
+---
+
+## Content collections (blog)
+
+Config: `src/content.config.ts`
+
+Posts live in `src/content/blog/*.md` with frontmatter:
+
+```yaml
+title: string
+description: string
+category: string
+date: date
+updated: date
+readTime: string
+author: string
+aliases: string[]  # optional legacy URLs
+```
+
+`blog/[slug].astro` generates static paths from the collection. `BlogCategoryFilter` filters client-side on the index page.
+
+---
+
+## Layouts & components
+
+### `BaseLayout.astro`
+
+Every page wraps content in `BaseLayout` with props:
+
+| Prop | Default | Purpose |
+|------|---------|---------|
+| `title` | required | `<title>` + OG title |
+| `description` | required | Meta description |
+| `active` | `""` | Highlights nav item (`work`, `inspirations`, `services`, `company`, `blog`, `contact`) |
+| `ogImage` | `/og.png` | Social preview image |
+| `canonicalPath` | current path | Override canonical URL |
+| `noindex` | `false` | `robots` noindex |
+| `jsonLd` | `[]` | Extra structured data objects |
+| `home` | `false` | Adds `is-home` body class |
+
+Includes: skip link, `Header`, `<main>`, `Footer`, `CookieConsent`, `SiteMotion`.
+
+### Page patterns
+
+1. **Marketing page:** `PageHero` → content sections → optional `split-band` CTA
+2. **Long-form:** `ContentLayout` with sticky `ContentNav` sidebar
+3. **Listing:** `SectionIntro` + grid/scroll of cards
+4. **Dynamic slug:** `getStaticPaths()` from `site.ts` or content collection
+
+---
+
+## Styling & design system
+
+Import chain: `BaseLayout` → `fonts.css` → `global.css` → `tokens.css` + `site-overrides.css`
+
+### `tokens.css`
+
+OKLCH color tokens, spacing, typography stacks:
+
+- `--font-display`: Schibsted Grotesk
+- `--font-body`: Geist
+- `--container`: 1280px
+- `--page-x`, `--section-y`, `--gutter`: fluid spacing
+- `--signal-*`: brand accent palette
+
+### `global.css`
+
+Reset, typography, grid (`.grid-12`, `.span-*`), header/footer, heroes, cards, forms, responsive breakpoints.
+
+### `site-overrides.css`
+
+Homepage-specific motion, hero board, routing tabs, footer compact bar, contact mockup, article category chips.
+
+### Breakpoints
+
+| Width | Behavior |
+|-------|----------|
+| `1180px` | Hero/decision-deck/build-map stack |
+| `980px` | Mobile nav, single-column grids, form stack |
+| `768px` | Lane tab scroll, safe-area insets |
+| `720px` | Compact hero type, proof grid 2→1 |
+| `480px` | Tighter padding, 44px touch targets |
+
+---
+
+## Client JavaScript
+
+| Location | Behavior |
+|----------|----------|
+| `Header.astro` | Mobile menu toggle, dropdown close on Escape/outside click |
+| `SiteMotion.astro` | Header scroll state, reveal animations, hero lane tabs, dashboard bars, footer glow, content nav spy |
+| `ContactForm.astro` | Custom select UI, progress bar, Google Form POST, validation |
+| `CookieConsent.astro` | Consent storage, deferred GA4 load |
+| `BlogCategoryFilter.astro` | Category chip filtering |
+
+`SiteMotion` respects `prefers-reduced-motion` and adds `static-page` fallback if init fails.
+
+---
+
+## Contact form & Google Forms
+
+`ContactForm.astro` POSTs to Google Forms when configured.
+
+### Required env vars
+
+```bash
+PUBLIC_GOOGLE_FORM_ACTION=https://docs.google.com/forms/d/e/FORM_ID/formResponse
+PUBLIC_GOOGLE_FORM_ENTRY_FULL_NAME=entry.xxx
+PUBLIC_GOOGLE_FORM_ENTRY_WORK_EMAIL=entry.xxx
+PUBLIC_GOOGLE_FORM_ENTRY_PROJECT_BRIEF=entry.xxx
+PUBLIC_GOOGLE_FORM_ENTRY_CONSENT=entry.xxx   # or PUBLIC_GOOGLE_FORM_ENTRY_PRIVACY_CONSENT
+```
+
+Optional field entry IDs are listed in `src/lib/contactForm.ts` (`fieldEnvKeys`).
+
+Built-in verified mapping exists for form ID `1FAIpQLScVaJsJcua5WDri8Cm2JGcCL-Vnq0kuE-8vM1sjTg9K3LUlTw`.
+
+`isContactFormConfigured()` gates live submit vs. disabled state.
+
+---
+
+## Analytics & cookies
+
+- **GA4** loads only after user accepts analytics cookies (`CookieConsent.astro`)
+- Consent stored in `localStorage` key `gh-cookie-consent` (`analytics` | `essential`)
+- Override measurement ID: `PUBLIC_GA_MEASUREMENT_ID` (default `G-CRR2480SV0`)
+- CSP in `public/_headers` allows `googletagmanager.com` + Google Analytics endpoints
+
+---
+
+## SEO & structured data
+
+Every page gets Organization + WebSite JSON-LD from `BaseLayout`.
+
+Page-specific schemas:
+
+| Page | Schema |
+|------|--------|
+| FAQ | `FAQPage` |
+| Services | `Service` per detail page |
+| Blog posts | Article metadata via layout props |
+
+Sitemap excludes: `/404`, `/work/`, `/wall-of-love/`, `/privacy/`, `/terms/` (and variants).
+
+---
+
+## Subdomains & redirects
+
+### Dev (`astro.config.mjs`)
+
+Vite plugin rewrites host-based requests:
+
+- `blog.*` → `/blog/*`
+- `inspirations.*` / `inspiration.*` → `/inspirations/*`
+
+### Production (`public/_redirects`)
+
+```text
+https://blog.geekhoppers.com/*        → /blog/:splat 200
+https://inspirations.geekhoppers.com/* → /inspirations/:splat 200
+https://geekhoppers.com/*             → https://www.geekhoppers.com/:splat 301
+```
+
+---
+
+## Deployment & headers
+
+Build output: `dist/` (49 static HTML pages + assets).
+
+`public/_headers` sets:
+
+- `X-Content-Type-Options: nosniff`
+- `X-Frame-Options: DENY`
+- `Referrer-Policy: strict-origin-when-cross-origin`
+- `Permissions-Policy` (camera/mic/geo disabled)
+- `Content-Security-Policy` (self + Google Forms/Analytics)
+
+Ensure the host applies `_headers` (Cloudflare Pages) or equivalent.
+
+---
+
+## Performance & Lighthouse
+
+### Critical: test the production build
+
+**Do not** run Lighthouse against `npm run dev` or `npm run preview` — Vite dev bundles inflate JS and tank performance scores.
+
+```bash
+npm run build
+npx serve dist -l 4322
+# Audit http://localhost:4322/
+```
+
+### Optimizations in place
+
+| Technique | Location |
+|-----------|----------|
+| CSS inlined in HTML | `astro.config.mjs` → `inlineStylesheets: "always"` |
+| GA deferred until consent | `CookieConsent.astro` (removed from `<head>`) |
+| Inline SVG logo | `BrandLogo.astro` (no PNG download) |
+| Critical fonts only | `fonts.css` — Geist 400 + Schibsted 700, `font-display: optional` |
+| Font synthesis | `font-synthesis: weight` for 500/600 weights |
+| CSS minify | Lightning CSS via Vite |
+| Self-hosted fonts | `public/fonts/*.woff2` with preload in `BaseLayout` |
+
+### Target scores (production `dist/`, Jul 2026 audit)
+
+All key pages should score **100** across Performance, Accessibility, Best Practices, and SEO on desktop, mobile (412×823), and tablet (834×1194) profiles.
+
+Run the full matrix:
+
+```bash
+npm run build && npx serve dist -l 4322
+npx lighthouse http://localhost:4322/ \
+  --only-categories=performance,accessibility,best-practices,seo \
+  --form-factor=mobile \
+  --screenEmulation.mobile=true \
+  --chrome-flags="--headless"
+```
+
+Reports are saved under `lighthouse-reports/` when running batch audits locally.
+
+---
+
+## Responsive behavior
+
+The site is built mobile-first with fluid type (`clamp()`), `minmax(0, 1fr)` grids, and overflow guards (`overflow-x: hidden` on body).
+
+Notable patterns:
+
+- **Header:** hamburger menu below 980px; full horizontal nav above
+- **Hero dossier:** two-column → single column at 1180px
+- **Forms:** two-column → single column at 980px
+- **Lane cards / article grids:** `auto-fit` + min widths
+- **References scroll:** horizontal snap carousel on all sizes
+- **Cookie banner:** safe-area aware positioning on notched devices
+
+---
+
+## Feature flags & hidden routes
+
+Edit `publicFeatures` in `src/data/site.ts`:
+
+```ts
+work: true,        // shows Work nav + /work/ in sitemap
+wallOfLove: true,  // enables /wall-of-love/
+legalPages: true,  // exposes /privacy/, /terms/ publicly
+```
+
+Also update sitemap filter in `astro.config.mjs` when enabling hidden routes.
+
+---
+
+## Environment variables
+
+| Variable | Required | Purpose |
+|----------|----------|---------|
+| `SITE_URL` | Build | Canonical origin (default `https://www.geekhoppers.com`) |
+| `PUBLIC_GOOGLE_FORM_ACTION` | Contact | Google Form POST URL |
+| `PUBLIC_GOOGLE_FORM_ENTRY_*` | Contact | Field entry IDs |
+| `PUBLIC_GA_MEASUREMENT_ID` | Optional | GA4 property ID |
+| `BLOG_HOST` / `PUBLIC_BLOG_HOST` | Optional | Extra blog subdomain host |
+| `INSPIRATIONS_HOST` / `PUBLIC_INSPIRATIONS_HOST` | Optional | Extra inspirations subdomain host |
+
+---
+
+## Adding content
+
+### New blog post
+
+1. Create `src/content/blog/my-post.md` with required frontmatter
+2. `npm run build` — auto-generates `/blog/my-post/`
+
+### New service
+
+1. Add entry to `services[]` in `site.ts`
+2. Rebuild — `[slug].astro` picks it up via `getStaticPaths()`
+
+### New inspiration
+
+1. Add to `inspirations[]` in `site.ts`
+2. Rebuild — `[slug].astro` generates the page
+
+### New page
+
+1. Create `src/pages/my-page.astro`
+2. Wrap in `BaseLayout` with title, description, `active` nav key
+
+---
+
+## Source audits
+
+Legacy extraction notes (design + content migration):
 
 - `docs/extraction/stitch-html-css-audit.md`
 - `docs/extraction/old-site-content-audit.md`
+
+---
+
+## Commands reference
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Dev server on `0.0.0.0:4321` |
+| `npm run build` | Static build to `dist/` |
+| `npm run preview` | Preview built site |
+| `npm run check` | TypeScript + Astro diagnostics |
+| `npm run validate` | `check` + `build` |
+
+---
+
+*Geek Hoppers — Noida, India. Engineering for websites, web apps, AI workflows, and enterprise AEM.*

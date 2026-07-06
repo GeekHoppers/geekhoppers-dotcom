@@ -649,7 +649,7 @@ html.is-booting .brand-logo {
   width: 2rem;
   height: 2rem;
   flex-shrink: 0;
-  object-fit: contain;
+  display: block;
 }
 
 .site-footer__name {

@@ -44,7 +44,8 @@ const faqJsonLd = {
     visual="none"
   />
 
-  <section class="section-tight container">
+  <section class="section-tight container" aria-labelledby="faq-routes-title">
+    <h2 id="faq-routes-title" class="visually-hidden">Question routes</h2>
     <div class="card-grid" data-reveal-group>
       {questionRoutes.map((route) => (
         <a class="article-card card-interactive" href={route.href} data-cursor-label="Jump →">
