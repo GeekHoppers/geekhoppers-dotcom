@@ -1,6 +1,0 @@
-{
-  "files": ["src/**/*.astro", "src/**/*.css"],
-  "insertBefore": "</body>",
-  "commentSyntax": "html",
-  "cspChecked": true
-}
