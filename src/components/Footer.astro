@@ -1,5 +1,4 @@
 ---
-import BrandLogo from "./BrandLogo.astro";
 import { site, visibleNavItems } from "../data/site";
 
 const year = new Date().getFullYear();
@@ -14,7 +13,7 @@ const navigateLinks = [
 <footer class="footer site-footer">
   <div class="container site-footer__main">
     <a class="site-footer__brand" href="/" aria-label="Geek Hoppers home">
-      <BrandLogo class="site-footer__logo" width={32} height={32} />
+      <img class="site-footer__logo" src="/assets/gh-logo.png" alt="" width="32" height="32" decoding="async" />
       <span class="site-footer__name">Geek Hoppers</span>
     </a>
 

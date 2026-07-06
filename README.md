@@ -122,7 +122,7 @@ src/
 | `SiteMotion.astro` | Scroll, reveal, routing, dashboard interactivity |
 | `ContentLayout.astro` + `ContentNav.astro` | Sidebar nav for long-form pages |
 | `BlogCategoryFilter.astro` | Client-side blog category chips |
-| `BrandLogo.astro` | Inline SVG logo (header/footer) |
+| `public/assets/gh-logo.png` | Brand logo (header/footer, JSON-LD) |
 | `LegalDocument.astro` | Privacy/terms renderer |
 | `HUDLabel.astro`, `SignalDiagram.astro` | Technical UI accents |
 
@@ -138,6 +138,7 @@ src/
 | Asset | Role |
 |-------|------|
 | `fonts/` | Self-hosted Geist + Schibsted Grotesk WOFF2 |
+| `assets/gh-logo.png` | Brand logo mark (128×128, sourced from design assets) |
 | `favicon.svg`, `site.webmanifest` | PWA metadata |
 | `og.png` | Default Open Graph image |
 | `_headers` | Security headers (CSP, HSTS-related, etc.) |
@@ -394,7 +395,7 @@ npx serve dist -l 4322
 |-----------|----------|
 | CSS inlined in HTML | `astro.config.mjs` → `inlineStylesheets: "always"` |
 | GA deferred until consent | `CookieConsent.astro` (removed from `<head>`) |
-| Inline SVG logo | `BrandLogo.astro` (no PNG download) |
+| Brand logo at `/assets/gh-logo.png` | Correct mark from design assets; 128×128 web export |
 | Critical fonts only | `fonts.css` — Geist 400 + Schibsted 700, `font-display: optional` |
 | Font synthesis | `font-synthesis: weight` for 500/600 weights |
 | CSS minify | Lightning CSS via Vite |

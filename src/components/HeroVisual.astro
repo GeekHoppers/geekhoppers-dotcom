@@ -2,7 +2,7 @@
 import { dashboardSignals, type DashboardCell } from "../data/site";
 
 interface Props {
-  variant?: "routing" | "dashboard" | "stack" | "inquiry" | "journal" | "image" | "none";
+  variant?: "routing" | "dashboard" | "stack" | "inquiry" | "journal" | "none";
   label?: string;
   interactive?: boolean;
   signalIndex?: number;
@@ -193,13 +193,3 @@ const routingDiagramLabel = label ? `${label} routing diagram` : "Technical rout
   </div>
 )}
 
-{variant === "image" && (
-  <div class="image-artifact" style="aspect-ratio: 1 / 1;">
-    <img
-      src="/assets/blueprint-team.png"
-      alt="Blueprint-style technical diagram representing a focused engineering team"
-      loading="lazy"
-      decoding="async"
-    />
-  </div>
-)}

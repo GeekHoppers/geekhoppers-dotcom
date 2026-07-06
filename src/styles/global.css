@@ -366,6 +366,7 @@ p, li { text-wrap: pretty; }
   height: 2.125rem;
   flex-shrink: 0;
   display: block;
+  object-fit: contain;
 }
 
 .brand--footer .brand-logo {
