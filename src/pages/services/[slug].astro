@@ -4,7 +4,13 @@ import Button from "../../components/Button.astro";
 import ContentLayout from "../../components/ContentLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import SectionIntro from "../../components/SectionIntro.astro";
-import { getServicePath, serviceRouteEntries, serviceLookup, type Service } from "../../data/site";
+import {
+  getServiceContactHref,
+  getServicePath,
+  serviceRouteEntries,
+  serviceLookup,
+  type Service,
+} from "../../data/site";
 
 export function getStaticPaths() {
   return serviceRouteEntries.map(({ routeSlug, service, isAlias }) => ({
@@ -18,6 +24,8 @@ const { service, isAlias } = Astro.props as {
   routeSlug: string;
   isAlias: boolean;
 };
+
+const contactHref = getServiceContactHref(service);
 
 const relatedServices = service.related
   .map((slug) => serviceLookup.get(slug))
@@ -49,7 +57,7 @@ const serviceJsonLd = {
     label={service.eyebrow}
     title={`${service.title} <em>for reliable digital systems.</em>`}
     description={service.description}
-    primaryHref={`/contact/?service=${service.slug}`}
+    primaryHref={contactHref}
     primaryLabel="Start an Inquiry"
     secondaryHref="/services/"
     secondaryLabel="All Services"
@@ -161,7 +169,7 @@ const serviceJsonLd = {
         </p>
       </div>
       <div class="span-5">
-        <Button href={`/contact/?service=${service.slug}`}>Start This Inquiry</Button>
+        <Button href={contactHref}>Start This Inquiry</Button>
       </div>
     </div>
   </section>

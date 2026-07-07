@@ -127,7 +127,7 @@ const structuredData = [organizationJsonLd, websiteJsonLd, ...jsonLdItems.filter
       <slot />
     </main>
     <Footer />
-    <CookieConsent />
+    <CookieConsent pagePath={canonical.pathname} pageTitle={pageTitle} />
     <SiteMotion />
   </body>
 </html>

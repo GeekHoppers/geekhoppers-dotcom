@@ -1,3 +1,5 @@
+import { inspirations, services, type Inspiration, type Service } from "../data/site";
+
 export type ContactFormField =
   | "fullName"
   | "workEmail"
@@ -48,7 +50,6 @@ const requiredGoogleFormFields: ContactFormField[] = [
   "workEmail",
   "phone",
   "projectType",
-  "projectBrief",
   "privacyConsent",
 ];
 
@@ -115,4 +116,223 @@ export function mapContactFormToGoogleEntries(formData: FormData) {
   }
 
   return payload;
+}
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const namePattern = /^[\p{L}\p{M}'\s.-]+$/u;
+const phonePattern = /^[+\d\s().-]+$/;
+
+const serviceLaneOptions = [
+  "Digital Engineering",
+  "Enterprise AEM",
+  "AI & Data",
+  "Not Sure Yet",
+] as const;
+
+const laneAliases: Record<string, (typeof serviceLaneOptions)[number]> = {
+  "digital-engineering": "Digital Engineering",
+  digital: "Digital Engineering",
+  aem: "Enterprise AEM",
+  "adobe-experience-manager": "Enterprise AEM",
+  "enterprise-aem": "Enterprise AEM",
+  ai: "AI & Data",
+  "ai-ml": "AI & Data",
+  data: "AI & Data",
+  "data-science": "AI & Data",
+  "ai-and-data": "AI & Data",
+  "ai-and-data-systems": "AI & Data",
+};
+
+export type ContactPrefill = {
+  projectType?: string;
+  serviceLane?: string;
+  inspiration?: string;
+};
+
+export function findServiceByKey(key: string): Service | undefined {
+  const normalized = key.trim().toLowerCase();
+  if (!normalized) return undefined;
+
+  return services.find(
+    (service) =>
+      service.slug === normalized ||
+      service.id === normalized ||
+      service.aliases?.some((alias) => alias === normalized) ||
+      service.title.toLowerCase() === normalized,
+  );
+}
+
+export function findInspirationByKey(key: string): Inspiration | undefined {
+  const normalized = key.trim().toLowerCase();
+  if (!normalized) return undefined;
+
+  return inspirations.find(
+    (item) => item.slug === normalized || item.title.toLowerCase() === normalized,
+  );
+}
+
+export function resolveServiceLane(laneKey?: string, service?: Service): string | undefined {
+  if (laneKey) {
+    const normalized = laneKey.trim().toLowerCase();
+    if (laneAliases[normalized]) return laneAliases[normalized];
+
+    const directMatch = serviceLaneOptions.find(
+      (option) => option.toLowerCase() === normalized,
+    );
+    if (directMatch) return directMatch;
+  }
+
+  if (!service) return undefined;
+
+  if (["ai-ml", "data-science"].includes(service.slug)) return "AI & Data";
+  if (service.group === "Adobe Experience Manager") return "Enterprise AEM";
+  return "Digital Engineering";
+}
+
+export function resolveContactPrefill(params: URLSearchParams): ContactPrefill {
+  const prefill: ContactPrefill = {};
+
+  const inspirationKey = (params.get("inspiration") ?? params.get("template"))?.trim();
+  const serviceKey = params.get("service")?.trim();
+  const laneKey = params.get("lane")?.trim();
+
+  const inspiration = inspirationKey ? findInspirationByKey(inspirationKey) : undefined;
+  const service = serviceKey ? findServiceByKey(serviceKey) : undefined;
+
+  if (inspiration) prefill.inspiration = inspiration.title;
+  if (service) prefill.projectType = service.title;
+
+  if (laneKey) {
+    prefill.serviceLane = resolveServiceLane(laneKey);
+  } else if (service) {
+    prefill.serviceLane = resolveServiceLane(undefined, service);
+  } else if (inspiration?.serviceSlugs[0]) {
+    const relatedService = findServiceByKey(inspiration.serviceSlugs[0]);
+    prefill.serviceLane = resolveServiceLane(undefined, relatedService);
+  }
+
+  return prefill;
+}
+
+export function validateFullName(value: string): string | null {
+  const trimmed = value.trim();
+  if (!trimmed) return "Full name is required.";
+  if (trimmed.length < 2) return "Enter your full name.";
+  if (!namePattern.test(trimmed)) {
+    return "Name can only include letters, spaces, hyphens, and apostrophes.";
+  }
+  return null;
+}
+
+export function validateWorkEmail(value: string): string | null {
+  const trimmed = value.trim();
+  if (!trimmed) return "Work email is required.";
+  if (!emailPattern.test(trimmed)) return "Enter a valid email address.";
+  return null;
+}
+
+export function validatePhone(value: string): string | null {
+  const trimmed = value.trim();
+  if (!trimmed) return "Phone number is required.";
+
+  if (!phonePattern.test(trimmed)) {
+    return "Phone number can only include digits, spaces, +, -, (), and .";
+  }
+
+  const digits = trimmed.replace(/\D/g, "");
+  if (digits.length < 7 || digits.length > 15) {
+    return "Enter a valid phone number (7–15 digits).";
+  }
+
+  return null;
+}
+
+export function validateOptionalUrl(value: string): string | null {
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+
+  try {
+    const url = new URL(trimmed);
+    if (!["http:", "https:"].includes(url.protocol)) {
+      return "Reference link must start with http:// or https://.";
+    }
+  } catch {
+    return "Enter a valid URL (e.g. https://example.com).";
+  }
+
+  return null;
+}
+
+export function validateProjectBrief(value: string): string | null {
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  if (trimmed.length < 20) return "Share a bit more detail (at least 20 characters).";
+  return null;
+}
+
+export function validateContactForm(form: HTMLFormElement): boolean {
+  const fullName = form.querySelector<HTMLInputElement>("#full-name");
+  const workEmail = form.querySelector<HTMLInputElement>("#work-email");
+  const phone = form.querySelector<HTMLInputElement>("#phone");
+  const reference = form.querySelector<HTMLInputElement>("#reference");
+  const projectType = form.querySelector<HTMLSelectElement>("#project-type");
+  const projectBrief = form.querySelector<HTMLTextAreaElement>("#project-brief");
+  const privacyConsent = form.querySelector<HTMLInputElement>("#privacy-consent");
+
+  const checks: Array<[HTMLElement | null, string | null]> = [
+    [fullName, fullName ? validateFullName(fullName.value) : "Full name is required."],
+    [workEmail, workEmail ? validateWorkEmail(workEmail.value) : "Work email is required."],
+    [phone, phone ? validatePhone(phone.value) : "Phone number is required."],
+    [reference, reference ? validateOptionalUrl(reference.value) : null],
+    [
+      projectType,
+      projectType?.value.trim() ? null : "Select the closest project type.",
+    ],
+    [projectBrief, projectBrief ? validateProjectBrief(projectBrief.value) : null],
+    [
+      privacyConsent,
+      privacyConsent?.checked ? null : "Please confirm the privacy consent to continue.",
+    ],
+  ];
+
+  let valid = true;
+
+  checks.forEach(([field, message]) => {
+    if (!(field instanceof HTMLInputElement || field instanceof HTMLSelectElement || field instanceof HTMLTextAreaElement)) {
+      if (message) valid = false;
+      return;
+    }
+
+    field.setCustomValidity(message ?? "");
+    const fieldWrap = field.closest<HTMLElement>(".field, .consent-field");
+    const errorEl = fieldWrap?.querySelector<HTMLElement>("[data-field-error]");
+
+    if (message) {
+      valid = false;
+      fieldWrap?.classList.add("is-invalid");
+      if (errorEl) {
+        errorEl.textContent = message;
+        errorEl.hidden = false;
+      }
+    } else {
+      fieldWrap?.classList.remove("is-invalid");
+      if (errorEl) {
+        errorEl.textContent = "";
+        errorEl.hidden = true;
+      }
+    }
+  });
+
+  if (!valid) {
+    const firstInvalid = form.querySelector<HTMLElement>(
+      ".is-invalid input, .is-invalid select, .is-invalid textarea",
+    );
+    const focusTarget =
+      firstInvalid?.closest("[data-enhanced-select]")?.querySelector<HTMLElement>("[data-select-button]") ??
+      firstInvalid;
+    focusTarget?.scrollIntoView({ behavior: "smooth", block: "center" });
+    focusTarget?.focus();
+  }
+
+  return valid;
 }

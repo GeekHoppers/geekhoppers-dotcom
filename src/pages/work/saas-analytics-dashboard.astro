@@ -4,6 +4,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Button from "../../components/Button.astro";
 import PageHero from "../../components/PageHero.astro";
 import SectionIntro from "../../components/SectionIntro.astro";
+import { getWorkProjectContactHref, workProjects } from "../../data/site";
+
+const saasDashboard = workProjects.find((project) => project.slug === "saas-analytics-dashboard");
+const contactHref = saasDashboard ? getWorkProjectContactHref(saasDashboard) : "/contact/#project-inquiry";
 ---
 
 <BaseLayout
@@ -16,7 +20,7 @@ import SectionIntro from "../../components/SectionIntro.astro";
     label="Work lab"
     title="A dashboard direction for teams that need signal over decoration."
     description="The QuantPulse Analytics direction explores a dense but calm SaaS interface: visible hierarchy, stable controls, precise data panels, and motion that helps scanning instead of stealing attention."
-    primaryHref="/contact/"
+    primaryHref={contactHref}
     primaryLabel="Build a Dashboard"
     secondaryHref="/inspirations/saas-analytics-dashboard/"
     secondaryLabel="Reference Detail"
@@ -101,7 +105,7 @@ import SectionIntro from "../../components/SectionIntro.astro";
         </p>
       </div>
       <div class="span-5">
-        <Button href="/contact/">Discuss a Dashboard</Button>
+        <Button href={contactHref}>Discuss a Dashboard</Button>
       </div>
     </div>
   </section>
