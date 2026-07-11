@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="t d">
+  <title id="t">Post-launch ownership board</title>
+  <desc id="d">Lanes for content, platform, security, and incidents with named owners</desc>
+  <rect width="1200" height="620" fill="#f7f8fb"/>
+
+  <text x="48" y="48" fill="#151c27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2.5">AFTER LAUNCH</text>
+  <text x="48" y="72" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">NAME THE OWNER OR THE SITE DRIFTS</text>
+  <line x1="48" y1="92" x2="1152" y2="92" stroke="#151c27" stroke-opacity="0.12"/>
+
+  <!-- Table header -->
+  <rect x="48" y="120" width="1104" height="48" fill="#151c27"/>
+  <text x="72" y="150" fill="#9aa3ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">LANE</text>
+  <text x="320" y="150" fill="#9aa3ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">EXAMPLES</text>
+  <text x="780" y="150" fill="#9aa3ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">OWNER ROLE</text>
+  <text x="1000" y="150" fill="#9aa3ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">CADENCE</text>
+
+  <!-- Rows -->
+  <rect x="48" y="168" width="1104" height="80" fill="#ffffff" stroke="#151c27" stroke-opacity="0.12"/>
+  <rect x="48" y="168" width="8" height="80" fill="#4b41e1"/>
+  <text x="72" y="200" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Content</text>
+  <text x="320" y="200" fill="#151c27" fill-opacity="0.65" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Pages, blog, legal, pricing copy</text>
+  <text x="780" y="200" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Marketing lead</text>
+  <text x="1000" y="200" fill="#151c27" fill-opacity="0.65" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Weekly</text>
+  <text x="320" y="228" fill="#151c27" fill-opacity="0.45" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Broken links, expired campaigns</text>
+
+  <rect x="48" y="248" width="1104" height="80" fill="#ffffff" stroke="#151c27" stroke-opacity="0.12"/>
+  <rect x="48" y="248" width="8" height="80" fill="#4b41e1"/>
+  <text x="72" y="280" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Platform</text>
+  <text x="320" y="280" fill="#151c27" fill-opacity="0.65" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">DNS, hosting, deploys, deps</text>
+  <text x="780" y="280" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Eng owner</text>
+  <text x="1000" y="280" fill="#151c27" fill-opacity="0.65" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Monthly</text>
+  <text x="320" y="308" fill="#151c27" fill-opacity="0.45" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Certs, Node/CMS upgrades</text>
+
+  <rect x="48" y="328" width="1104" height="80" fill="#ffffff" stroke="#151c27" stroke-opacity="0.12"/>
+  <rect x="48" y="328" width="8" height="80" fill="#4b41e1"/>
+  <text x="72" y="360" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Security</text>
+  <text x="320" y="360" fill="#151c27" fill-opacity="0.65" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Access, secrets, patches</text>
+  <text x="780" y="360" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Eng + IT</text>
+  <text x="1000" y="360" fill="#151c27" fill-opacity="0.65" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Monthly</text>
+  <text x="320" y="388" fill="#151c27" fill-opacity="0.45" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Offboarding, 2FA, audits</text>
+
+  <rect x="48" y="408" width="1104" height="80" fill="#ffffff" stroke="#151c27" stroke-opacity="0.12"/>
+  <rect x="48" y="408" width="8" height="80" fill="#151c27"/>
+  <text x="72" y="440" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Incidents</text>
+  <text x="320" y="440" fill="#151c27" fill-opacity="0.65" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Down, deface, form outage</text>
+  <text x="780" y="440" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">On-call named</text>
+  <text x="1000" y="440" fill="#151c27" fill-opacity="0.65" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">As needed</text>
+  <text x="320" y="468" fill="#151c27" fill-opacity="0.45" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Runbook + backup human</text>
+
+  <rect x="48" y="508" width="1104" height="72" fill="#151c27"/>
+  <text x="72" y="540" fill="#f7f8fb" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">If a cell is blank, launch is incomplete.</text>
+  <text x="72" y="564" fill="#9aa3ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Agency “hand-off” without this table is abandonment with a invoice.</text>
+</svg>

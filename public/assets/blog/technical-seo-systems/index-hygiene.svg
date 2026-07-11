@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="t d">
+  <title id="t">Index hygiene pipeline</title>
+  <desc id="d">Crawl, canonicalize, index intent, and monitor for technical SEO</desc>
+  <rect width="1200" height="600" fill="#f7f8fb"/>
+
+  <text x="48" y="48" fill="#151c27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2.5">INDEX HYGIENE</text>
+  <text x="48" y="72" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">ENGINEERING CONTROLS · NOT KEYWORD SPELLS</text>
+  <line x1="48" y1="92" x2="1152" y2="92" stroke="#151c27" stroke-opacity="0.12"/>
+
+  <!-- 4 stages -->
+  <rect x="48" y="140" width="250" height="200" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
+  <rect x="48" y="140" width="250" height="40" fill="#151c27"/>
+  <text x="68" y="166" fill="#9aa3ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">01  CRAWL</text>
+  <g fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">
+    <text x="68" y="210" font-weight="600">Can bots fetch it?</text>
+    <text x="68" y="240" fill-opacity="0.55">robots.txt · sitemap</text>
+    <text x="68" y="268" fill-opacity="0.55">Status codes · internal links</text>
+    <text x="68" y="296" fill-opacity="0.55">No accidental noindex</text>
+  </g>
+
+  <path d="M308 240 H338" stroke="#4b41e1" stroke-width="2" fill="none"/>
+  <polygon points="338,234 350,240 338,246" fill="#4b41e1"/>
+
+  <rect x="360" y="140" width="250" height="200" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
+  <rect x="360" y="140" width="250" height="40" fill="#151c27"/>
+  <text x="380" y="166" fill="#9aa3ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">02  CANONICAL</text>
+  <g fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">
+    <text x="380" y="210" font-weight="600">Which URL is truth?</text>
+    <text x="380" y="240" fill-opacity="0.55">HTTPS · host · trailing slash</text>
+    <text x="380" y="268" fill-opacity="0.55">param variants · aliases</text>
+    <text x="380" y="296" fill-opacity="0.55">hreflang if multi-locale</text>
+  </g>
+
+  <path d="M620 240 H650" stroke="#4b41e1" stroke-width="2" fill="none"/>
+  <polygon points="650,234 662,240 650,246" fill="#4b41e1"/>
+
+  <rect x="672" y="140" width="250" height="200" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
+  <rect x="672" y="140" width="250" height="40" fill="#4b41e1"/>
+  <text x="692" y="166" fill="#f7f8fb" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">03  INTENT</text>
+  <g fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">
+    <text x="692" y="210" font-weight="600">What should rank?</text>
+    <text x="692" y="240" fill-opacity="0.55">Title · description · H1</text>
+    <text x="692" y="268" fill-opacity="0.55">Unique body per URL</text>
+    <text x="692" y="296" fill-opacity="0.55">Structured data when true</text>
+  </g>
+
+  <path d="M932 240 H962" stroke="#4b41e1" stroke-width="2" fill="none"/>
+  <polygon points="962,234 974,240 962,246" fill="#4b41e1"/>
+
+  <rect x="984" y="140" width="168" height="200" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
+  <rect x="984" y="140" width="168" height="40" fill="#151c27"/>
+  <text x="1000" y="166" fill="#9aa3ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">04  WATCH</text>
+  <g fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">
+    <text x="1000" y="210" font-weight="600">Keep honest</text>
+    <text x="1000" y="240" fill-opacity="0.55">Coverage</text>
+    <text x="1000" y="268" fill-opacity="0.55">CWV field</text>
+    <text x="1000" y="296" fill-opacity="0.55">404 / redirect</text>
+  </g>
+
+  <!-- Bottom rules -->
+  <rect x="48" y="380" width="1104" height="160" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
+  <rect x="48" y="380" width="10" height="160" fill="#4b41e1"/>
+  <text x="84" y="420" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">SHIP RULES</text>
+  <g fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">
+    <text x="84" y="460">One indexable URL per intent · thin/alias pages noindex or redirect</text>
+    <text x="84" y="494">Canonical + sitemap + internal links all point the same way</text>
+    <text x="84" y="528">Performance is SEO: slow LCP is a ranking and UX problem together</text>
+  </g>
+</svg>

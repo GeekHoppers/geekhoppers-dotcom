@@ -3,7 +3,30 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ContactForm from "../components/ContactForm.astro";
 import PageHero from "../components/PageHero.astro";
 import SectionIntro from "../components/SectionIntro.astro";
-import { site } from "../data/site";
+import { buildContactHref, site } from "../data/site";
+
+const laneGuides = [
+  {
+    label: "Digital Engineering",
+    title: "I need to launch a digital product from scratch.",
+    href: buildContactHref({ lane: "digital-engineering" }),
+  },
+  {
+    label: "Enterprise AEM",
+    title: "We need to migrate or scale our Adobe ecosystem.",
+    href: buildContactHref({ lane: "enterprise-aem" }),
+  },
+  {
+    label: "AI & Data",
+    title: "I want to integrate AI into an existing workflow.",
+    href: buildContactHref({ lane: "ai-and-data" }),
+  },
+  {
+    label: "Exploratory",
+    title: "I have a rough idea and need help shaping it.",
+    href: buildContactHref({ lane: "exploratory" }),
+  },
+] as const;
 ---
 
 <BaseLayout
@@ -84,22 +107,12 @@ import { site } from "../data/site";
       description="Pick the closest match. The first conversation will clarify whether digital engineering or AEM is the right path."
     />
     <div class="card-grid" data-reveal-group>
-      <a class="article-card card-interactive" href="/contact/#project-inquiry" data-cursor-label="Select →">
-        <span class="article-meta">Digital Engineering</span>
-        <h3>I need to launch a digital product from scratch.</h3>
-      </a>
-      <a class="article-card card-interactive" href="/contact/#project-inquiry" data-cursor-label="Select →">
-        <span class="article-meta">Enterprise AEM</span>
-        <h3>We need to migrate or scale our Adobe ecosystem.</h3>
-      </a>
-      <a class="article-card card-interactive" href="/contact/#project-inquiry" data-cursor-label="Select →">
-        <span class="article-meta">AI & Data</span>
-        <h3>I want to integrate AI into an existing workflow.</h3>
-      </a>
-      <a class="article-card card-interactive" href="/contact/#project-inquiry" data-cursor-label="Select →">
-        <span class="article-meta">Exploratory</span>
-        <h3>I have a rough idea and need help shaping it.</h3>
-      </a>
+      {laneGuides.map((lane) => (
+        <a class="article-card card-interactive" href={lane.href} data-cursor-label="Select →">
+          <span class="article-meta">{lane.label}</span>
+          <h3>{lane.title}</h3>
+        </a>
+      ))}
     </div>
   </section>
 </BaseLayout>

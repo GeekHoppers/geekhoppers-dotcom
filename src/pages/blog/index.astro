@@ -13,6 +13,11 @@ const categories = getBlogCategories(posts);
 
 const readingLanes = [
   {
+    label: "AEM platforms",
+    title: "Content contracts",
+    description: "Authoring surfaces, block inventories, and coexistence rules before delivery architecture.",
+  },
+  {
     label: "Architecture",
     title: "Scale decisions",
     description: "How structure, performance budgets, and deployment choices affect the system after launch.",
@@ -21,11 +26,6 @@ const readingLanes = [
     label: "AI operations",
     title: "Useful automation",
     description: "Where AI can reduce real workflow load, and where teams need evaluation, logs, and fallbacks.",
-  },
-  {
-    label: "Trust",
-    title: "Security habits",
-    description: "Practical controls for teams that need to protect forms, data, access, and uptime.",
   },
 ];
 ---
@@ -62,6 +62,17 @@ const readingLanes = [
           data-cursor-label="Read →"
           data-blog-category={post.data.category}
         >
+          {post.data.cover && (
+            <img
+              class="article-card__cover"
+              src={post.data.cover}
+              alt={post.data.coverAlt ?? ""}
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+          )}
           <div class="article-card__top">
             <span class="article-card__category" data-category={post.data.category}>{post.data.category}</span>
             <span class="article-meta">{post.data.date.toISOString().slice(0, 10)} · {post.data.readTime}</span>

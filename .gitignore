@@ -9,3 +9,6 @@ npm-debug.log*
 !.env.example
 .impeccable
 lighthouse-reports/
+
+# Test Companion onboarding (local, per-machine)
+.test-companion/

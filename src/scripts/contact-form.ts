@@ -160,20 +160,87 @@ function enhanceSelects(form: HTMLFormElement) {
   });
 }
 
+function applyContactPrefill(form: HTMLFormElement, params: URLSearchParams = new URLSearchParams(window.location.search)) {
+  const prefill = resolveContactPrefill(params);
+  const projectType = form.querySelector<HTMLSelectElement>("[data-project-type]");
+  const serviceLane = form.querySelector<HTMLSelectElement>("[data-service-lane]");
+  const inspirationSelect = form.querySelector<HTMLSelectElement>("[data-inspiration-select]");
+  const timeline = form.querySelector<HTMLSelectElement>("#timeline");
+  const sourceContext = form.querySelector<HTMLInputElement>("[data-source-context]");
+
+  setSelectValue(projectType, prefill.projectType);
+  setSelectValue(serviceLane, prefill.serviceLane);
+  setSelectValue(inspirationSelect, prefill.inspiration);
+  setSelectValue(timeline, prefill.timeline);
+
+  if (sourceContext) {
+    const parts = [
+      prefill.serviceLane && `lane:${prefill.serviceLane}`,
+      prefill.projectType && `service:${prefill.projectType}`,
+      prefill.inspiration && `inspiration:${prefill.inspiration}`,
+    ].filter(Boolean);
+    if (parts.length) sourceContext.value = parts.join(" | ");
+  }
+
+  return prefill;
+}
+
+let documentListenersBound = false;
+
+function bindDocumentListeners() {
+  if (documentListenersBound) return;
+  documentListenersBound = true;
+
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (target instanceof Element && target.closest("[data-enhanced-select]")) return;
+    if (target instanceof Node && target.parentElement?.closest("[data-enhanced-select]")) return;
+    closeAllSelects();
+  });
+
+  // Same-page lane/service/inspiration deep links: apply prefill without full reload
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const link = target.closest<HTMLAnchorElement>('a[href*="/contact/"]');
+    if (!link) return;
+
+    let url: URL;
+    try {
+      url = new URL(link.href, window.location.origin);
+    } catch {
+      return;
+    }
+
+    if (url.pathname.replace(/\/$/, "") !== "/contact") return;
+    if (![...url.searchParams.keys()].some((key) => ["lane", "service", "inspiration", "template"].includes(key))) {
+      return;
+    }
+
+    if (window.location.pathname.replace(/\/$/, "") !== "/contact") return;
+
+    const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+    if (!form) return;
+
+    event.preventDefault();
+    const next = `${url.pathname}${url.search}${url.hash || "#project-inquiry"}`;
+    history.replaceState(null, "", next);
+    applyContactPrefill(form, url.searchParams);
+    form.dispatchEvent(new Event("contact-prefill", { bubbles: true }));
+    document.querySelector(url.hash || "#project-inquiry")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+
 export function initContactForm() {
   const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
-  if (!form) return;
+  if (!form || form.dataset.contactFormReady === "true") return;
+  form.dataset.contactFormReady = "true";
 
   const formConfigured = form.dataset.formConfigured === "true";
   const googleFormFieldMap = JSON.parse(form.dataset.googleFieldMap || "{}") as Record<string, string>;
   const status = form.querySelector<HTMLElement>("[data-form-status]");
   const submitButton = form.querySelector<HTMLButtonElement>("[data-submit-button]");
   const params = new URLSearchParams(window.location.search);
-  const prefill = resolveContactPrefill(params);
-
-  const projectType = form.querySelector<HTMLSelectElement>("[data-project-type]");
-  const serviceLane = form.querySelector<HTMLSelectElement>("[data-service-lane]");
-  const inspirationSelect = form.querySelector<HTMLSelectElement>("[data-inspiration-select]");
   const sourceContext = form.querySelector<HTMLInputElement>("[data-source-context]");
   const progressFill = form.querySelector<HTMLElement>("[data-form-progress]");
   const progressLabel = form.querySelector<HTMLElement>("[data-form-progress-label]");
@@ -229,17 +296,10 @@ export function initContactForm() {
   });
 
   enhanceSelects(form);
-  document.addEventListener("click", (event) => {
-    const target = event.target;
-    if (target instanceof Element && target.closest("[data-enhanced-select]")) return;
-    if (target instanceof Node && target.parentElement?.closest("[data-enhanced-select]")) return;
-    closeAllSelects();
-  });
+  bindDocumentListeners();
+  form.addEventListener("contact-prefill", () => updateProgress());
 
-  setSelectValue(projectType, prefill.projectType);
-  setSelectValue(serviceLane, prefill.serviceLane);
-  setSelectValue(inspirationSelect, prefill.inspiration);
-
+  applyContactPrefill(form, params);
   updateProgress();
 
   const showStatus = (message: string, state: "success" | "error") => {
@@ -313,3 +373,4 @@ export function initContactForm() {
 }
 
 initContactForm();
+document.addEventListener("astro:page-load", initContactForm);

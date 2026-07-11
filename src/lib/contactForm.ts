@@ -141,12 +141,16 @@ const laneAliases: Record<string, (typeof serviceLaneOptions)[number]> = {
   "data-science": "AI & Data",
   "ai-and-data": "AI & Data",
   "ai-and-data-systems": "AI & Data",
+  exploratory: "Not Sure Yet",
+  "not-sure": "Not Sure Yet",
+  "not-sure-yet": "Not Sure Yet",
 };
 
 export type ContactPrefill = {
   projectType?: string;
   serviceLane?: string;
   inspiration?: string;
+  timeline?: string;
 };
 
 export function findServiceByKey(key: string): Service | undefined {
@@ -203,7 +207,14 @@ export function resolveContactPrefill(params: URLSearchParams): ContactPrefill {
   if (service) prefill.projectType = service.title;
 
   if (laneKey) {
+    const normalizedLane = laneKey.trim().toLowerCase();
     prefill.serviceLane = resolveServiceLane(laneKey);
+
+    // Exploratory lane guide → open discussion defaults
+    if (["exploratory", "not-sure", "not-sure-yet"].includes(normalizedLane)) {
+      if (!prefill.projectType) prefill.projectType = "Discuss Requirements";
+      prefill.timeline = "Exploratory";
+    }
   } else if (service) {
     prefill.serviceLane = resolveServiceLane(undefined, service);
   } else if (inspiration?.serviceSlugs[0]) {

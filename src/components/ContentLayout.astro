@@ -5,14 +5,20 @@ interface Props {
   navItems: ContentNavItem[];
   navLabel?: string;
   navAriaLabel?: string;
+  collapsibleNav?: boolean;
 }
 
-const { navItems, navLabel, navAriaLabel } = Astro.props;
+const { navItems, navLabel, navAriaLabel, collapsibleNav = true } = Astro.props;
 ---
 
-<div class="content-layout">
-  <ContentNav items={navItems} label={navLabel} ariaLabel={navAriaLabel} />
+<div class="content-layout" data-content-layout>
   <div class="content-layout__body" data-content-body>
     <slot />
   </div>
+  <ContentNav
+    items={navItems}
+    label={navLabel}
+    ariaLabel={navAriaLabel}
+    collapsible={collapsibleNav}
+  />
 </div>
