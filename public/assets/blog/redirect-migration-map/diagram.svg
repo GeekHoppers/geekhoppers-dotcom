@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img"><rect width="1200" height="600" fill="#f7f8fb"/>
+  <text x="48" y="48" fill="#151c27" font-family="ui-monospace,Menlo,monospace" font-size="13" letter-spacing="2.5">REDIRECT MAP</text>
+  <text x="48" y="72" fill="#4b41e1" font-family="ui-monospace,Menlo,monospace" font-size="12" letter-spacing="1.5">OLD → NEW IN SAME RELEASE</text>
+  <line x1="48" y1="92" x2="1152" y2="92" stroke="#151c27" stroke-opacity="0.12"/>
+  <rect x="48" y="140" width="1104" height="72" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
+  <rect x="48" y="140" width="10" height="72" fill="#4b41e1"/>
+  <text x="80" y="168" fill="#4b41e1" font-family="ui-monospace,Menlo,monospace" font-size="11" letter-spacing="1.2">MAP</text>
+  <text x="80" y="192" fill="#151c27" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" font-weight="600">Spreadsheet with owners</text>
+  <rect x="48" y="228" width="1104" height="72" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
+  <rect x="48" y="228" width="10" height="72" fill="#4b41e1"/>
+  <text x="80" y="256" fill="#4b41e1" font-family="ui-monospace,Menlo,monospace" font-size="11" letter-spacing="1.2">TYPE</text>
+  <text x="80" y="280" fill="#151c27" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" font-weight="600">301 when permanent</text>
+  <rect x="48" y="316" width="1104" height="72" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
+  <rect x="48" y="316" width="10" height="72" fill="#4b41e1"/>
+  <text x="80" y="344" fill="#4b41e1" font-family="ui-monospace,Menlo,monospace" font-size="11" letter-spacing="1.2">ONE HOP</text>
+  <text x="80" y="368" fill="#151c27" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" font-weight="600">No A→B→C chains</text>
+  <rect x="48" y="404" width="1104" height="72" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
+  <rect x="48" y="404" width="10" height="72" fill="#4b41e1"/>
+  <text x="80" y="432" fill="#4b41e1" font-family="ui-monospace,Menlo,monospace" font-size="11" letter-spacing="1.2">KEEP</text>
+  <text x="80" y="456" fill="#151c27" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" font-weight="600">Months of aftercare</text>
+</svg>

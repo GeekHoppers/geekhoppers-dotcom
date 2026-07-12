@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" aria-labelledby="t d">
+  <title id="t">Lead form reliability path</title>
+  <desc id="d">Client validation, network submit, server accept, and human fallback</desc>
+  <rect width="1200" height="580" fill="#f7f8fb"/>
+
+  <text x="48" y="48" fill="#151c27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2.5">FORM RELIABILITY</text>
+  <text x="48" y="72" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">EVERY STEP NEEDS A FAIL PATH</text>
+  <line x1="48" y1="92" x2="1152" y2="92" stroke="#151c27" stroke-opacity="0.12"/>
+
+  <!-- Flow boxes -->
+  <rect x="48" y="140" width="200" height="120" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
+  <text x="64" y="172" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">01  FILL</text>
+  <text x="64" y="208" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Clear fields</text>
+  <text x="64" y="234" fill="#151c27" fill-opacity="0.5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Labels, help, privacy</text>
+
+  <path d="M258 200 H288" stroke="#4b41e1" stroke-width="2" fill="none"/>
+  <polygon points="288,194 300,200 288,206" fill="#4b41e1"/>
+
+  <rect x="310" y="140" width="200" height="120" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
+  <text x="326" y="172" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">02  VALIDATE</text>
+  <text x="326" y="208" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Client + server</text>
+  <text x="326" y="234" fill="#151c27" fill-opacity="0.5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Inline errors, no loss</text>
+
+  <path d="M520 200 H550" stroke="#4b41e1" stroke-width="2" fill="none"/>
+  <polygon points="550,194 562,200 550,206" fill="#4b41e1"/>
+
+  <rect x="572" y="140" width="200" height="120" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
+  <text x="588" y="172" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">03  SUBMIT</text>
+  <text x="588" y="208" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Idempotent send</text>
+  <text x="588" y="234" fill="#151c27" fill-opacity="0.5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Busy state, timeout</text>
+
+  <path d="M782 200 H812" stroke="#4b41e1" stroke-width="2" fill="none"/>
+  <polygon points="812,194 824,200 812,206" fill="#4b41e1"/>
+
+  <rect x="834" y="140" width="200" height="120" fill="#ffffff" stroke="#4b41e1" stroke-width="2"/>
+  <text x="850" y="172" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">04  CONFIRM</text>
+  <text x="850" y="208" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Receipt user sees</text>
+  <text x="850" y="234" fill="#151c27" fill-opacity="0.5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Success or next step</text>
+
+  <!-- Fail paths -->
+  <text x="48" y="320" fill="#151c27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">FAIL PATHS (REQUIRED)</text>
+
+  <rect x="48" y="348" width="352" height="160" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
+  <rect x="48" y="348" width="8" height="160" fill="#151c27"/>
+  <text x="76" y="384" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Validation fail</text>
+  <text x="76" y="416" fill="#151c27" fill-opacity="0.6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Keep values · name the field</text>
+  <text x="76" y="444" fill="#151c27" fill-opacity="0.6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Focus first error · no toast-only</text>
+  <text x="76" y="472" fill="#151c27" fill-opacity="0.6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Server repeats the same rules</text>
+
+  <rect x="424" y="348" width="352" height="160" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
+  <rect x="424" y="348" width="8" height="160" fill="#4b41e1"/>
+  <text x="452" y="384" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Network / provider fail</text>
+  <text x="452" y="416" fill="#151c27" fill-opacity="0.6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Honest error · retry once</text>
+  <text x="452" y="444" fill="#151c27" fill-opacity="0.6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">mailto / phone fallback visible</text>
+  <text x="452" y="472" fill="#151c27" fill-opacity="0.6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Log client + server correlation id</text>
+
+  <rect x="800" y="348" width="352" height="160" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
+  <rect x="800" y="348" width="8" height="160" fill="#151c27"/>
+  <text x="828" y="384" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Spam / abuse</text>
+  <text x="828" y="416" fill="#151c27" fill-opacity="0.6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Honeypot + rate limits</text>
+  <text x="828" y="444" fill="#151c27" fill-opacity="0.6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Never punish real users first</text>
+  <text x="828" y="472" fill="#151c27" fill-opacity="0.6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Review queue for edge cases</text>
+</svg>

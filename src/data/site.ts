@@ -1262,3 +1262,44 @@ export function getWorkPath(project: WorkProject) {
 export function getInspirationPath(inspiration: Inspiration) {
   return `/inspirations/${inspiration.slug}/`;
 }
+
+export type ContactHrefOptions = {
+  service?: string;
+  inspiration?: string;
+  lane?: string;
+};
+
+export function buildContactHref(options: ContactHrefOptions = {}) {
+  const params = new URLSearchParams();
+
+  if (options.service) params.set("service", options.service);
+  if (options.inspiration) params.set("inspiration", options.inspiration);
+  if (options.lane) params.set("lane", options.lane);
+
+  const query = params.toString();
+  return `/contact/${query ? `?${query}` : ""}#project-inquiry`;
+}
+
+const workProjectServiceMap: Record<string, string> = {
+  "websites-and-marketing-systems": "website-design",
+  "web-applications-and-saas": "web-application-development",
+  "aem-enterprise-programs": "aem-sites",
+  "ai-and-data-systems": "data-science",
+};
+
+export function getWorkProjectContactHref(project: WorkProject) {
+  if (project.inspirationSlug) {
+    return buildContactHref({ inspiration: project.inspirationSlug });
+  }
+
+  const service = workProjectServiceMap[project.slug];
+  return service ? buildContactHref({ service }) : buildContactHref();
+}
+
+export function getInspirationContactHref(inspiration: Inspiration) {
+  return buildContactHref({ inspiration: inspiration.slug });
+}
+
+export function getServiceContactHref(service: Service) {
+  return buildContactHref({ service: service.slug });
+}

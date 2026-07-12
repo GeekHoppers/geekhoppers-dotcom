@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="t d">
+  <title id="t">When to use MPA versus SPA</title>
+  <desc id="d">Decision board for marketing multi-page sites versus application shells</desc>
+  <rect width="1200" height="620" fill="#f7f8fb"/>
+
+  <text x="48" y="48" fill="#151c27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2.5">ROUTING DECISION</text>
+  <text x="48" y="72" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">MARKETING SURFACE VS APPLICATION SHELL</text>
+  <line x1="48" y1="92" x2="1152" y2="92" stroke="#151c27" stroke-opacity="0.12"/>
+
+  <!-- Question -->
+  <rect x="48" y="120" width="1104" height="72" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
+  <rect x="48" y="120" width="10" height="72" fill="#4b41e1"/>
+  <text x="84" y="152" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5">START HERE</text>
+  <text x="84" y="178" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="600">Does the URL mostly publish content, or run continuous interaction state?</text>
+
+  <!-- MPA column -->
+  <rect x="48" y="220" width="528" height="320" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
+  <rect x="48" y="220" width="528" height="44" fill="#151c27"/>
+  <text x="72" y="248" fill="#9aa3ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">PREFER MULTI-PAGE (MPA)</text>
+  <text x="72" y="296" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="600">Marketing, editorial, brochure, lead gen</text>
+  <g fill="#151c27" fill-opacity="0.72" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">
+    <text x="72" y="340">• Pages are documents with stable URLs</text>
+    <text x="72" y="370">• SEO and share links matter every route</text>
+    <text x="72" y="400">• Most visits land cold from search or ads</text>
+    <text x="72" y="430">• Forms and media do not need app state</text>
+    <text x="72" y="460">• Team ships content more than features</text>
+  </g>
+  <rect x="72" y="488" width="160" height="28" fill="#4b41e1" fill-opacity="0.12" stroke="#4b41e1"/>
+  <text x="88" y="507" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1">STATIC / ISLANDS</text>
+
+  <!-- SPA column -->
+  <rect x="624" y="220" width="528" height="320" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
+  <rect x="624" y="220" width="528" height="44" fill="#e8ebf1"/>
+  <text x="648" y="248" fill="#151c27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">PREFER APPLICATION SHELL (SPA / HYBRID)</text>
+  <text x="648" y="296" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="600">Product UI, dashboards, long sessions</text>
+  <g fill="#151c27" fill-opacity="0.72" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">
+    <text x="648" y="340">• UI state must survive many local moves</text>
+    <text x="648" y="370">• Heavy interaction after first auth</text>
+    <text x="648" y="400">• Offline or near-real-time collaboration</text>
+    <text x="648" y="430">• Soft navigation is the product, not chrome</text>
+    <text x="648" y="460">• Team ships features more than pages</text>
+  </g>
+  <rect x="648" y="488" width="180" height="28" fill="#151c27" fill-opacity="0.08" stroke="#151c27" stroke-opacity="0.35"/>
+  <text x="664" y="507" fill="#151c27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1">CLIENT ROUTER OK</text>
+
+  <text x="48" y="580" fill="#151c27" fill-opacity="0.5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Many products need both: MPA for the public story, SPA for the signed-in system.</text>
+</svg>

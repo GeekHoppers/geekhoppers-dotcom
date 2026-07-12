@@ -4,7 +4,14 @@ import Button from "../../components/Button.astro";
 import ContentLayout from "../../components/ContentLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import SectionIntro from "../../components/SectionIntro.astro";
-import { getInspirationPath, getServicePath, inspirations, serviceLookup, type Inspiration } from "../../data/site";
+import {
+  getInspirationContactHref,
+  getInspirationPath,
+  getServicePath,
+  inspirations,
+  serviceLookup,
+  type Inspiration,
+} from "../../data/site";
 
 export function getStaticPaths() {
   return inspirations.map((inspiration) => ({
@@ -14,6 +21,7 @@ export function getStaticPaths() {
 }
 
 const { inspiration } = Astro.props as { inspiration: Inspiration };
+const contactHref = getInspirationContactHref(inspiration);
 const relatedServices = inspiration.serviceSlugs
   .map((slug) => serviceLookup.get(slug))
   .filter(Boolean);
@@ -45,7 +53,7 @@ const creativeWorkJsonLd = {
     label={`${inspiration.type} · ${inspiration.category}`}
     title={`${inspiration.title} <em>reference direction.</em>`}
     description={inspiration.summary}
-    primaryHref={`/contact/?inspiration=${inspiration.slug}`}
+    primaryHref={contactHref}
     primaryLabel="Use This Reference"
     secondaryHref="/inspirations/"
     secondaryLabel="All References"
@@ -80,7 +88,7 @@ const creativeWorkJsonLd = {
               title="Who this direction fits."
               description={inspiration.fit}
             />
-            <Button href={`/contact/?inspiration=${inspiration.slug}`}>Start With This</Button>
+            <Button href={contactHref}>Start With This</Button>
           </div>
           <div class="span-7 card-grid">
             {inspiration.features.map((feature) => (
@@ -156,7 +164,7 @@ const creativeWorkJsonLd = {
         </p>
       </div>
       <div class="span-5">
-        <Button href={`/contact/?inspiration=${inspiration.slug}`}>Start This Conversation</Button>
+        <Button href={contactHref}>Start This Conversation</Button>
       </div>
     </div>
   </section>

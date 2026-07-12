@@ -4,7 +4,10 @@ import Button from "../../components/Button.astro";
 import HeroVisual from "../../components/HeroVisual.astro";
 import PageHero from "../../components/PageHero.astro";
 import SectionIntro from "../../components/SectionIntro.astro";
-import { digitalServices, getServicePath, processSteps } from "../../data/site";
+import { buildContactHref, digitalServices, getServicePath, processSteps } from "../../data/site";
+
+const contactHref = buildContactHref({ lane: "digital-engineering" });
+const webAppContactHref = buildContactHref({ service: "web-application-development" });
 
 const engagementSignals = [
   "You have a product, workflow, or website that needs to become a usable system.",
@@ -22,7 +25,7 @@ const engagementSignals = [
     label="Digital Engineering"
     title="Product engineering for teams that need the system to work."
     description="This lane covers websites, web applications, AI workflows, data systems, and maintenance for teams launching, improving, or scaling digital products."
-    primaryHref="/contact/?service=digital-engineering"
+    primaryHref={contactHref}
     primaryLabel="Plan a Digital Build"
     secondaryHref="/services/"
     secondaryLabel="All Services"
@@ -115,7 +118,7 @@ const engagementSignals = [
           title="Start with the closest digital service."
           description="Even if the scope is not fully defined, the first inquiry can map the project into the right lane."
         />
-        <Button href="/contact/?service=web-application-development">Start a Digital Inquiry</Button>
+        <Button href={webAppContactHref}>Start a Digital Inquiry</Button>
       </div>
       <div class="span-6">
         <HeroVisual variant="stack" label="Delivery flow" />

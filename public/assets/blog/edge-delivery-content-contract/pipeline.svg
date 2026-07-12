@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d">
+  <title id="t">Edge Delivery content pipeline</title>
+  <desc id="d">Document route and visual route feed a content bus that delivers to edge nodes</desc>
+  <rect width="1200" height="560" fill="#f7f8fb"/>
+
+  <!-- Header -->
+  <text x="48" y="48" fill="#151c27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2.5">CONTENT PIPELINE</text>
+  <text x="48" y="72" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">EDGE DELIVERY SERVICES</text>
+  <line x1="48" y1="92" x2="1152" y2="92" stroke="#151c27" stroke-opacity="0.12"/>
+
+  <!-- Column labels -->
+  <text x="48" y="130" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">01  DOC ROUTE</text>
+  <text x="320" y="130" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">02  VISUAL ROUTE</text>
+  <text x="640" y="130" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">03  CONTENT BUS</text>
+  <text x="960" y="130" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">04  EDGE</text>
+
+  <!-- Doc cards -->
+  <g fill="#ffffff" stroke="#151c27" stroke-width="1.5">
+    <rect x="48" y="156" width="96" height="120"/>
+    <rect x="160" y="156" width="96" height="120"/>
+    <rect x="48" y="300" width="96" height="120"/>
+    <rect x="160" y="300" width="96" height="120"/>
+  </g>
+  <g stroke="#151c27" stroke-opacity="0.28" stroke-width="1.25" fill="none">
+    <path d="M64 184 H128 M64 204 H116 M64 224 H124 M64 244 H104"/>
+    <path d="M176 184 H240 M176 204 H228 M176 224 H236 M176 244 H216"/>
+    <path d="M64 328 H128 M64 348 H116 M64 368 H124 M64 388 H104"/>
+    <path d="M176 328 H240 M176 348 H228 M176 368 H236 M176 388 H216"/>
+  </g>
+  <text x="48" y="450" fill="#151c27" fill-opacity="0.55" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Word / SharePoint / Docs</text>
+
+  <!-- Visual editor -->
+  <rect x="320" y="156" width="260" height="264" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
+  <rect x="320" y="156" width="260" height="32" fill="#151c27"/>
+  <circle cx="340" cy="172" r="4" fill="#f7f8fb" fill-opacity="0.45"/>
+  <circle cx="356" cy="172" r="4" fill="#f7f8fb" fill-opacity="0.45"/>
+  <circle cx="372" cy="172" r="4" fill="#f7f8fb" fill-opacity="0.45"/>
+  <rect x="336" y="208" width="52" height="188" fill="#eef0f6" stroke="#151c27" stroke-opacity="0.15"/>
+  <rect x="404" y="208" width="156" height="100" fill="#ffffff" stroke="#151c27" stroke-opacity="0.28"/>
+  <rect x="404" y="324" width="72" height="72" fill="#ffffff" stroke="#151c27" stroke-opacity="0.28"/>
+  <rect x="488" y="324" width="72" height="72" fill="#4b41e1" fill-opacity="0.12" stroke="#4b41e1" stroke-width="1.5"/>
+  <text x="320" y="450" fill="#151c27" fill-opacity="0.55" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Universal Editor (AEM)</text>
+
+  <!-- Content bus -->
+  <g>
+    <rect x="640" y="156" width="240" height="44" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
+    <rect x="640" y="156" width="10" height="44" fill="#4b41e1"/>
+    <rect x="640" y="212" width="240" height="44" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
+    <rect x="640" y="212" width="10" height="44" fill="#4b41e1"/>
+    <rect x="640" y="268" width="240" height="44" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
+    <rect x="640" y="268" width="10" height="44" fill="#4b41e1"/>
+    <rect x="640" y="324" width="240" height="44" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
+    <rect x="640" y="324" width="10" height="44" fill="#151c27"/>
+    <rect x="640" y="380" width="240" height="44" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
+    <rect x="640" y="380" width="10" height="44" fill="#151c27"/>
+  </g>
+  <g fill="#151c27" fill-opacity="0.28">
+    <rect x="666" y="172" width="140" height="8" rx="0"/>
+    <rect x="666" y="228" width="110" height="8"/>
+    <rect x="666" y="284" width="160" height="8"/>
+    <rect x="666" y="340" width="96" height="8"/>
+    <rect x="666" y="396" width="128" height="8"/>
+  </g>
+  <text x="640" y="450" fill="#151c27" fill-opacity="0.55" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Structured content + blocks</text>
+
+  <!-- Edge grid -->
+  <g fill="#ffffff" stroke="#151c27" stroke-width="1.5">
+    <rect x="960" y="168" width="52" height="52"/>
+    <rect x="1028" y="168" width="52" height="52"/>
+    <rect x="1096" y="168" width="52" height="52"/>
+    <rect x="960" y="240" width="52" height="52"/>
+    <rect x="1028" y="240" width="52" height="52"/>
+    <rect x="1096" y="240" width="52" height="52"/>
+    <rect x="960" y="312" width="52" height="52"/>
+    <rect x="1028" y="312" width="52" height="52"/>
+    <rect x="1096" y="312" width="52" height="52"/>
+  </g>
+  <g fill="#4b41e1">
+    <rect x="976" y="184" width="20" height="20"/>
+    <rect x="1044" y="184" width="20" height="20"/>
+    <rect x="1112" y="184" width="20" height="20"/>
+    <rect x="976" y="256" width="20" height="20"/>
+    <rect x="1044" y="256" width="20" height="20"/>
+    <rect x="1112" y="256" width="20" height="20"/>
+    <rect x="976" y="328" width="20" height="20"/>
+    <rect x="1044" y="328" width="20" height="20"/>
+    <rect x="1112" y="328" width="20" height="20"/>
+  </g>
+  <g stroke="#4b41e1" stroke-opacity="0.45" stroke-width="1.25" fill="none">
+    <path d="M986 220 V240 M1054 220 V240 M1122 220 V240"/>
+    <path d="M986 292 V312 M1054 292 V312 M1122 292 V312"/>
+    <path d="M1012 194 H1028 M1080 194 H1096"/>
+    <path d="M1012 266 H1028 M1080 266 H1096"/>
+    <path d="M1012 338 H1028 M1080 338 H1096"/>
+  </g>
+  <text x="960" y="450" fill="#151c27" fill-opacity="0.55" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Delivery nodes</text>
+
+  <!-- Connectors -->
+  <path d="M256 360 H300" stroke="#4b41e1" stroke-width="2.25" fill="none"/>
+  <polygon points="300,354 312,360 300,366" fill="#4b41e1"/>
+  <path d="M580 288 H620" stroke="#4b41e1" stroke-width="2.25" fill="none"/>
+  <polygon points="620,282 632,288 620,294" fill="#4b41e1"/>
+  <path d="M880 288 H940" stroke="#151c27" stroke-width="2.5" fill="none"/>
+  <polygon points="940,281 956,288 940,295" fill="#151c27"/>
+
+  <!-- Footer note -->
+  <rect x="48" y="488" width="28" height="3" fill="#4b41e1"/>
+  <text x="88" y="498" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Two authoring surfaces. One delivery path. Ownership written before architecture.</text>
+</svg>

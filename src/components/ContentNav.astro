@@ -8,18 +8,99 @@ interface Props {
   items: ContentNavItem[];
   label?: string;
   ariaLabel?: string;
+  collapsible?: boolean;
 }
 
-const { items, label = "On this page", ariaLabel = "Page sections" } = Astro.props;
+const {
+  items,
+  label = "On this page",
+  ariaLabel = "Page sections",
+  collapsible = true,
+} = Astro.props;
+
+/** Unique per component instance — avoids duplicate aria-controls/id pairs. */
+const panelId = `content-nav-panel-${Astro.id}`;
+const revealLabel = `Show ${label.toLowerCase()}`;
 ---
 
 <nav class="content-nav" data-content-nav aria-label={ariaLabel}>
-  <p class="content-nav__label">{label}</p>
-  <ol class="content-nav__list">
-    {items.map((item) => (
-      <li>
-        <a href={`#${item.id}`} data-content-nav-link>{item.label}</a>
-      </li>
-    ))}
-  </ol>
+  <div class="content-nav__header">
+    <p class="content-nav__label">{label}</p>
+    {collapsible && (
+      <button
+        type="button"
+        class="content-nav__hide"
+        data-content-nav-hide
+        aria-controls={panelId}
+        aria-expanded="true"
+        aria-label={`Hide ${label.toLowerCase()}`}
+      >
+        Hide
+      </button>
+    )}
+  </div>
+  <div class="content-nav__panel" id={panelId} data-content-nav-panel>
+    <ol class="content-nav__list">
+      {items.map((item) => (
+        <li>
+          <a href={`#${item.id}`} data-content-nav-link>{item.label}</a>
+        </li>
+      ))}
+    </ol>
+  </div>
 </nav>
+
+{collapsible && (
+  <button
+    type="button"
+    class="content-nav-reveal"
+    data-content-nav-reveal
+    aria-controls={panelId}
+    aria-expanded="false"
+    hidden
+  >
+    {revealLabel}
+  </button>
+)}
+
+{collapsible && (
+  <script>
+    import { getLocalStorage, setLocalStorage } from "../utils/safeStorage";
+
+    const STORAGE_KEY = "gh-content-nav-hidden";
+
+    function initContentNavToggle() {
+      document.querySelectorAll<HTMLElement>("[data-content-layout]").forEach((layout) => {
+        if (layout.dataset.navToggleReady === "true") return;
+        layout.dataset.navToggleReady = "true";
+
+        const nav = layout.querySelector<HTMLElement>("[data-content-nav]");
+        const hideBtn = layout.querySelector<HTMLButtonElement>("[data-content-nav-hide]");
+        const revealBtn = layout.querySelector<HTMLButtonElement>("[data-content-nav-reveal]");
+        if (!nav || !hideBtn || !revealBtn) return;
+
+        const setHidden = (hidden: boolean, persist = true) => {
+          layout.classList.toggle("is-nav-hidden", hidden);
+          nav.hidden = hidden;
+          hideBtn.setAttribute("aria-expanded", String(!hidden));
+          revealBtn.setAttribute("aria-expanded", String(hidden));
+          revealBtn.hidden = !hidden;
+          if (persist) {
+            setLocalStorage(STORAGE_KEY, hidden ? "1" : "0");
+          }
+        };
+
+        hideBtn.addEventListener("click", () => setHidden(true));
+        revealBtn.addEventListener("click", () => {
+          setHidden(false);
+          hideBtn.focus();
+        });
+
+        setHidden(getLocalStorage(STORAGE_KEY) === "1", false);
+      });
+    }
+
+    initContentNavToggle();
+    document.addEventListener("astro:page-load", initContentNavToggle);
+  </script>
+)}

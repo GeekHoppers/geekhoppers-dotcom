@@ -69,17 +69,30 @@
   };
 
   const renderDashboardGrid = (grid: HTMLElement, cells: DashboardCell[]) => {
-    grid.innerHTML = cells
-      .map(
-        (cell) => `
-          <div class="mini-grid__cell is-entering" data-status="${cell.status}">
-            <span class="mini-grid__status" aria-hidden="true"></span>
-            <span class="mini-grid__label">${cell.label}</span>
-            <strong class="mini-grid__value">${cell.value}</strong>
-          </div>
-        `
-      )
-      .join("");
+    // Build DOM nodes instead of interpolating into HTML strings.
+    grid.replaceChildren(
+      ...cells.map((cell) => {
+        const status = ["healthy", "watch", "alert"].includes(cell.status) ? cell.status : "watch";
+        const el = document.createElement("div");
+        el.className = "mini-grid__cell is-entering";
+        el.dataset.status = status;
+
+        const statusDot = document.createElement("span");
+        statusDot.className = "mini-grid__status";
+        statusDot.setAttribute("aria-hidden", "true");
+
+        const label = document.createElement("span");
+        label.className = "mini-grid__label";
+        label.textContent = cell.label;
+
+        const value = document.createElement("strong");
+        value.className = "mini-grid__value";
+        value.textContent = cell.value;
+
+        el.append(statusDot, label, value);
+        return el;
+      }),
+    );
 
     if (!reduced) {
       requestAnimationFrame(() => {
@@ -205,7 +218,14 @@
     const updateLaneFooter = (lane: string) => {
       const config = heroLanes[lane];
       if (!config || !laneFooter) return;
-      laneFooter.innerHTML = config.footer.map((item) => `<span>${item}</span>`).join("");
+      // Text nodes only — never inject raw strings as HTML.
+      laneFooter.replaceChildren(
+        ...config.footer.map((item) => {
+          const span = document.createElement("span");
+          span.textContent = item;
+          return span;
+        }),
+      );
     };
 
     const setActiveLane = (lane: string) => {

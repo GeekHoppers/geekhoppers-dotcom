@@ -1,11 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import BlogCategoryFilter from "../../components/BlogCategoryFilter.astro";
 import Button from "../../components/Button.astro";
 import ContentLayout from "../../components/ContentLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import SectionIntro from "../../components/SectionIntro.astro";
-import { getBlogCategories, getBlogPath, formatBlogDate, getBlogRouteSlugs, type BlogEntry } from "../../lib/blog";
+import { getBlogPath, formatBlogDate, getBlogRouteSlugs, getRelatedBlogPosts, type BlogEntry } from "../../lib/blog";
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
@@ -23,9 +22,9 @@ const { Content, headings } = await render(entry);
 const allPosts = (await getCollection("blog")).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
-const relatedPosts = allPosts.filter((item) => item.id !== entry.id);
-const categories = getBlogCategories(allPosts);
+const relatedPosts = getRelatedBlogPosts(entry, allPosts, 3);
 
+const cover = entry.data.cover;
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -33,6 +32,7 @@ const articleJsonLd = {
   description: entry.data.description,
   datePublished: formatBlogDate(entry.data.date),
   dateModified: formatBlogDate(entry.data.updated),
+  ...(cover ? { image: new URL(cover, Astro.site).toString() } : {}),
   author: {
     "@type": "Organization",
     name: entry.data.author,
@@ -49,6 +49,7 @@ const articleJsonLd = {
   description={entry.data.description}
   active="blog"
   ogType="article"
+  ogImage={cover ?? "/og.png"}
   canonicalPath={getBlogPath(entry)}
   noindex={isAlias}
   jsonLd={articleJsonLd}
@@ -87,31 +88,32 @@ const articleJsonLd = {
     </ContentLayout>
   </section>
 
-  <section class="section-tight container">
-    <SectionIntro
-      label="Related notes"
-      title="Further engineering notes."
-      description="Adjacent articles from the same technical journal."
-    />
-    <BlogCategoryFilter categories={categories} targetId="blog-related-grid" />
-    <div id="blog-related-grid" class="card-grid">
-      {relatedPosts.map((item) => (
-        <a
-          class="article-card card-interactive"
-          href={getBlogPath(item)}
-          data-cursor-label="Read →"
-          data-blog-category={item.data.category}
-        >
-          <div class="article-card__top">
-            <span class="article-card__category" data-category={item.data.category}>{item.data.category}</span>
-            <span class="article-meta">{item.data.readTime}</span>
-          </div>
-          <h3>{item.data.title}</h3>
-          <p>{item.data.description}</p>
-        </a>
-      ))}
-    </div>
-  </section>
+  {relatedPosts.length > 0 && (
+    <section class="section-tight container">
+      <SectionIntro
+        label="Related notes"
+        title="Further engineering notes."
+        description={`More on ${entry.data.category} and adjacent build decisions.`}
+      />
+      <div id="blog-related-grid" class="card-grid">
+        {relatedPosts.map((item) => (
+          <a
+            class="article-card card-interactive"
+            href={getBlogPath(item)}
+            data-cursor-label="Read →"
+            data-blog-category={item.data.category}
+          >
+            <div class="article-card__top">
+              <span class="article-card__category" data-category={item.data.category}>{item.data.category}</span>
+              <span class="article-meta">{item.data.readTime}</span>
+            </div>
+            <h3>{item.data.title}</h3>
+            <p>{item.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
 
   <section class="section split-band">
     <div class="container grid-12 grid-align-center">

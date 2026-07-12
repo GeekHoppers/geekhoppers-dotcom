@@ -31,6 +31,8 @@ const googleFormFieldMap = {
   method="post"
   action={formEndpoint}
   data-contact-form
+  data-form-configured={String(formConfigured)}
+  data-google-field-map={JSON.stringify(googleFormFieldMap)}
   novalidate
 >
   <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="form-honeypot" aria-hidden="true" />
@@ -44,14 +46,17 @@ const googleFormFieldMap = {
   <div class="field">
     <label for="full-name">Full name</label>
     <input id="full-name" name="Full name" autocomplete="name" required placeholder="Anupam Singh" />
+    <span class="field-error" data-field-error hidden></span>
   </div>
   <div class="field">
     <label for="work-email">Work email</label>
     <input id="work-email" name="Work email" type="email" autocomplete="email" required placeholder="anupam@company.com" />
+    <span class="field-error" data-field-error hidden></span>
   </div>
   <div class="field">
     <label for="phone">Phone</label>
-    <input id="phone" name="Phone" type="tel" autocomplete="tel" required placeholder="+91 00000 00000" />
+    <input id="phone" name="Phone" type="tel" autocomplete="tel" required placeholder="+1 555 000 0000" />
+    <span class="field-error" data-field-error hidden></span>
   </div>
   <div class="field">
     <label for="company">Company (optional)</label>
@@ -76,6 +81,7 @@ const googleFormFieldMap = {
       <option value="Discuss Requirements">Discuss Requirements</option>
       <option value="Other">Other</option>
     </select>
+    <span class="field-error" data-field-error hidden></span>
   </div>
   <div class="field">
     <label for="timeline">Timeline</label>
@@ -88,6 +94,7 @@ const googleFormFieldMap = {
   <div class="field">
     <label for="reference">Reference link (optional)</label>
     <input id="reference" name="Reference link" type="url" placeholder="https://..." data-reference-link />
+    <span class="field-error" data-field-error hidden></span>
   </div>
   <div class="field field-full">
     <label for="inspiration">Inspiration context</label>
@@ -99,19 +106,20 @@ const googleFormFieldMap = {
     </select>
   </div>
   <div class="field field-full">
-    <label for="project-brief">Project brief</label>
+    <label for="project-brief">Project brief (optional)</label>
     <textarea
       id="project-brief"
       name="Project brief"
-      required
       placeholder="Tell us about your objectives, scale, and specific technical requirements..."
     ></textarea>
+    <span class="field-error" data-field-error hidden></span>
   </div>
   <div class="consent-field field-full">
     <input id="privacy-consent" name="Privacy consent" type="checkbox" value={consentValue} required data-privacy-consent />
     <label class="consent-label" for="privacy-consent">
       {consentValue}
     </label>
+    <span class="field-error field-error--consent" data-field-error hidden></span>
   </div>
   <div class="field-full form-status" role="status" aria-live="polite" data-form-status hidden></div>
   <div class="field-full">
@@ -298,304 +306,25 @@ const googleFormFieldMap = {
     color: var(--accent);
     font-weight: 700;
   }
+
+  .field-error {
+    color: oklch(48% 0.16 25);
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  .field-error--consent {
+    grid-column: 2;
+  }
+
+  .field.is-invalid input,
+  .field.is-invalid select,
+  .field.is-invalid textarea,
+  .consent-field.is-invalid input[type="checkbox"] {
+    border-color: oklch(62% 0.18 25);
+  }
 </style>
 
-<script is:inline define:vars={{ formConfigured, googleFormFieldMap }}>
-  const form = document.querySelector("[data-contact-form]");
-  if (form instanceof HTMLFormElement) {
-  const status = form.querySelector("[data-form-status]");
-  const submitButton = form.querySelector("[data-submit-button]");
-  const params = new URLSearchParams(window.location.search);
-  const service = params.get("service");
-  const inspiration = params.get("inspiration") || params.get("template");
-  const reference = params.get("reference");
-  const projectType = form.querySelector("[data-project-type]");
-  const inspirationSelect = form.querySelector("[data-inspiration-select]");
-  const referenceInput = form.querySelector("[data-reference-link]");
-  const sourceContext = form.querySelector("[data-source-context]");
-  const brief = form.querySelector("#project-brief");
-  const progressFill = form.querySelector("[data-form-progress]");
-  const progressLabel = form.querySelector("[data-form-progress-label]");
-
-  const requiredFields = form.querySelectorAll(
-    "input[required], select[required], textarea[required]"
-  );
-
-  const hasFieldValue = (field) => {
-    if (field instanceof HTMLInputElement && field.type === "checkbox") {
-      return field.checked;
-    }
-
-    if (
-      field instanceof HTMLInputElement ||
-      field instanceof HTMLSelectElement ||
-      field instanceof HTMLTextAreaElement
-    ) {
-      return Boolean(field.value.trim());
-    }
-
-    return false;
-  };
-
-  const updateProgress = () => {
-    let filled = 0;
-    requiredFields.forEach((field) => {
-      if (hasFieldValue(field)) {
-        filled++;
-      }
-    });
-    const pct = Math.round((filled / requiredFields.length) * 100);
-    if (progressFill) progressFill.style.width = `${pct}%`;
-    if (progressLabel) progressLabel.textContent = `${pct}% complete`;
-  };
-
-  form.querySelectorAll(".field input, .field select, .field textarea").forEach((input) => {
-    const field = input.closest(".field");
-    const sync = () => {
-      const filled = hasFieldValue(input);
-      if (field) {
-        field.classList.toggle("is-filled", filled);
-        field.classList.toggle("is-focused", document.activeElement === input);
-      }
-      updateProgress();
-    };
-    input.addEventListener("focus", sync);
-    input.addEventListener("blur", sync);
-    input.addEventListener("input", sync);
-    input.addEventListener("change", sync);
-  });
-
-  const getSelectedLabel = (select) => select.options[select.selectedIndex]?.textContent?.trim() || "";
-
-  const syncEnhancedSelect = (select) => {
-    const wrapper = select.closest("[data-enhanced-select]");
-    if (!(wrapper instanceof HTMLElement)) return;
-
-    const value = wrapper.querySelector("[data-select-value]");
-    const options = wrapper.querySelectorAll("[data-select-option]");
-    if (value) value.textContent = getSelectedLabel(select);
-    wrapper.classList.toggle("is-placeholder", !select.value);
-
-    options.forEach((option) => {
-      const active = option.dataset.value === select.value;
-      option.classList.toggle("is-active", active);
-      option.setAttribute("aria-selected", String(active));
-      option.tabIndex = active ? 0 : -1;
-    });
-  };
-
-  const closeAllSelects = (except) => {
-    document.querySelectorAll("[data-enhanced-select].is-open").forEach((wrapper) => {
-      if (wrapper !== except) {
-        wrapper.classList.remove("is-open");
-        wrapper.querySelector("[data-select-list]")?.setAttribute("hidden", "");
-        wrapper.querySelector("[data-select-button]")?.setAttribute("aria-expanded", "false");
-      }
-    });
-  };
-
-  form.querySelectorAll("[data-enhance-select]").forEach((select) => {
-    if (!(select instanceof HTMLSelectElement) || select.closest("[data-enhanced-select]")) return;
-
-    const wrapper = document.createElement("div");
-    wrapper.className = "form-select";
-    wrapper.dataset.enhancedSelect = "";
-
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "form-select__button";
-    button.dataset.selectButton = "";
-    button.setAttribute("aria-haspopup", "listbox");
-    button.setAttribute("aria-expanded", "false");
-    button.innerHTML = `<span class="form-select__value" data-select-value></span><span class="form-select__chevron" aria-hidden="true">⌄</span>`;
-
-    const list = document.createElement("div");
-    list.className = "form-select__list";
-    list.dataset.selectList = "";
-    list.role = "listbox";
-    list.hidden = true;
-
-    Array.from(select.options).forEach((nativeOption) => {
-      if (nativeOption.disabled) return;
-
-      const option = document.createElement("button");
-      option.type = "button";
-      option.className = "form-select__option";
-      option.dataset.selectOption = "";
-      option.dataset.value = nativeOption.value;
-      option.role = "option";
-      option.textContent = nativeOption.textContent || "";
-      option.addEventListener("click", (event) => {
-        event.stopPropagation();
-        select.value = nativeOption.value;
-        select.dispatchEvent(new Event("input", { bubbles: true }));
-        select.dispatchEvent(new Event("change", { bubbles: true }));
-        syncEnhancedSelect(select);
-        closeAllSelects();
-        button.focus();
-      });
-      list.appendChild(option);
-    });
-
-    select.parentNode?.insertBefore(wrapper, select);
-    wrapper.appendChild(select);
-    wrapper.appendChild(button);
-    wrapper.appendChild(list);
-    syncEnhancedSelect(select);
-
-    button.addEventListener("click", (event) => {
-      event.stopPropagation();
-      const willOpen = !wrapper.classList.contains("is-open");
-      closeAllSelects(wrapper);
-      wrapper.classList.toggle("is-open", willOpen);
-      list.hidden = !willOpen;
-      button.setAttribute("aria-expanded", String(willOpen));
-      if (willOpen) {
-        const selectedOption = list.querySelector("[aria-selected='true']");
-        const firstOption = list.querySelector("[data-select-option]");
-        if (selectedOption instanceof HTMLElement) {
-          selectedOption.focus();
-        } else if (firstOption instanceof HTMLElement) {
-          firstOption.focus();
-        }
-      }
-    });
-
-    button.addEventListener("keydown", (event) => {
-      if (!["ArrowDown", "Enter", " "].includes(event.key)) return;
-      event.preventDefault();
-      button.click();
-    });
-
-    list.addEventListener("keydown", (event) => {
-      const options = Array.from(list.querySelectorAll("[data-select-option]"));
-      const currentIndex = Math.max(0, options.indexOf(document.activeElement));
-      if (event.key === "Escape") {
-        closeAllSelects();
-        button.focus();
-      } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-        event.preventDefault();
-        const direction = event.key === "ArrowDown" ? 1 : -1;
-        options[(currentIndex + direction + options.length) % options.length]?.focus();
-      } else if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        if (document.activeElement instanceof HTMLElement) {
-          document.activeElement.click();
-        }
-      }
-    });
-
-    select.addEventListener("change", () => syncEnhancedSelect(select));
-  });
-
-  document.addEventListener("click", (event) => {
-    const target = event.target;
-    if (target instanceof Element && target.closest("[data-enhanced-select]")) return;
-    if (target instanceof Node && target.parentElement?.closest("[data-enhanced-select]")) return;
-    closeAllSelects();
-  });
-
-  updateProgress();
-
-  if (service && projectType instanceof HTMLSelectElement) {
-    const matchedOption = Array.from(projectType.options).find(
-      (option) => option.value === service || option.textContent?.trim() === service
-    );
-    if (matchedOption) {
-      projectType.value = matchedOption.value;
-      syncEnhancedSelect(projectType);
-    }
-  }
-  if (inspiration && inspirationSelect instanceof HTMLSelectElement) {
-    const matchedOption = Array.from(inspirationSelect.options).find(
-      (option) => option.value === inspiration || option.textContent?.trim() === inspiration
-    );
-    if (matchedOption) {
-      inspirationSelect.value = matchedOption.value;
-      syncEnhancedSelect(inspirationSelect);
-    }
-  }
-  if (reference && referenceInput instanceof HTMLInputElement) referenceInput.value = reference;
-
-  const context = [service && `service=${service}`, inspiration && `inspiration=${inspiration}`, reference && `reference=${reference}`]
-    .filter(Boolean)
-    .join("; ");
-
-  if (context && sourceContext instanceof HTMLInputElement) sourceContext.value = context;
-  if (context && brief instanceof HTMLTextAreaElement && !brief.value) {
-    brief.placeholder = `Context: ${context}. Tell us what you want to build, improve, migrate, or validate...`;
-  }
-
-  const showStatus = (message, state) => {
-    if (!status) return;
-    status.hidden = false;
-    status.dataset.state = state;
-    status.textContent = message;
-  };
-
-  if (params.get("sent") === "1") {
-    showStatus("Thanks — your inquiry was sent. We will respond within one business day.", "success");
-  }
-
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
-
-    if (!formConfigured || !form.action) {
-      showStatus("The inquiry form is not configured yet. Email info@geekhoppers.com directly.", "error");
-      return;
-    }
-
-    if (submitButton instanceof HTMLButtonElement) {
-      submitButton.disabled = true;
-      submitButton.setAttribute("aria-busy", "true");
-    }
-
-    showStatus("Sending your inquiry...", "success");
-
-    try {
-      const payload = new FormData(form);
-      const googlePayload = new FormData();
-      for (const [formName, entryId] of Object.entries(googleFormFieldMap)) {
-        if (!entryId) continue;
-        const value = payload.get(formName);
-        if (value == null || value === "") continue;
-        googlePayload.append(entryId, String(value));
-      }
-      googlePayload.append("submit", "Submit");
-      googlePayload.append("fvv", "1");
-      googlePayload.append("pageHistory", "0");
-
-      if ([...googlePayload.keys()].length === 0) {
-        throw new Error("Google Form field mapping is not configured");
-      }
-
-      await fetch(form.action, {
-        method: "POST",
-        mode: "no-cors",
-        body: googlePayload,
-      });
-
-      form.reset();
-      if (sourceContext instanceof HTMLInputElement) sourceContext.value = context;
-      form.querySelectorAll("[data-enhance-select]").forEach((select) => {
-        if (select instanceof HTMLSelectElement) syncEnhancedSelect(select);
-      });
-      updateProgress();
-      showStatus("Thanks — your inquiry was sent. We will respond within one business day.", "success");
-      history.replaceState(null, "", `${window.location.pathname}?sent=1#project-inquiry`);
-    } catch {
-      showStatus("We could not send your inquiry. Please try again or email info@geekhoppers.com.", "error");
-    } finally {
-      if (submitButton instanceof HTMLButtonElement) {
-        submitButton.disabled = false;
-        submitButton.removeAttribute("aria-busy");
-      }
-    }
-  });
-  }
+<script>
+  import "../scripts/contact-form";
 </script>
