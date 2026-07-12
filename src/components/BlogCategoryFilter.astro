@@ -40,15 +40,26 @@ const { categories, targetId, label = "Filter by topic" } = Astro.props;
           var value = button.getAttribute("data-blog-filter-value") || "all";
 
           buttons.forEach(function (item) {
-            item.classList.toggle("is-active", item === button);
+            var active = item === button;
+            item.classList.toggle("is-active", active);
+            item.setAttribute("aria-pressed", active ? "true" : "false");
           });
 
           cards.forEach(function (card) {
             var cardCategory = card.getAttribute("data-blog-category");
             var show = value === "all" || cardCategory === value;
             card.classList.toggle("is-blog-filtered-out", !show);
+            card.setAttribute("aria-hidden", show ? "false" : "true");
           });
         });
+      });
+
+      // Initial pressed state for assistive tech
+      buttons.forEach(function (item) {
+        item.setAttribute(
+          "aria-pressed",
+          item.classList.contains("is-active") ? "true" : "false",
+        );
       });
     }
 

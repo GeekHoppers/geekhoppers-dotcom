@@ -237,7 +237,12 @@ export function initContactForm() {
   form.dataset.contactFormReady = "true";
 
   const formConfigured = form.dataset.formConfigured === "true";
-  const googleFormFieldMap = JSON.parse(form.dataset.googleFieldMap || "{}") as Record<string, string>;
+  let googleFormFieldMap: Record<string, string> = {};
+  try {
+    googleFormFieldMap = JSON.parse(form.dataset.googleFieldMap || "{}") as Record<string, string>;
+  } catch {
+    googleFormFieldMap = {};
+  }
   const status = form.querySelector<HTMLElement>("[data-form-status]");
   const submitButton = form.querySelector<HTMLButtonElement>("[data-submit-button]");
   const params = new URLSearchParams(window.location.search);
@@ -250,11 +255,17 @@ export function initContactForm() {
   );
 
   const updateProgress = () => {
+    const total = requiredFields.length;
+    if (total === 0) {
+      if (progressFill) progressFill.style.width = "0%";
+      if (progressLabel) progressLabel.textContent = "0% complete";
+      return;
+    }
     let filled = 0;
     requiredFields.forEach((field) => {
       if (hasFieldValue(field)) filled++;
     });
-    const pct = Math.round((filled / requiredFields.length) * 100);
+    const pct = Math.round((filled / total) * 100);
     if (progressFill) progressFill.style.width = `${pct}%`;
     if (progressLabel) progressLabel.textContent = `${pct}% complete`;
   };

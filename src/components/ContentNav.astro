@@ -18,7 +18,8 @@ const {
   collapsible = true,
 } = Astro.props;
 
-const panelId = "content-nav-panel";
+/** Unique per component instance — avoids duplicate aria-controls/id pairs. */
+const panelId = `content-nav-panel-${Astro.id}`;
 const revealLabel = `Show ${label.toLowerCase()}`;
 ---
 
@@ -54,6 +55,8 @@ const revealLabel = `Show ${label.toLowerCase()}`;
     type="button"
     class="content-nav-reveal"
     data-content-nav-reveal
+    aria-controls={panelId}
+    aria-expanded="false"
     hidden
   >
     {revealLabel}
@@ -62,6 +65,8 @@ const revealLabel = `Show ${label.toLowerCase()}`;
 
 {collapsible && (
   <script>
+    import { getLocalStorage, setLocalStorage } from "../utils/safeStorage";
+
     const STORAGE_KEY = "gh-content-nav-hidden";
 
     function initContentNavToggle() {
@@ -78,13 +83,10 @@ const revealLabel = `Show ${label.toLowerCase()}`;
           layout.classList.toggle("is-nav-hidden", hidden);
           nav.hidden = hidden;
           hideBtn.setAttribute("aria-expanded", String(!hidden));
+          revealBtn.setAttribute("aria-expanded", String(hidden));
           revealBtn.hidden = !hidden;
           if (persist) {
-            try {
-              localStorage.setItem(STORAGE_KEY, hidden ? "1" : "0");
-            } catch {
-              /* ignore */
-            }
+            setLocalStorage(STORAGE_KEY, hidden ? "1" : "0");
           }
         };
 
@@ -94,13 +96,7 @@ const revealLabel = `Show ${label.toLowerCase()}`;
           hideBtn.focus();
         });
 
-        let preferred = false;
-        try {
-          preferred = localStorage.getItem(STORAGE_KEY) === "1";
-        } catch {
-          preferred = false;
-        }
-        setHidden(preferred, false);
+        setHidden(getLocalStorage(STORAGE_KEY) === "1", false);
       });
     }
 

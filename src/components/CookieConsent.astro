@@ -12,12 +12,21 @@ const gaId =
   configuredGaMeasurementId && configuredGaMeasurementId !== "G-XXXXXXXXXX"
     ? configuredGaMeasurementId
     : defaultGaMeasurementId;
+
+/** Unique title id if the component is ever rendered more than once. */
+const titleId = `cookie-consent-title-${Astro.id}`;
 ---
 
 {gaId && (
   <div class="cookie-consent" data-cookie-consent hidden>
-    <div class="cookie-consent__panel" role="dialog" aria-labelledby="cookie-consent-title" aria-live="polite">
-      <p id="cookie-consent-title" class="cookie-consent__title">Cookie preferences</p>
+    <div
+      class="cookie-consent__panel"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby={titleId}
+      aria-live="polite"
+    >
+      <p id={titleId} class="cookie-consent__title">Cookie preferences</p>
       <p class="cookie-consent__copy">
         We use cookies for essential site function and Google Analytics (GA4) to understand how visitors use the site.
         You can accept analytics cookies or continue with essential cookies only.
@@ -81,54 +90,83 @@ const gaId =
 
 {gaId && (
   <script is:inline define:vars={{ gaId, pagePath, pageTitle }}>
-    const storageKey = "gh-cookie-consent";
-    const banner = document.querySelector("[data-cookie-consent]");
-    const acceptButton = document.querySelector("[data-cookie-accept]");
-    const essentialButton = document.querySelector("[data-cookie-essential]");
+    (function () {
+      const storageKey = "gh-cookie-consent";
+      const banner = document.querySelector("[data-cookie-consent]");
+      const acceptButton = document.querySelector("[data-cookie-accept]");
+      const essentialButton = document.querySelector("[data-cookie-essential]");
 
-    const loadAnalytics = () => {
-      if (window.__ghGaLoaded) return;
-      window.__ghGaLoaded = true;
+      /** Safe localStorage access — SecurityError in private/sandboxed contexts. */
+      function readConsent() {
+        try {
+          return localStorage.getItem(storageKey);
+        } catch {
+          return null;
+        }
+      }
 
-      const script = document.createElement("script");
-      script.async = true;
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
-      document.head.appendChild(script);
+      function writeConsent(value) {
+        try {
+          localStorage.setItem(storageKey, value);
+          return true;
+        } catch {
+          return false;
+        }
+      }
 
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { window.dataLayer.push(arguments); }
-      window.gtag = gtag;
-      gtag("js", new Date());
-      gtag("config", gaId, {
-        anonymize_ip: true,
-        page_path: pagePath || window.location.pathname,
-        page_title: pageTitle || document.title,
+      const loadAnalytics = () => {
+        if (window.__ghGaLoaded) return;
+        window.__ghGaLoaded = true;
+
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(gaId);
+        document.head.appendChild(script);
+
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        window.gtag = gtag;
+        gtag("js", new Date());
+        gtag("config", gaId, {
+          anonymize_ip: true,
+          page_path: pagePath || window.location.pathname,
+          page_title: pageTitle || document.title,
+        });
+      };
+
+      const hideBanner = () => {
+        if (!banner) return;
+        banner.hidden = true;
+      };
+
+      const showBanner = () => {
+        if (!banner) return;
+        banner.hidden = false;
+      };
+
+      const stored = readConsent();
+      if (stored === "analytics") {
+        loadAnalytics();
+        hideBanner();
+      } else if (stored === "essential") {
+        hideBanner();
+      } else {
+        // No preference (or storage unavailable) — still offer the choice.
+        showBanner();
+      }
+
+      acceptButton?.addEventListener("click", () => {
+        writeConsent("analytics");
+        loadAnalytics();
+        hideBanner();
       });
-    };
 
-    const hideBanner = () => {
-      if (!banner) return;
-      banner.hidden = true;
-    };
-
-    const stored = localStorage.getItem(storageKey);
-    if (stored === "analytics") {
-      loadAnalytics();
-    } else if (stored === "essential") {
-      hideBanner();
-    } else if (banner) {
-      banner.hidden = false;
-    }
-
-    acceptButton?.addEventListener("click", () => {
-      localStorage.setItem(storageKey, "analytics");
-      loadAnalytics();
-      hideBanner();
-    });
-
-    essentialButton?.addEventListener("click", () => {
-      localStorage.setItem(storageKey, "essential");
-      hideBanner();
-    });
+      essentialButton?.addEventListener("click", () => {
+        writeConsent("essential");
+        hideBanner();
+      });
+    })();
   </script>
 )}
