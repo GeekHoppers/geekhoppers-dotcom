@@ -719,6 +719,204 @@
       ]
     ]
   },
+  "/assets/images/scenes/aem-authoring.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/images/scenes/aem-authoring-480.webp"
+      ],
+      [
+        800,
+        "/assets/images/scenes/aem-authoring-800.webp"
+      ],
+      [
+        1280,
+        "/assets/images/scenes/aem-authoring-1280.webp"
+      ]
+    ]
+  },
+  "/assets/images/scenes/careers-team.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/images/scenes/careers-team-480.webp"
+      ],
+      [
+        800,
+        "/assets/images/scenes/careers-team-800.webp"
+      ],
+      [
+        1280,
+        "/assets/images/scenes/careers-team-1280.webp"
+      ]
+    ]
+  },
+  "/assets/images/scenes/inspiration-aem-content-operations.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/images/scenes/inspiration-aem-content-operations-480.webp"
+      ],
+      [
+        800,
+        "/assets/images/scenes/inspiration-aem-content-operations-800.webp"
+      ],
+      [
+        1280,
+        "/assets/images/scenes/inspiration-aem-content-operations-1280.webp"
+      ]
+    ]
+  },
+  "/assets/images/scenes/inspiration-ai-workflow-console.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/images/scenes/inspiration-ai-workflow-console-480.webp"
+      ],
+      [
+        800,
+        "/assets/images/scenes/inspiration-ai-workflow-console-800.webp"
+      ],
+      [
+        1280,
+        "/assets/images/scenes/inspiration-ai-workflow-console-1280.webp"
+      ]
+    ]
+  },
+  "/assets/images/scenes/inspiration-e-commerce-platform.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/images/scenes/inspiration-e-commerce-platform-480.webp"
+      ],
+      [
+        800,
+        "/assets/images/scenes/inspiration-e-commerce-platform-800.webp"
+      ],
+      [
+        1280,
+        "/assets/images/scenes/inspiration-e-commerce-platform-1280.webp"
+      ]
+    ]
+  },
+  "/assets/images/scenes/inspiration-enterprise-website-system.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/images/scenes/inspiration-enterprise-website-system-480.webp"
+      ],
+      [
+        800,
+        "/assets/images/scenes/inspiration-enterprise-website-system-800.webp"
+      ],
+      [
+        1280,
+        "/assets/images/scenes/inspiration-enterprise-website-system-1280.webp"
+      ]
+    ]
+  },
+  "/assets/images/scenes/inspiration-healthcare-portal.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/images/scenes/inspiration-healthcare-portal-480.webp"
+      ],
+      [
+        800,
+        "/assets/images/scenes/inspiration-healthcare-portal-800.webp"
+      ],
+      [
+        1280,
+        "/assets/images/scenes/inspiration-healthcare-portal-1280.webp"
+      ]
+    ]
+  },
+  "/assets/images/scenes/inspiration-portfolio-personal-brand.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/images/scenes/inspiration-portfolio-personal-brand-480.webp"
+      ],
+      [
+        800,
+        "/assets/images/scenes/inspiration-portfolio-personal-brand-800.webp"
+      ],
+      [
+        1280,
+        "/assets/images/scenes/inspiration-portfolio-personal-brand-1280.webp"
+      ]
+    ]
+  },
+  "/assets/images/scenes/inspiration-saas-analytics-dashboard.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/images/scenes/inspiration-saas-analytics-dashboard-480.webp"
+      ],
+      [
+        800,
+        "/assets/images/scenes/inspiration-saas-analytics-dashboard-800.webp"
+      ],
+      [
+        1280,
+        "/assets/images/scenes/inspiration-saas-analytics-dashboard-1280.webp"
+      ]
+    ]
+  },
+  "/assets/images/scenes/inspiration-startup-mvp-launchpad.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/images/scenes/inspiration-startup-mvp-launchpad-480.webp"
+      ],
+      [
+        800,
+        "/assets/images/scenes/inspiration-startup-mvp-launchpad-800.webp"
+      ],
+      [
+        1280,
+        "/assets/images/scenes/inspiration-startup-mvp-launchpad-1280.webp"
+      ]
+    ]
+  },
+  "/assets/images/scenes/services-map.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/images/scenes/services-map-480.webp"
+      ],
+      [
+        800,
+        "/assets/images/scenes/services-map-800.webp"
+      ],
+      [
+        1280,
+        "/assets/images/scenes/services-map-1280.webp"
+      ]
+    ]
+  },
   "/assets/brand/gh-mark.png": {
     "width": 512,
     "height": 375,

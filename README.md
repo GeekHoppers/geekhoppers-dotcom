@@ -333,7 +333,9 @@ Built-in verified mapping exists for form ID `1FAIpQLScVaJsJcua5WDri8Cm2JGcCL-Vn
 
 ## SEO & structured data
 
-Every page gets Organization + WebSite JSON-LD from `BaseLayout`.
+Every page gets Organization + WebSite JSON-LD from `BaseLayout`, plus a `BreadcrumbList` on every indexable sub-page.
+
+`BaseLayout` also keeps titles short (no "| Geek Hoppers" suffix on titles over ~46 characters), trims meta descriptions to 160 characters at a word boundary, and emits `og:image` width/height/alt and `twitter:image:alt` (1280x720 for article covers and page scenes, 1200x630 for `/og.png`).
 
 Page-specific schemas:
 
@@ -341,9 +343,10 @@ Page-specific schemas:
 |------|--------|
 | FAQ | `FAQPage` |
 | Services | `Service` per detail page |
-| Blog posts | Article metadata via layout props |
+| Blog posts | `BlogPosting` with image, section, publisher logo, `mainEntityOfPage` |
+| Inspirations | `CreativeWork` with the scene illustration as image |
 
-Sitemap excludes: `/404`, `/work/`, `/wall-of-love/`, `/privacy/`, `/terms/` (and variants).
+Sitemap excludes: `/404`, `/work/`, `/wall-of-love/`, `/privacy/`, `/terms/` (and variants). After the sitemap is written, `src/integrations/sitemap-canonical-only.mjs` removes any URL whose page is `noindex` or canonicalises elsewhere (alias routes such as `/services/aem-cloud/`).
 
 ---
 
@@ -472,7 +475,18 @@ Also update sitemap filter in `astro.config.mjs` when enabling hidden routes.
 ### New blog post
 
 1. Create `src/content/blog/my-post.md` with required frontmatter
-2. `npm run build` — auto-generates `/blog/my-post/`
+2. Add a scene for its cover (and any inline images) to `SCENES` in `scripts/blog_scenes.py`. Show the technology the post is about (servers, CDN, browser, database, cookies, network), not decoration
+3. `python scripts/generate-blog-art.py my-post` then `python scripts/image-renditions.py` (needs Pillow + numpy and Microsoft Edge/Chromium; set `BROWSER` to override)
+4. `npm run build` — auto-generates `/blog/my-post/`
+
+### Images and renditions
+
+- `scripts/tech_illustrations.py`: vector icon kit (server, cloud, database, globe, cookie, shield, laptop, phone, browser, chip, gauge…) in the brand palette
+- `scripts/blog_scenes.py`: per-image scenes (`SCENES` for blog images, `PAGE_SCENES` for `/assets/images/scenes/*.jpg` used on careers, services and inspiration pages)
+- `scripts/generate-blog-art.py`: renders scenes to JPG and writes alt text into the markdown and `src/data/scene-alts.json`
+- `scripts/image-renditions.py`: writes 480/800/1280 WebP renditions and `src/data/image-renditions.json`
+- `ResponsiveImage.astro` renders `srcset`/`sizes`; `src/integrations/responsive-images.mjs` adds `srcset`, `sizes`, width/height and lazy loading to every other local `<img>` (including markdown images) after build
+- `src/integrations/purge-css.mjs` strips unused rules from each page's inlined CSS after build (runtime classes are kept by scanning the client JS)
 
 ### New service
 

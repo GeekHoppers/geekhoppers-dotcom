@@ -293,3 +293,77 @@ SCENES = {
     ),
 }
 
+
+
+# --- Page illustrations (written to public/assets/images/scenes/<name>.jpg) ---------------
+PAGE_SCENES = {
+    "inspiration-saas-analytics-dashboard": scene(
+        "SaaS · Analytics dashboard",
+        "Illustration of product data flowing from a database into a SaaS analytics dashboard used by a product team",
+        row(n("database", "Product events", 0.95), n("chart", "Analytics dashboard", 1.1, bars=(0.45, 0.6, 0.55, 0.85)),
+            n("users", "Product team decides", 0.95)),
+    ),
+    "inspiration-e-commerce-platform": scene(
+        "E-Commerce · Storefront",
+        "Illustration of shoppers on phone and laptop buying from an online store backed by a commerce server and secure payments",
+        row(n("phone", "Mobile shoppers", 0.95), n("browser", "Online storefront", 1.05, screen_kind="page", url="shop.example.com"),
+            n("server", "Commerce platform", 0.95), n("shield", "Secure payments", 0.85, inner="lock")),
+    ),
+    "inspiration-ai-workflow-console": scene(
+        "AI · Workflow console",
+        "Illustration of support tickets processed by an AI model with a knowledge base, reviewed by a person before replies go out",
+        row(n("docs", "Incoming tickets", 0.95), n("database", "Knowledge base", 0.9), n("chip", "AI assistant", 0.95),
+            n("user", "Human approves", 0.85, [("check", 52, -70)])),
+    ),
+    "inspiration-enterprise-website-system": scene(
+        "Corporate · Website system",
+        "Illustration of a CMS feeding an enterprise website delivered globally through a CDN to visitors on every device",
+        row(n("docs", "CMS content", 0.95), n("server", "Website platform", 0.95), n("globe", "Global CDN", 0.95),
+            n("laptop", "Every visitor", 0.95)),
+    ),
+    "inspiration-startup-mvp-launchpad": scene(
+        "Startup · MVP launch",
+        "Illustration of a startup MVP going from idea to a cloud-hosted web app with its first users and analytics",
+        row(n("doc", "Idea & scope", 0.95), n("cloud", "Cloud app", 1.0, tag="MVP"), n("phone", "First users", 0.95),
+            n("chart", "Learn & iterate", 0.95, bars=(0.3, 0.45, 0.6, 0.8))),
+    ),
+    "inspiration-healthcare-portal": scene(
+        "Healthcare · Patient portal",
+        "Illustration of patients signing in to a secure healthcare portal protected by encryption and access controls",
+        row(n("user", "Patients", 0.9), n("browser", "Secure patient portal", 1.05, screen_kind="form", url="portal.clinic.com"),
+            n("shield", "Privacy & access control", 0.95, inner="lock"), n("database", "Encrypted records", 0.9, [("lock", 64, -66)])),
+    ),
+    "inspiration-aem-content-operations": scene(
+        "AEM · Content operations",
+        "Illustration of content authors publishing through Adobe Experience Manager to websites, apps and campaigns",
+        hub(n("cloud", "Adobe Experience Manager", 1.15, tag="AEM"), n("users", "Content authors", 0.75), n("laptop", "Websites", 0.75),
+            n("phone", "Apps", 0.75), n("pictures", "Campaign assets", 0.75)),
+    ),
+    "inspiration-portfolio-personal-brand": scene(
+        "Portfolio · Personal brand",
+        "Illustration of a personal portfolio website showcasing work, found through search and shared to clients",
+        row(n("pictures", "Selected work", 1.0), n("browser", "Portfolio site", 1.05, screen_kind="page", url="yourname.com"),
+            n("magnifier", "Found in search", 0.9), n("envelope", "Client inquiries", 0.85)),
+    ),
+    "careers-team": scene(
+        "Careers · Engineering team",
+        "Illustration of a small engineering team building real client systems: web apps, cloud servers and AI workflows",
+        hub(n("users", "Small senior-led team", 1.15), n("laptop", "Web apps", 0.75), n("server", "Cloud platforms", 0.7),
+            n("chip", "AI workflows", 0.7), n("cloud", "AEM programs", 0.75, tag="AEM")),
+    ),
+}
+
+PAGE_SCENES.update({
+    "services-map": scene(
+        "Services · Two lanes",
+        "Illustration of Geek Hoppers' two service lanes: digital engineering for websites, apps, AI and data, and enterprise Adobe Experience Manager",
+        hub(n("users", "Your team's goal", 1.1), n("laptop", "Websites & web apps", 0.75), n("chip", "AI workflows", 0.7),
+            n("chart", "Data dashboards", 0.7), n("cloud", "Enterprise AEM", 0.75, tag="AEM")),
+    ),
+    "aem-authoring": scene(
+        "AEM · Shared model",
+        "Illustration of content authors, developers and release teams working from one Adobe Experience Manager component model",
+        row(n("users", "Content authors", 0.95), n("blocks", "Shared component model", 1.0), n("cloud", "AEM release", 1.0, tag="AEM"),
+            n("laptop", "Consistent pages", 0.95, [("check", 86, -66)])),
+    ),
+})

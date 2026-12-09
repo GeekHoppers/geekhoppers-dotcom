@@ -34,13 +34,23 @@ const articleJsonLd = {
   datePublished: formatBlogDate(entry.data.date),
   dateModified: formatBlogDate(entry.data.updated),
   ...(cover ? { image: new URL(cover, Astro.site).toString() } : {}),
+  mainEntityOfPage: new URL(getBlogPath(entry), Astro.site).toString(),
+  articleSection: entry.data.category,
+  inLanguage: "en",
   author: {
     "@type": "Organization",
     name: entry.data.author,
+    url: Astro.site?.toString(),
   },
   publisher: {
     "@type": "Organization",
     name: "Geek Hoppers",
+    logo: {
+      "@type": "ImageObject",
+      url: new URL("/assets/brand/gh-icon-512.png", Astro.site).toString(),
+      width: 512,
+      height: 512,
+    },
   },
 };
 ---

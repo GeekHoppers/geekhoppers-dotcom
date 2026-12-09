@@ -33,10 +33,47 @@ const {
   home = false,
 } = Astro.props;
 
-const pageTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
+// Keep titles within ~60 characters so search results don't truncate them; long article
+// titles carry enough context on their own.
+const pageTitle = title.includes(site.name) || title.length > 46 ? title : `${title} | ${site.name}`;
+// Meta descriptions over ~160 characters get cut mid-sentence in results; trim at a word boundary.
+const metaDescription =
+  description.length <= 160 ? description : `${description.slice(0, 157).replace(/\s+\S*$/, "")}…`;
 const canonical = new URL(canonicalPath || Astro.url.pathname, Astro.site);
 const image = new URL(ogImage, Astro.site);
+const imageIsCover = ogImage.endsWith(".jpg"); // article covers and page scenes are 1280x720
 const siteUrl = Astro.site?.toString() ?? site.url;
+
+const breadcrumbLabels: Record<string, string> = {
+  blog: "Blog",
+  services: "Services",
+  inspirations: "Inspirations",
+  work: "Work",
+  about: "About",
+  careers: "Careers",
+  contact: "Contact",
+  faq: "FAQ",
+};
+const segments = canonical.pathname.split("/").filter(Boolean);
+const breadcrumbJsonLd =
+  segments.length > 0 && !noindex
+    ? {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          ...segments.map((segment, index) => ({
+            "@type": "ListItem",
+            position: index + 2,
+            name:
+              index === segments.length - 1
+                ? title.replace(` | ${site.name}`, "")
+                : breadcrumbLabels[segment] ?? segment,
+            item: new URL(`/${segments.slice(0, index + 1).join("/")}/`, Astro.site).toString(),
+          })),
+        ],
+      }
+    : undefined;
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -80,7 +117,7 @@ const websiteJsonLd = {
 };
 
 const jsonLdItems = Array.isArray(jsonLd) ? jsonLd : [jsonLd];
-const structuredData = [organizationJsonLd, websiteJsonLd, ...jsonLdItems.filter(Boolean)];
+const structuredData = [organizationJsonLd, websiteJsonLd, breadcrumbJsonLd, ...jsonLdItems].filter(Boolean);
 ---
 
 <!doctype html>
@@ -88,9 +125,10 @@ const structuredData = [organizationJsonLd, websiteJsonLd, ...jsonLdItems.filter
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>(function(r){r.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches?"reduced-motion":"motion-ready");setTimeout(function(){if(!window.__ghMotion)r.classList.add("static-page")},3000)})(document.documentElement);</script>
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={metaDescription} />
     <meta name="author" content={site.name} />
     <meta name="application-name" content={site.name} />
     <meta name="format-detection" content="telephone=no" />
@@ -109,14 +147,17 @@ const structuredData = [organizationJsonLd, websiteJsonLd, ...jsonLdItems.filter
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
-    <meta property="og:image:alt" content={`${site.name} digital engineering studio`} />
+    <meta property="og:image:width" content={imageIsCover ? "1280" : "1200"} />
+    <meta property="og:image:height" content={imageIsCover ? "720" : "630"} />
+    <meta property="og:image:alt" content={imageIsCover ? title : `${site.name} — Hop for Innovation`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={imageIsCover ? title : `${site.name} — Hop for Innovation`} />
     <link rel="preload" href="/fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" fetchpriority="high" />
     <link rel="preload" href="/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" fetchpriority="high" />
     {structuredData.map((schema) => (

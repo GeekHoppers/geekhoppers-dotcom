@@ -281,7 +281,8 @@ h3 {
 }
 
 .brand-name__geek {
-  color: var(--brand-sage);
+  /* sage tuned to meet 3:1 for large bold text on white (brand #8DB073 is 2.4:1) */
+  color: #6e9454;
 }
 
 .brand-name__hoppers {
@@ -295,7 +296,6 @@ h3 {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  opacity: 0.85;
 }
 
 .site-header .nav-link,
@@ -960,6 +960,39 @@ h3 {
   background: var(--brand-sage-light) !important;
 }
 
+/* Route-map lists on light backgrounds (dark variant keeps the legacy light text) */
+.route-map:not(.route-map--on-dark) div {
+  border: 1px solid rgba(var(--brand-olive-rgb), 0.14);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  padding: 1rem 1.15rem;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.route-map:not(.route-map--on-dark) strong {
+  display: block;
+  margin: 0.2rem 0 0.3rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.route-map:not(.route-map--on-dark) p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.route-map--on-dark div {
+  color: #e3eed8 !important;
+  font-size: 0.8rem !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
 /* Home: decision deck */
 .decision-deck {
   background: var(--brand-sage-wash);
@@ -1414,7 +1447,7 @@ input[type="radio"] {
   }
 
   .site-header .brand-name {
-    font-size: 1.05rem !important;
+    font-size: 1.17rem !important;
   }
 
   .gh-launchpad__steps {

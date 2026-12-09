@@ -138,9 +138,11 @@ def update_alt(slug: str, filename: str, alt: str) -> None:
 
 
 def main() -> None:
-    from blog_scenes import SCENES
+    from blog_scenes import PAGE_SCENES, SCENES
 
     only = set(sys.argv[1:])
+    scenes_dir = ROOT / "public" / "assets" / "images" / "scenes"
+    scenes_dir.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         for (slug, filename), spec in SCENES.items():
             if only and slug not in only:
@@ -148,6 +150,17 @@ def main() -> None:
             rasterise(render_svg(spec), BLOG_ASSETS / slug / filename, Path(tmp))
             update_alt(slug, filename, spec["alt"])
             print(f"rendered {slug}/{filename}")
+        for name, spec in PAGE_SCENES.items():
+            if only and name not in only:
+                continue
+            rasterise(render_svg(spec), scenes_dir / f"{name}.jpg", Path(tmp))
+            print(f"rendered scenes/{name}.jpg")
+    # alt text for page scenes lives next to the images for pages to import
+    import json
+    (ROOT / "src" / "data" / "scene-alts.json").write_text(
+        json.dumps({f"/assets/images/scenes/{k}.jpg": v["alt"] for k, v in PAGE_SCENES.items()}, indent=2) + "\n",
+        encoding="utf-8",
+    )
 
 
 if __name__ == "__main__":

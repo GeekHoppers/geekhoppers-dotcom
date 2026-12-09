@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Button from "../../components/Button.astro";
-import HeroVisual from "../../components/HeroVisual.astro";
 import PageHero from "../../components/PageHero.astro";
 import SectionIntro from "../../components/SectionIntro.astro";
 import { buildContactHref, digitalServices, getServicePath, processSteps } from "../../data/site";
@@ -122,7 +121,16 @@ const engagementSignals = [
         <Button href={webAppContactHref}>Start a Digital Inquiry</Button>
       </div>
       <div class="span-6">
-        <HeroVisual variant="stack" label="Delivery flow" />
+<figure class="hero-illustration">
+          <img
+            src="/assets/images/delivery-process.svg"
+            alt="Delivery path from brief to ownership: clarify, architect, build and operate"
+            width="760"
+            height="520"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
       </div>
     </div>
   </section>

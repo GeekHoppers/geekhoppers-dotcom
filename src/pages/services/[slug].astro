@@ -46,7 +46,7 @@ const serviceJsonLd = {
 ---
 
 <BaseLayout
-  title={service.title}
+  title={/service|support/i.test(service.title) ? service.title : `${service.title} Services`}
   description={service.seoDescription}
   active={service.group === "Adobe Experience Manager" ? "aem" : "services"}
   canonicalPath={getServicePath(service)}

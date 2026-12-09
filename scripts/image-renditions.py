@@ -30,6 +30,7 @@ LOGO_QUALITY = 90
 BRAND_DIR = PUBLIC / "assets" / "brand"
 SOURCES = [
     *sorted((PUBLIC / "assets" / "blog").rglob("*.jpg")),
+    *sorted((PUBLIC / "assets" / "images" / "scenes").glob("*.jpg")),
     BRAND_DIR / "gh-mark.png",
     BRAND_DIR / "gh-logo-stacked.png",
     BRAND_DIR / "gh-logo-stacked-white.png",
@@ -68,7 +69,7 @@ def main() -> None:
         is_logo = src.suffix.lower() == ".png"
         if not is_logo:
             img = img.convert("RGB")
-            if do_recolor:
+            if do_recolor and "blog" in src.parts:
                 img = recolor(img)
                 img.save(src, quality=82, optimize=True, progressive=True)
         width, height = img.size

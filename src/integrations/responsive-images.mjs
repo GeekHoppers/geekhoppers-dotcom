@@ -49,7 +49,11 @@ export function enhanceImages(html, manifest) {
     if (size && !hasAttr(tag, "height")) extra.push(`height="${size.height}"`);
     if (entry && !hasAttr(tag, "srcset")) {
       extra.push(`srcset="${entry.srcset.map(([w, url]) => `${url} ${w}w`).join(", ")}"`);
-      if (!hasAttr(tag, "sizes")) extra.push(`sizes="${inArticle ? ARTICLE_SIZES : "100vw"}"`);
+      if (!hasAttr(tag, "sizes")) {
+        const fixedWidth = tag.match(/\swidth="(\d+)"/i)?.[1];
+        const sizes = inArticle ? ARTICLE_SIZES : fixedWidth && +fixedWidth <= 400 ? `${fixedWidth}px` : "100vw";
+        extra.push(`sizes="${sizes}"`);
+      }
     }
     if (!hasAttr(tag, "loading")) {
       const eager = inArticle && firstArticleImage;

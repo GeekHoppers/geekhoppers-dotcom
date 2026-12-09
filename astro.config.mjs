@@ -1,6 +1,8 @@
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 import responsiveImages from "./src/integrations/responsive-images.mjs";
+import purgeUnusedCss from "./src/integrations/purge-css.mjs";
+import sitemapCanonicalOnly from "./src/integrations/sitemap-canonical-only.mjs";
 
 const site = process.env.SITE_URL || "https://www.geekhoppers.com";
 const productionHost = new URL(site).hostname;
@@ -79,6 +81,7 @@ export default defineConfig({
   output: "static",
   integrations: [
     responsiveImages(),
+    purgeUnusedCss(),
     sitemap({
       filter: (page) =>
         !page.includes("/404") &&
@@ -87,6 +90,7 @@ export default defineConfig({
         !page.includes("/privacy") &&
         !page.includes("/terms"),
     }),
+    sitemapCanonicalOnly(),
   ],
   build: {
     inlineStylesheets: "always",

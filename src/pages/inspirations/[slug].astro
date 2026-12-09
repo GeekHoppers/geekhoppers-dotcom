@@ -12,6 +12,7 @@ import {
   serviceLookup,
   type Inspiration,
 } from "../../data/site";
+import sceneAlts from "../../data/scene-alts.json";
 
 export function getStaticPaths() {
   return inspirations.map((inspiration) => ({
@@ -30,11 +31,15 @@ const nearby = inspirations
   .filter((item) => item.category === inspiration.category || item.serviceSlugs.some((slug) => inspiration.serviceSlugs.includes(slug)))
   .slice(0, 3);
 
+const sceneSrc = `/assets/images/scenes/inspiration-${inspiration.slug}.jpg`;
+const sceneAlt = (sceneAlts as Record<string, string>)[sceneSrc];
+
 const creativeWorkJsonLd = {
   "@context": "https://schema.org",
   "@type": "CreativeWork",
   name: inspiration.title,
   description: inspiration.summary,
+  ...(sceneAlt ? { image: new URL(sceneSrc, Astro.site).toString() } : {}),
   creator: {
     "@type": "Organization",
     name: "Geek Hoppers",
@@ -48,6 +53,7 @@ const creativeWorkJsonLd = {
   active="inspirations"
   canonicalPath={getInspirationPath(inspiration)}
   jsonLd={creativeWorkJsonLd}
+  ogImage={sceneAlt ? sceneSrc : undefined}
 >
   <PageHero
     label={`${inspiration.type} · ${inspiration.category}`}
@@ -58,7 +64,7 @@ const creativeWorkJsonLd = {
     secondaryHref="/inspirations/"
     secondaryLabel="All References"
     visual={inspiration.category === "SaaS" || inspiration.category === "E-Commerce" ? "dashboard" : "stack"}
-
+    illustration={sceneAlt ? { src: sceneSrc, alt: sceneAlt, width: 1280, height: 720 } : undefined}
   />
 
   <section class="section-tight container">

@@ -21,6 +21,7 @@ const rendition = getRendition(src);
   srcset={rendition?.srcset}
   sizes={rendition ? sizes : undefined}
   alt={alt}
+  role={alt ? undefined : "presentation"}
   width={width ?? rendition?.width}
   height={height ?? rendition?.height}
   loading={priority ? "eager" : "lazy"}
