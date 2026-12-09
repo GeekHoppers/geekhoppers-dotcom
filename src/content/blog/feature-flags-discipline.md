@@ -7,7 +7,7 @@ updated: 2026-06-22
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/feature-flags-discipline/cover.jpg
-coverAlt: Brass toggle switch on a pale panel with an indigo indicator
+coverAlt: "Illustration of a feature flag toggle rolling a feature out to a group of users, with an expiry date on the calendar"
 ---
 
 Flags feel free.
@@ -16,7 +16,7 @@ Ship dark. Toggle on for staff. Expand to 10%. Forget the flag. Two years later 
 
 Flags are powerful when they are **temporary control surfaces**. They are toxic when they become forever forks. Ecosystems like [OpenFeature](https://openfeature.dev/) help standardize evaluation across services — process still decides whether the flag dies.
 
-![Brass toggle with indigo indicator](/assets/blog/feature-flags-discipline/cover.jpg)
+![Illustration of a feature flag toggle rolling a feature out to a group of users, with an expiry date on the calendar](/assets/blog/feature-flags-discipline/cover.jpg)
 
 *Every switch should be allowed to turn off — and to be removed.*
 

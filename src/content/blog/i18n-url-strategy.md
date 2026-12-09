@@ -7,14 +7,14 @@ updated: 2026-07-03
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/i18n-url-strategy/cover.jpg
-coverAlt: Parallel pale corridors with indigo floor lines diverging
+coverAlt: "Illustration of a globe serving localized versions of a website in English, German and French, each on its own URL"
 ---
 
 Translation vendors love to start with string files. Architecture should start with **URLs**.
 
 `/en/`, `en.example.com`, and `example.de` are different products operationally: certificates, cookies, SEO, and content ownership all change. International SEO guidance from Google expects clear locale targeting and consistent alternate annotations — not a tangle of `?lang=` parameters and accidental duplicates.
 
-![Parallel corridors with indigo lines](/assets/blog/i18n-url-strategy/cover.jpg)
+![Illustration of a globe serving localized versions of a website in English, German and French, each on its own URL](/assets/blog/i18n-url-strategy/cover.jpg)
 
 *Each market needs a path. Crossing wires is not localization.*
 

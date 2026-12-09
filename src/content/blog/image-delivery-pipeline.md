@@ -7,14 +7,14 @@ updated: 2026-06-28
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/image-delivery-pipeline/cover.jpg
-coverAlt: Stack of photographic prints clipped with an indigo edge on a white table
+coverAlt: "Illustration of a large original image passing through an automated pipeline that outputs small responsive renditions for phones and laptops"
 ---
 
 Hero images are often the largest byte tax on a marketing site — and the Largest Contentful Paint element. Google's Web Vitals guidance treats LCP as a core user-experience signal; an unoptimized multi-megabyte PNG is not a design detail. It is a product defect.
 
 Build a pipeline: source → transform → deliver → measure.
 
-![Print stack with indigo clip](/assets/blog/image-delivery-pipeline/cover.jpg)
+![Illustration of a large original image passing through an automated pipeline that outputs small responsive renditions for phones and laptops](/assets/blog/image-delivery-pipeline/cover.jpg)
 
 *Every surface gets a prepared print, not the raw negative.*
 

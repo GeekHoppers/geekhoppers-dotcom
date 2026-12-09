@@ -7,7 +7,7 @@ updated: 2026-07-07
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/logging-without-pii/cover.jpg
-coverAlt: Black notebook with pages sealed by indigo tape on white table
+coverAlt: "Illustration of an application server writing logs that pass through a redaction shield, so stored logs contain no personal data"
 ---
 
 Debug culture loves verbosity: log the payload, log the headers, log the user.
@@ -16,7 +16,7 @@ Then a support export leaves the company, a contractor has broad log access, and
 
 Logs are production data. Treat them with **minimization, retention, and access control**.
 
-![Notebook sealed with indigo tape](/assets/blog/logging-without-pii/cover.jpg)
+![Illustration of an application server writing logs that pass through a redaction shield, so stored logs contain no personal data](/assets/blog/logging-without-pii/cover.jpg)
 
 *Seal what must not travel. Identify what must.*
 

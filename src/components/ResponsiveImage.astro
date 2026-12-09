@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { getRendition } from "../lib/images";
+
+interface Props extends Omit<HTMLAttributes<"img">, "src" | "alt" | "srcset"> {
+  /** Path under /public, e.g. "/assets/blog/x/cover.jpg" */
+  src: string;
+  alt: string;
+  /** CSS sizes hint; describe the rendered width at each breakpoint. */
+  sizes?: string;
+  /** Above-the-fold images: eager + high fetch priority. */
+  priority?: boolean;
+}
+
+const { src, alt, sizes = "100vw", priority = false, width, height, ...rest } = Astro.props;
+const rendition = getRendition(src);
+---
+
+<img
+  src={src}
+  srcset={rendition?.srcset}
+  sizes={rendition ? sizes : undefined}
+  alt={alt}
+  width={width ?? rendition?.width}
+  height={height ?? rendition?.height}
+  loading={priority ? "eager" : "lazy"}
+  fetchpriority={priority ? "high" : undefined}
+  decoding={priority ? "sync" : "async"}
+  {...rest}
+/>

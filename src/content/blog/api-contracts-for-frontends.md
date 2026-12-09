@@ -7,7 +7,7 @@ updated: 2026-06-24
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/api-contracts-for-frontends/cover.jpg
-coverAlt: Sealed envelope bound with indigo thread on stone
+coverAlt: "Illustration of a frontend laptop and an API server exchanging data through a shared, signed API contract document"
 ---
 
 UI bugs are easy to screenshot. Contract bugs are easy to deny.
@@ -16,7 +16,7 @@ A field renames from `full_name` to `fullName` on a Friday. Mobile still builds.
 
 Frontends do not primarily break on color tokens. They break when **the agreement about data and errors silently moves**.
 
-![Sealed envelope with indigo thread](/assets/blog/api-contracts-for-frontends/cover.jpg)
+![Illustration of a frontend laptop and an API server exchanging data through a shared, signed API contract document](/assets/blog/api-contracts-for-frontends/cover.jpg)
 
 *If the seal changes without notice, every client is a victim.*
 

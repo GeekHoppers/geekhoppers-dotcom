@@ -7,7 +7,7 @@ updated: 2026-07-13
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/marketing-site-not-spa/cover.jpg
-coverAlt: A doorway between tangled wire-frame density and a clean light path, marked by an indigo signal line
+coverAlt: "Illustration of pre-rendered HTML pages served from a global CDN to a fast-loading laptop and phone"
 ---
 
 A familiar brief arrives: homepage, services, pricing, blog, contact form. The stack conversation starts with a framework that assumes a client router.
@@ -16,7 +16,7 @@ That choice is rarely argued on the merits of the *site*. It is argued on habit.
 
 Most marketing surfaces are not apps. They are a set of **documents** people open from search, ads, email, and social, read, and leave. Treating them as a single long-lived application shell costs more than it returns — and the cost shows up in measurement, maintenance, and the wrong kind of complexity.
 
-![A doorway between dense wiring and a clean path of light](/assets/blog/marketing-site-not-spa/cover.jpg)
+![Illustration of pre-rendered HTML pages served from a global CDN to a fast-loading laptop and phone](/assets/blog/marketing-site-not-spa/cover.jpg)
 
 *Public pages need a threshold, not a permanent session.*
 
@@ -48,7 +48,7 @@ That matters for marketing sites because:
 
 If the public site is mostly HTML, CSS, a few islands of interactivity, and forms, an MPA with static HTML (or server-rendered HTML) is the architecture that matches how people actually arrive.
 
-![Separate page slabs of light linked by thin indigo traces](/assets/blog/marketing-site-not-spa/pages.jpg)
+![Illustration of a build server generating static pages that the CDN serves directly to a phone without a heavy JavaScript app](/assets/blog/marketing-site-not-spa/pages.jpg)
 
 *Each URL is a complete document. The links are intentional, not a single endless scroll of state.*
 

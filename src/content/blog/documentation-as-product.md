@@ -7,14 +7,14 @@ updated: 2026-07-15
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/documentation-as-product/cover.jpg
-coverAlt: Open cream handbook with blank pages and indigo bookmark ribbon
+coverAlt: "Illustration of an internal documentation hub with runbooks, search, and the people who rely on it"
 ---
 
 Docs rot faster than code when nobody owns them.
 
 A README that still says "ask Priya" after Priya left is not documentation. It is a trap. Treat internal docs as a **product**: known users (future you, new hires, on-call), jobs to be done, and a freshness SLA.
 
-![Open handbook with indigo ribbon](/assets/blog/documentation-as-product/cover.jpg)
+![Illustration of an internal documentation hub with runbooks, search, and the people who rely on it](/assets/blog/documentation-as-product/cover.jpg)
 
 *If it is not written, it is not owned.*
 

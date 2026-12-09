@@ -7,7 +7,7 @@ updated: 2026-07-15
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/dashboard-decision-first/cover.jpg
-coverAlt: A precise indigo needle gauge resting on blank cream charts on a cool white desk
+coverAlt: "Illustration of a warehouse database feeding a dashboard metric with a threshold, owned by a person who acts on it"
 ---
 
 Most dashboard projects start with a list of charts.
@@ -20,7 +20,7 @@ The failure is rarely the chart library. It is that **no tile was attached to a 
 
 We build operational dashboards the other way around: decision first, metric contract second, visual third.
 
-![Indigo gauge on cream chart paper under cool daylight](/assets/blog/dashboard-decision-first/cover.jpg)
+![Illustration of a warehouse database feeding a dashboard metric with a threshold, owned by a person who acts on it](/assets/blog/dashboard-decision-first/cover.jpg)
 
 *A number without a next action is interior design.*
 
@@ -121,7 +121,7 @@ Operational users scan under time pressure. Design for that:
 
 Color is a signal, not a brand playground. One accent for attention. Greys for structure. If everything is red-amber-green candy, nothing is urgent.
 
-![Three frosted glass panels with increasing signal clarity](/assets/blog/dashboard-decision-first/signals.jpg)
+![Illustration comparing a vanity chart with no owner against a decision metric with a threshold and an owner](/assets/blog/dashboard-decision-first/signals.jpg)
 
 *Most boards stop at the first panel: noise. The work is getting to a signal someone will act on.*
 

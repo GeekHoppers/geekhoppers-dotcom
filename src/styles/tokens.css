@@ -35,9 +35,10 @@
   /* Used for small UI labels/metadata across the site; real code falls back to the browser monospace. */
   --font-mono: "Geist", ui-sans-serif, system-ui, sans-serif;
 
-  --container: 1240px;
-  --page-x: clamp(1.25rem, 5vw, 4rem);
-  --section-y: clamp(3.5rem, 7vw, 6rem);
+  /* rem-based so the whole layout scales with the fluid root font size (see theme.css) */
+  --container: 78rem;
+  --page-x: clamp(1.25rem, 4.5vw, 4rem);
+  --section-y: clamp(3rem, min(7vw, 10svh), 6rem);
   --gutter: clamp(1.25rem, 2vw, 1.75rem);
   --radius: 18px;
   --radius-sm: 10px;

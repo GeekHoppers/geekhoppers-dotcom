@@ -7,7 +7,7 @@ updated: 2026-07-12
 readTime: 14 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/edge-delivery-content-contract/cover.jpg
-coverAlt: Floating paper planes and geometric sheets bound by a single indigo thread of light
+coverAlt: "Illustration of authors writing in documents that publish through AEM Edge Delivery Services to a global edge network and a fast website"
 ---
 
 Most teams open an Edge Delivery Services discussion with performance.
@@ -20,7 +20,7 @@ The decision that fails is quieter: **who is allowed to change what, in which to
 
 We call that the content contract. If you do not write it early, Edge Delivery becomes a new delivery layer on top of the same ownership mess that made the old site hard to run.
 
-![Floating paper forms stitched by a single indigo luminous thread](/assets/blog/edge-delivery-content-contract/cover.jpg)
+![Illustration of authors writing in documents that publish through AEM Edge Delivery Services to a global edge network and a fast website](/assets/blog/edge-delivery-content-contract/cover.jpg)
 
 *The pages can float. The thread cannot. Ownership is the thread.*
 
@@ -122,7 +122,7 @@ Without that table, “we can co-exist” becomes two websites wearing one hostn
 
 ![Domain coexistence map: classic AEM Sites and Edge Delivery under one shared host](/assets/blog/edge-delivery-content-contract/coexistence-map.svg)
 
-![Gallery installation: dense translucent sheets on one side, sparse white planes on the other, split by a vertical indigo line](/assets/blog/edge-delivery-content-contract/coexistence-art.jpg)
+![Illustration of one domain routing some pages to AEM Edge Delivery Services and others to classic AEM Sites servers](/assets/blog/edge-delivery-content-contract/coexistence-art.jpg)
 
 *Same room. Different density. The line is the ownership decision.*
 

@@ -1,6 +1,7 @@
 ---
 import Button from "./Button.astro";
 import HeroVisual from "./HeroVisual.astro";
+import ResponsiveImage from "./ResponsiveImage.astro";
 import { trustedHtml } from "../utils/trustedHtml";
 
 interface Props {
@@ -53,13 +54,13 @@ const {
       {illustration ? (
         <div class="hero-visual" data-entrance style="--delay: 200ms;">
           <figure class="hero-illustration">
-            <img
+            <ResponsiveImage
               src={illustration.src}
               alt={illustration.alt}
               width={illustration.width ?? 760}
               height={illustration.height ?? 520}
-              decoding="async"
-              fetchpriority="high"
+              sizes="(min-width: 960px) 42vw, 100vw"
+              priority
             />
           </figure>
         </div>

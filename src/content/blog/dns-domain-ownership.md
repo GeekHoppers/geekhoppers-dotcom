@@ -7,14 +7,14 @@ updated: 2026-06-30
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/dns-domain-ownership/cover.jpg
-coverAlt: Brass key and blank metal tag with indigo thread on stone
+coverAlt: "Illustration of a registrar key securing a domain, DNS resolving it across the internet, and the hosting server answering"
 ---
 
 The most expensive outages are often the simplest: expired domain, lapsed card, DNS edited by someone who left, TLS renewal that emailed a mailbox nobody reads.
 
 Your homepage framework did not fail. **Ownership of the name system** failed.
 
-![Key and blank metal tag with indigo thread](/assets/blog/dns-domain-ownership/cover.jpg)
+![Illustration of a registrar key securing a domain, DNS resolving it across the internet, and the hosting server answering](/assets/blog/dns-domain-ownership/cover.jpg)
 
 *If you do not hold the keys, you do not hold the site.*
 

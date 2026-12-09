@@ -7,14 +7,14 @@ updated: 2026-07-05
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/error-pages-trust/cover.jpg
-coverAlt: Pale door with indigo light under the gap in an empty white hall
+coverAlt: "Illustration of a server error turned into a calm, friendly error page with a retry button so the visitor stays"
 ---
 
 Users meet your brand on the path that failed.
 
 A blank nginx page, a React crash overlay in production, or a soft 404 that returns HTTP 200 with "not found" all say the same thing: nobody owns the edge cases. Search engines also read status codes; soft 404s muddy the index and waste crawl attention.
 
-![Door with indigo light under the gap](/assets/blog/error-pages-trust/cover.jpg)
+![Illustration of a server error turned into a calm, friendly error page with a retry button so the visitor stays](/assets/blog/error-pages-trust/cover.jpg)
 
 *When the path ends, show the way back.*
 

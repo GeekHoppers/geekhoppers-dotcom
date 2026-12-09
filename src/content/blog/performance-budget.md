@@ -7,7 +7,7 @@ updated: 2026-07-19
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/performance-budget/cover.jpg
-coverAlt: A balance scale weighing a thick stack of paper against a thin indigo thread
+coverAlt: "Illustration of a stopwatch and speed gauge measuring page load against a performance budget before a release"
 ---
 
 Someone pastes a Lighthouse score into Slack. Ninety-something. Ship it.
@@ -18,7 +18,7 @@ You did not need an initiative. You needed a **budget** — ceilings with owners
 
 Core Web Vitals (LCP, INP, CLS) and the wider Web Vitals program exist to describe real user experience. They are outcomes. A performance budget is the operating system that keeps those outcomes from rotting.
 
-![Balance scale with paper stack and indigo thread](/assets/blog/performance-budget/cover.jpg)
+![Illustration of a stopwatch and speed gauge measuring page load against a performance budget before a release](/assets/blog/performance-budget/cover.jpg)
 
 *Every feature has weight. Name the limit before you keep stacking.*
 
@@ -113,7 +113,7 @@ When a request exceeds the budget, options are only:
 
 “We’ll optimize later” is not an option. It is how the last site died.
 
-![Stopwatch and measuring rod on pale stone](/assets/blog/performance-budget/measure.jpg)
+![Illustration of a release chart crossing the budget line, a CI gate blocking the regression, and a fixed release passing](/assets/blog/performance-budget/measure.jpg)
 
 *Speed is measured. Unmeasured speed is storytelling.*
 

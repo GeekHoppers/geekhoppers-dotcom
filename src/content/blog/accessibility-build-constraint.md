@@ -7,7 +7,7 @@ updated: 2026-07-16
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/accessibility-build-constraint/cover.jpg
-coverAlt: A pale stone ramp and indigo handrail leading through a cool white architectural doorway
+coverAlt: "Illustration of a person using a keyboard to navigate an accessible website on a laptop, with an accessibility check passed"
 ---
 
 The retrofit week is a ritual.
@@ -18,7 +18,7 @@ That week is not accessibility. It is **debt collection**.
 
 Accessible interfaces come from constraints you accept when components are still cheap to change: keyboard paths, contrast tokens, motion policy, and semantic structure. WCAG 2.2 (and related guidance) is the shared language for those constraints — not a final boss after QA.
 
-![Architectural ramp and indigo handrail through a white doorway](/assets/blog/accessibility-build-constraint/cover.jpg)
+![Illustration of a person using a keyboard to navigate an accessible website on a laptop, with an accessibility check passed](/assets/blog/accessibility-build-constraint/cover.jpg)
 
 *Access is part of the path, not a sticker on the door.*
 
@@ -118,7 +118,7 @@ Early constraints look slower in week one. They are faster than rebuilding a com
 
 Done means a defined set of user journeys is operable with keyboard, perceivable under contrast rules, usable with reduced motion, and structured so assistive tech can navigate — and that regression is someone’s job after launch.
 
-![Keyboard path highlighted in indigo among muted keys](/assets/blog/accessibility-build-constraint/keyboard.jpg)
+![Illustration of the Tab key moving focus through a web form, with a visible focus ring on the active field](/assets/blog/accessibility-build-constraint/keyboard.jpg)
 
 *If the journey does not exist on the keyboard, it does not exist for a large part of your audience.*
 

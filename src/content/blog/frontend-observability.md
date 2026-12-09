@@ -7,7 +7,7 @@ updated: 2026-07-01
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/frontend-observability/cover.jpg
-coverAlt: Glass instrument panel with indigo needle gauges
+coverAlt: "Illustration of real users' browsers sending performance and error signals to a monitoring dashboard that triggers an alert"
 ---
 
 Backend dashboards show healthy pods while users stare at a frozen checkout button. Lab Lighthouse is green on ethernet; field LCP is red on mid-tier Android.
@@ -16,7 +16,7 @@ Frontend observability is how you see **what the browser lived through**: errors
 
 Web Vitals field measurement and RUM practices exist because synthetic tests are necessary but not sufficient — real devices, networks, and extensions change the story. Google's Web Vitals program is explicitly about real-user experience quality.
 
-![Instrument gauges with indigo needles](/assets/blog/frontend-observability/cover.jpg)
+![Illustration of real users' browsers sending performance and error signals to a monitoring dashboard that triggers an alert](/assets/blog/frontend-observability/cover.jpg)
 
 *Read the needles users actually move.*
 

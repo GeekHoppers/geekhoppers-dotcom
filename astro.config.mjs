@@ -1,5 +1,6 @@
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
+import responsiveImages from "./src/integrations/responsive-images.mjs";
 
 const site = process.env.SITE_URL || "https://www.geekhoppers.com";
 const productionHost = new URL(site).hostname;
@@ -77,6 +78,7 @@ export default defineConfig({
   site,
   output: "static",
   integrations: [
+    responsiveImages(),
     sitemap({
       filter: (page) =>
         !page.includes("/404") &&

@@ -7,7 +7,7 @@ updated: 2026-07-17
 readTime: 11 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/lead-form-reliability/cover.jpg
-coverAlt: A cream form sheet and indigo pen line toward a sealed envelope on a cool white desk
+coverAlt: "Illustration of a website lead form submitting to an API server and landing safely in the CRM database"
 ---
 
 Teams polish the button.
@@ -16,7 +16,7 @@ Gradient, microcopy, “Get a free consult,” confetti on success. The form loo
 
 A lead form is not decoration under a hero. It is a **narrow revenue path** with failure modes: validation, transport, spam, consent, and operational follow-up. Treat it like reliability engineering with a marketing costume.
 
-![Form sheet and indigo path to a sealed envelope](/assets/blog/lead-form-reliability/cover.jpg)
+![Illustration of a website lead form submitting to an API server and landing safely in the CRM database](/assets/blog/lead-form-reliability/cover.jpg)
 
 *If the envelope never arrives, the page did not convert — it performed.*
 
@@ -109,7 +109,7 @@ Define:
 
 A beautiful form that pages nobody is a design exercise.
 
-![Suspended envelopes, one opening with indigo light](/assets/blog/lead-form-reliability/envelopes.jpg)
+![Illustration of a failed form submission going to a retry queue and then being delivered, with a confirmation email to the visitor](/assets/blog/lead-form-reliability/envelopes.jpg)
 
 *Most forms design the closed envelope. Reliability is knowing which ones open on the other side.*
 

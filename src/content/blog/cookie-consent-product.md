@@ -7,7 +7,7 @@ updated: 2026-06-18
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/cookie-consent-product/cover.jpg
-coverAlt: Frosted glass jar sealed with an indigo ribbon on a white table
+coverAlt: "Illustration of a cookie consent banner on a website, the visitor's privacy choice, and analytics cookies only after opt-in"
 ---
 
 The banner is not the compliance program.
@@ -16,7 +16,7 @@ A modal that screams "Accept all" while analytics fire on first paint is theater
 
 Guidance such as the [ICO cookies guidance](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/cookies-and-similar-technologies/) stresses specific, informed consent — not a buried policy link as the only notice. Build the banner as a small product with states, storage, and engineering hooks.
 
-![Sealed glass jar with indigo ribbon](/assets/blog/cookie-consent-product/cover.jpg)
+![Illustration of a cookie consent banner on a website, the visitor's privacy choice, and analytics cookies only after opt-in](/assets/blog/cookie-consent-product/cover.jpg)
 
 *Consent is a seal. Do not open the jar before the seal is given.*
 

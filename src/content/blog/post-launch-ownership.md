@@ -7,7 +7,7 @@ updated: 2026-07-18
 readTime: 11 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/post-launch-ownership/cover.jpg
-coverAlt: A metal key with an indigo ribbon on architectural blueprints
+coverAlt: "Illustration of a maintenance calendar connected to updates, security reviews and on-call alerts after a website launch"
 ---
 
 Launch day is loud.
@@ -18,7 +18,7 @@ The site did not fail because the stack was wrong. It failed because **launch wa
 
 We do not close a build without a written ownership map: who changes content, who patches the platform, who holds access, and who wakes up when the form dies on a Sunday.
 
-![Key with indigo ribbon on blueprints](/assets/blog/post-launch-ownership/cover.jpg)
+![Illustration of a maintenance calendar connected to updates, security reviews and on-call alerts after a website launch](/assets/blog/post-launch-ownership/cover.jpg)
 
 *Someone has to hold the keys after the party.*
 
@@ -96,7 +96,7 @@ App ownership includes release trains, feature flags, and on-call for APIs. Mark
 
 Do not pretend a brochure site needs a 24/7 SRE army. Do not pretend it needs zero hours either. Budget **hours per month** explicitly. Unbudgeted work becomes unpaid heroics or silent rot.
 
-![Calendar pages stitched by an indigo thread](/assets/blog/post-launch-ownership/calendar.jpg)
+![Illustration of recurring maintenance tasks on a calendar, each assigned to an owner and checked off](/assets/blog/post-launch-ownership/calendar.jpg)
 
 *Ownership is the thread through the weeks after launch — not a single red-letter day.*
 

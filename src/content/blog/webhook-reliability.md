@@ -7,14 +7,14 @@ updated: 2026-07-04
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/webhook-reliability/cover.jpg
-coverAlt: Metal pneumatic tube capsule with indigo stripe on a cream desk
+coverAlt: "Illustration of a payment provider server sending a webhook event to your API, which queues it and retries failed deliveries"
 ---
 
 Integrations look finished when the first webhook returns 200.
 
 Then the provider retries, your handler double-charges a side effect, or your endpoint is down for ten minutes and the event vanishes into a void. Webhooks are **asynchronous distributed systems** dressed as form posts. They need contracts for identity, retries, and poison messages.
 
-![Pneumatic capsule with indigo stripe](/assets/blog/webhook-reliability/cover.jpg)
+![Illustration of a payment provider server sending a webhook event to your API, which queues it and retries failed deliveries](/assets/blog/webhook-reliability/cover.jpg)
 
 *Delivery is not arrival. Arrival is durable processing.*
 

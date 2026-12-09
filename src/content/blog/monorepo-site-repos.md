@@ -7,14 +7,14 @@ updated: 2026-07-13
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/monorepo-site-repos/cover.jpg
-coverAlt: Nested wooden boxes open showing smaller boxes inside, indigo ribbon
+coverAlt: "Illustration of a monorepo folder containing shared packages, owned by separate teams for the website, dashboard and design system"
 ---
 
 "Just put it in the monorepo" is not a strategy.
 
 Monorepos help when teams share libraries and can enforce tooling. Multi-repos help when blast radius and access control matter more than atomic cross-package PRs. The wrong choice is the one that mismatches **who deploys what**.
 
-![Nested boxes with indigo ribbon](/assets/blog/monorepo-site-repos/cover.jpg)
+![Illustration of a monorepo folder containing shared packages, owned by separate teams for the website, dashboard and design system](/assets/blog/monorepo-site-repos/cover.jpg)
 
 *Containment or coupling — choose on purpose.*
 
