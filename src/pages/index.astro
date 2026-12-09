@@ -2,7 +2,6 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
 import BuildMap from "../components/BuildMap.astro";
-import HeroVisual from "../components/HeroVisual.astro";
 import HomeHero from "../components/HomeHero.astro";
 import LaneCards from "../components/LaneCards.astro";
 import SectionIntro from "../components/SectionIntro.astro";
@@ -86,9 +85,16 @@ const posts = (await getCollection("blog"))
         </div>
       </div>
       <div class="span-6" data-reveal>
-        <div class="visual-frame visual-frame--dark">
-          <HeroVisual variant="dashboard" label="AEM metrics" signalIndex={2} maxBars={5} />
-        </div>
+        <figure class="hero-illustration hero-illustration--on-dark">
+          <img
+            src="/assets/images/aem-content-platform.svg"
+            alt="Adobe Experience Manager platform connecting Sites, Assets, Forms, and Commerce"
+            width="760"
+            height="520"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
       </div>
     </div>
   </section>

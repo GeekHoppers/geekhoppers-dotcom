@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="520" viewBox="0 0 760 520" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">Digital product engineering system</title>
+  <desc id="description">A central product system connected to websites, web applications, data systems, AI workflows, and ongoing support.</desc>
+  <defs>
+    <linearGradient id="core" x1="258" y1="180" x2="508" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#506C31"/>
+      <stop offset="1" stop-color="#3E5527"/>
+    </linearGradient>
+    <filter id="shadow" x="48" y="46" width="664" height="428" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+  <path d="M380 260 155 139M380 260l225-121M380 260 155 381M380 260l225 121" stroke="#8DB073" stroke-width="2" stroke-dasharray="5 7"/>
+  <circle cx="380" cy="260" r="115" stroke="#8DB073" stroke-opacity=".28" stroke-width="1.5"/>
+  <circle cx="380" cy="260" r="151" stroke="#8DB073" stroke-opacity=".16" stroke-width="1.5" stroke-dasharray="3 8"/>
+  <rect x="75" y="72" width="160" height="112" rx="18" fill="#26351F" fill-opacity=".08" filter="url(#shadow)"/>
+  <rect x="525" y="72" width="160" height="112" rx="18" fill="#26351F" fill-opacity=".08" filter="url(#shadow)"/>
+  <rect x="75" y="328" width="160" height="112" rx="18" fill="#26351F" fill-opacity=".08" filter="url(#shadow)"/>
+  <rect x="525" y="328" width="160" height="112" rx="18" fill="#26351F" fill-opacity=".08" filter="url(#shadow)"/>
+  <rect x="64" y="63" width="160" height="112" rx="18" fill="#fff" stroke="#E2E8DC"/>
+  <rect x="536" y="63" width="160" height="112" rx="18" fill="#fff" stroke="#E2E8DC"/>
+  <rect x="64" y="345" width="160" height="112" rx="18" fill="#fff" stroke="#E2E8DC"/>
+  <rect x="536" y="345" width="160" height="112" rx="18" fill="#fff" stroke="#E2E8DC"/>
+  <rect x="248" y="180" width="264" height="160" rx="24" fill="url(#core)"/>
+  <rect x="276" y="207" width="34" height="34" rx="10" fill="#fff" fill-opacity=".16"/>
+  <path d="M286 224h14m-7-7v14" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <text x="276" y="273" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">Product system</text>
+  <text x="276" y="299" fill="#E8F0E1" font-family="Arial, Helvetica, sans-serif" font-size="13">Built around your team and users</text>
+  <circle cx="204" cy="85" r="5" fill="#506C31"/>
+  <circle cx="676" cy="85" r="5" fill="#506C31"/>
+  <circle cx="204" cy="367" r="5" fill="#506C31"/>
+  <circle cx="676" cy="367" r="5" fill="#506C31"/>
+  <text x="88" y="112" fill="#506C31" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">01 / EXPERIENCE</text>
+  <text x="88" y="144" fill="#20291B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Websites</text>
+  <text x="560" y="112" fill="#506C31" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">02 / PRODUCT</text>
+  <text x="560" y="144" fill="#20291B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Web apps</text>
+  <text x="88" y="394" fill="#506C31" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">03 / INTELLIGENCE</text>
+  <text x="88" y="426" fill="#20291B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">AI workflows</text>
+  <text x="560" y="394" fill="#506C31" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">04 / FOUNDATION</text>
+  <text x="560" y="426" fill="#20291B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Data + support</text>
+</svg>

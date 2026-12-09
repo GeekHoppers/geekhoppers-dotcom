@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="520" viewBox="0 0 760 520" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">SaaS analytics dashboard concept without live data</title>
+  <desc id="description">An illustrative interface layout showing data contract fields and workflow structure. It contains no metrics, charts, client data, or live feed.</desc>
+  <rect x="26" y="22" width="708" height="476" rx="22" fill="#fff" stroke="#DDE5D5"/>
+  <path d="M27 86h706" stroke="#E2E8DC"/>
+  <rect x="52" y="44" width="26" height="26" rx="8" fill="#506C31"/>
+  <path d="M60 57h10m-5-5v10" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
+  <text x="91" y="55" fill="#20291B" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing=".8">SAAS ANALYTICS / CONCEPT</text>
+  <text x="91" y="70" fill="#707B66" font-family="Arial, Helvetica, sans-serif" font-size="10">Illustrative interface structure</text>
+  <rect x="524" y="44" width="184" height="26" rx="13" fill="#EDF2E8"/>
+  <circle cx="540" cy="57" r="3" fill="#506C31"/>
+  <text x="550" y="61" fill="#3E5527" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing=".5">NO LIVE OR CLIENT DATA</text>
+  <path d="M188 87v410" stroke="#E2E8DC"/>
+  <rect x="49" y="109" width="112" height="10" rx="5" fill="#506C31" fill-opacity=".78"/>
+  <rect x="49" y="145" width="98" height="8" rx="4" fill="#E6ECDF"/>
+  <rect x="49" y="170" width="112" height="8" rx="4" fill="#E6ECDF"/>
+  <rect x="49" y="195" width="86" height="8" rx="4" fill="#E6ECDF"/>
+  <rect x="49" y="220" width="106" height="8" rx="4" fill="#E6ECDF"/>
+  <text x="216" y="124" fill="#20291B" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Operational overview</text>
+  <text x="216" y="147" fill="#707B66" font-family="Arial, Helvetica, sans-serif" font-size="12">A layout for project-specific data, once connected.</text>
+  <rect x="216" y="169" width="224" height="115" rx="13" fill="#FBFCF9" stroke="#E2E8DC"/>
+  <rect x="453" y="169" width="255" height="115" rx="13" fill="#FBFCF9" stroke="#E2E8DC"/>
+  <text x="234" y="194" fill="#506C31" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing=".8">DECISION CONTRACT</text>
+  <text x="234" y="222" fill="#20291B" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">Decision</text>
+  <rect x="305" y="215" width="112" height="8" rx="4" fill="#E6ECDF"/>
+  <text x="234" y="249" fill="#20291B" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">Owner</text>
+  <rect x="305" y="242" width="86" height="8" rx="4" fill="#E6ECDF"/>
+  <text x="471" y="194" fill="#506C31" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing=".8">CONNECTED DATA</text>
+  <rect x="471" y="211" width="218" height="25" rx="7" fill="#fff" stroke="#E2E8DC"/>
+  <circle cx="485" cy="223.5" r="4" fill="#8DB073"/>
+  <rect x="498" y="220" width="122" height="7" rx="3.5" fill="#DDE5D5"/>
+  <rect x="471" y="245" width="218" height="25" rx="7" fill="#fff" stroke="#E2E8DC"/>
+  <circle cx="485" cy="257.5" r="4" fill="#8DB073"/>
+  <rect x="498" y="254" width="154" height="7" rx="3.5" fill="#DDE5D5"/>
+  <text x="216" y="319" fill="#506C31" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing=".8">WORKFLOW</text>
+  <rect x="216" y="335" width="492" height="58" rx="12" fill="#fff" stroke="#E2E8DC"/>
+  <circle cx="242" cy="364" r="13" fill="#EDF2E8"/>
+  <path d="M237 364h10m-5-5v10" stroke="#506C31" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="265" y="360" fill="#20291B" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">Review a decision</text>
+  <text x="265" y="378" fill="#707B66" font-family="Arial, Helvetica, sans-serif" font-size="11">Show the owner, source, and next action together.</text>
+  <path d="M216 409h492" stroke="#E2E8DC"/>
+  <text x="216" y="438" fill="#506C31" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing=".8">CONCEPT NOTE</text>
+  <text x="216" y="461" fill="#56614C" font-family="Arial, Helvetica, sans-serif" font-size="12">Illustrative placeholders only; connect verified project data before use.</text>
+</svg>

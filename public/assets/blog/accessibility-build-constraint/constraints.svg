@@ -1,68 +1,68 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="t d">
   <title id="t">Accessibility as build constraints</title>
   <desc id="d">Four constraint lanes: keyboard, contrast, motion, structure</desc>
-  <rect width="1200" height="600" fill="#f7f8fb"/>
+  <rect width="1200" height="600" fill="#f5f9f1"/>
 
-  <text x="48" y="48" fill="#151c27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2.5">BUILD CONSTRAINTS</text>
-  <text x="48" y="72" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">NOT A POST-LAUNCH CHECKLIST</text>
-  <line x1="48" y1="92" x2="1152" y2="92" stroke="#151c27" stroke-opacity="0.12"/>
+  <text x="48" y="48" fill="#1c2614" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2.5">BUILD CONSTRAINTS</text>
+  <text x="48" y="72" fill="#506c31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">NOT A POST-LAUNCH CHECKLIST</text>
+  <line x1="48" y1="92" x2="1152" y2="92" stroke="#1c2614" stroke-opacity="0.12"/>
 
   <!-- Four columns -->
   <g>
-    <rect x="48" y="120" width="258" height="400" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
-    <rect x="48" y="120" width="258" height="48" fill="#151c27"/>
-    <text x="68" y="150" fill="#9aa3ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">01  KEYBOARD</text>
-    <text x="68" y="200" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="600">Full path, no trap</text>
-    <g fill="#151c27" fill-opacity="0.6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">
+    <rect x="48" y="120" width="258" height="400" fill="#ffffff" stroke="#1c2614" stroke-width="1.5"/>
+    <rect x="48" y="120" width="258" height="48" fill="#1c2614"/>
+    <text x="68" y="150" fill="#8db073" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">01  KEYBOARD</text>
+    <text x="68" y="200" fill="#1c2614" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="600">Full path, no trap</text>
+    <g fill="#1c2614" fill-opacity="0.6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">
       <text x="68" y="240">Focus visible</text>
       <text x="68" y="270">Tab order matches UI</text>
       <text x="68" y="300">Menus &amp; dialogs escapable</text>
       <text x="68" y="330">No hover-only actions</text>
       <text x="68" y="360">Skip link to content</text>
     </g>
-    <rect x="68" y="400" width="200" height="3" fill="#4b41e1"/>
-    <text x="68" y="440" fill="#151c27" fill-opacity="0.45" font-size="13" font-family="ui-sans-serif, system-ui, sans-serif">Test without a mouse</text>
+    <rect x="68" y="400" width="200" height="3" fill="#506c31"/>
+    <text x="68" y="440" fill="#1c2614" fill-opacity="0.45" font-size="13" font-family="ui-sans-serif, system-ui, sans-serif">Test without a mouse</text>
 
-    <rect x="330" y="120" width="258" height="400" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
-    <rect x="330" y="120" width="258" height="48" fill="#151c27"/>
-    <text x="350" y="150" fill="#9aa3ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">02  CONTRAST</text>
-    <text x="350" y="200" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="600">Text must read</text>
-    <g fill="#151c27" fill-opacity="0.6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">
+    <rect x="330" y="120" width="258" height="400" fill="#ffffff" stroke="#1c2614" stroke-width="1.5"/>
+    <rect x="330" y="120" width="258" height="48" fill="#1c2614"/>
+    <text x="350" y="150" fill="#8db073" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">02  CONTRAST</text>
+    <text x="350" y="200" fill="#1c2614" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="600">Text must read</text>
+    <g fill="#1c2614" fill-opacity="0.6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">
       <text x="350" y="240">Body ≥ 4.5:1</text>
       <text x="350" y="270">Large text ≥ 3:1</text>
       <text x="350" y="300">UI states not color-only</text>
       <text x="350" y="330">Placeholders count as text</text>
       <text x="350" y="360">Charts need more than hue</text>
     </g>
-    <rect x="350" y="400" width="200" height="3" fill="#4b41e1"/>
-    <text x="350" y="440" fill="#151c27" fill-opacity="0.45" font-size="13" font-family="ui-sans-serif, system-ui, sans-serif">Tokens before decoration</text>
+    <rect x="350" y="400" width="200" height="3" fill="#506c31"/>
+    <text x="350" y="440" fill="#1c2614" fill-opacity="0.45" font-size="13" font-family="ui-sans-serif, system-ui, sans-serif">Tokens before decoration</text>
 
-    <rect x="612" y="120" width="258" height="400" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
-    <rect x="612" y="120" width="258" height="48" fill="#151c27"/>
-    <text x="632" y="150" fill="#9aa3ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">03  MOTION</text>
-    <text x="632" y="200" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="600">Opt out is required</text>
-    <g fill="#151c27" fill-opacity="0.6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">
+    <rect x="612" y="120" width="258" height="400" fill="#ffffff" stroke="#1c2614" stroke-width="1.5"/>
+    <rect x="612" y="120" width="258" height="48" fill="#1c2614"/>
+    <text x="632" y="150" fill="#8db073" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">03  MOTION</text>
+    <text x="632" y="200" fill="#1c2614" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="600">Opt out is required</text>
+    <g fill="#1c2614" fill-opacity="0.6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">
       <text x="632" y="240">prefers-reduced-motion</text>
       <text x="632" y="270">No essential info in motion</text>
       <text x="632" y="300">Pause / stop where needed</text>
       <text x="632" y="330">Reveal ≠ hide content</text>
       <text x="632" y="360">Vestibular-safe defaults</text>
     </g>
-    <rect x="632" y="400" width="200" height="3" fill="#4b41e1"/>
-    <text x="632" y="440" fill="#151c27" fill-opacity="0.45" font-size="13" font-family="ui-sans-serif, system-ui, sans-serif">Animation is optional polish</text>
+    <rect x="632" y="400" width="200" height="3" fill="#506c31"/>
+    <text x="632" y="440" fill="#1c2614" fill-opacity="0.45" font-size="13" font-family="ui-sans-serif, system-ui, sans-serif">Animation is optional polish</text>
 
-    <rect x="894" y="120" width="258" height="400" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
-    <rect x="894" y="120" width="258" height="48" fill="#4b41e1"/>
-    <text x="914" y="150" fill="#f7f8fb" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">04  STRUCTURE</text>
-    <text x="914" y="200" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="600">Semantics first</text>
-    <g fill="#151c27" fill-opacity="0.6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">
+    <rect x="894" y="120" width="258" height="400" fill="#ffffff" stroke="#1c2614" stroke-width="1.5"/>
+    <rect x="894" y="120" width="258" height="48" fill="#506c31"/>
+    <text x="914" y="150" fill="#f5f9f1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">04  STRUCTURE</text>
+    <text x="914" y="200" fill="#1c2614" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="600">Semantics first</text>
+    <g fill="#1c2614" fill-opacity="0.6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">
       <text x="914" y="240">Real headings &amp; landmarks</text>
       <text x="914" y="270">Labels on every control</text>
       <text x="914" y="300">Errors tied to fields</text>
       <text x="914" y="330">Name, role, value for widgets</text>
       <text x="914" y="360">Images: purpose, not filler</text>
     </g>
-    <rect x="914" y="400" width="200" height="3" fill="#151c27"/>
-    <text x="914" y="440" fill="#151c27" fill-opacity="0.45" font-size="13" font-family="ui-sans-serif, system-ui, sans-serif">HTML is the a11y API</text>
+    <rect x="914" y="400" width="200" height="3" fill="#1c2614"/>
+    <text x="914" y="440" fill="#1c2614" fill-opacity="0.45" font-size="13" font-family="ui-sans-serif, system-ui, sans-serif">HTML is the a11y API</text>
   </g>
 </svg>

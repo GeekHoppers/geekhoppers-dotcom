@@ -62,6 +62,9 @@ const serviceJsonLd = {
     secondaryHref="/services/"
     secondaryLabel="All Services"
     visual={service.group === "Adobe Experience Manager" ? "stack" : "dashboard"}
+    illustration={service.group === "Adobe Experience Manager"
+      ? { src: "/assets/images/aem-content-platform.svg", alt: "Adobe Experience Manager platform connecting Sites, Assets, Forms, and Commerce" }
+      : { src: "/assets/images/digital-product-engineering.svg", alt: "Product system diagram connecting websites, web apps, AI workflows, and data support" }}
   />
 
   <section class="section-tight container">

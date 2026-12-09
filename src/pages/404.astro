@@ -6,18 +6,20 @@ import Button from "../components/Button.astro";
 <BaseLayout
   title="Page Not Found"
   description="The requested Geek Hoppers page could not be found."
+  noindex
 >
-  <section class="hero container">
-    <div>
-      <span class="hud-label">Page not found</span>
-      <h1 class="display" style="margin: 1.5rem 0 1.35rem;">This page does not exist.</h1>
+  <section class="hero hero--page gh-not-found">
+    <div class="container gh-not-found__inner">
+      <img class="gh-not-found__mark" src="/assets/brand/gh-mark.png" alt="" width="160" height="117" decoding="async" />
+      <p class="section-label section-label--accent">404 · Page not found</p>
+      <h1 class="display">This page hopped away.</h1>
       <p class="subhead">
-        The page may have moved, or the path may be incomplete. Return to the system index
+        The page may have moved, or the path may be incomplete. Return to the home page
         or start a project conversation.
       </p>
       <div class="hero-actions">
         <Button href="/">Return Home</Button>
-        <Button href="/contact/" variant="secondary">Contact</Button>
+        <Button href="/contact/" variant="secondary" showArrow>Contact</Button>
       </div>
     </div>
   </section>

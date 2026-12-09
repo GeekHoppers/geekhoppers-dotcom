@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="t d">
   <title id="t">Domain coexistence map</title>
   <desc id="d">One hostname with classic AEM Sites and Edge Delivery sections sharing nav and legal</desc>
-  <rect width="1200" height="640" fill="#f7f8fb"/>
+  <rect width="1200" height="640" fill="#f5f9f1"/>
 
-  <text x="48" y="48" fill="#151c27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2.5">DOMAIN COEXISTENCE</text>
-  <text x="48" y="72" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">ONE HOSTNAME · TWO DELIVERY PATHS</text>
-  <line x1="48" y1="92" x2="1152" y2="92" stroke="#151c27" stroke-opacity="0.12"/>
+  <text x="48" y="48" fill="#1c2614" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2.5">DOMAIN COEXISTENCE</text>
+  <text x="48" y="72" fill="#506c31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">ONE HOSTNAME · TWO DELIVERY PATHS</text>
+  <line x1="48" y1="92" x2="1152" y2="92" stroke="#1c2614" stroke-opacity="0.12"/>
 
   <!-- Domain bar -->
-  <rect x="48" y="116" width="1104" height="56" fill="#151c27"/>
-  <text x="72" y="150" fill="#f7f8fb" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="1">www.example.com</text>
-  <text x="920" y="150" fill="#9aa3ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">SHARED HOST</text>
+  <rect x="48" y="116" width="1104" height="56" fill="#1c2614"/>
+  <text x="72" y="150" fill="#f5f9f1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="1">www.example.com</text>
+  <text x="920" y="150" fill="#8db073" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">SHARED HOST</text>
 
   <!-- Shared chrome -->
-  <rect x="48" y="188" width="1104" height="44" fill="#ffffff" stroke="#151c27" stroke-width="1.25"/>
-  <text x="72" y="216" fill="#151c27" fill-opacity="0.55" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">SHARED · NAV · LEGAL · ANALYTICS BASE</text>
+  <rect x="48" y="188" width="1104" height="44" fill="#ffffff" stroke="#1c2614" stroke-width="1.25"/>
+  <text x="72" y="216" fill="#1c2614" fill-opacity="0.55" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">SHARED · NAV · LEGAL · ANALYTICS BASE</text>
 
   <!-- Classic panel -->
-  <rect x="48" y="252" width="528" height="300" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
-  <rect x="48" y="252" width="528" height="40" fill="#e8ebf1"/>
-  <text x="72" y="278" fill="#151c27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">CLASSIC AEM SITES</text>
-  <text x="72" y="320" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="600">Governed / complex surfaces</text>
-  <text x="72" y="348" fill="#151c27" fill-opacity="0.5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Authenticated apps · heavy workflows · legacy trees</text>
-  <g fill="#dfe3ec" stroke="#151c27" stroke-opacity="0.18">
+  <rect x="48" y="252" width="528" height="300" fill="#ffffff" stroke="#1c2614" stroke-width="1.5"/>
+  <rect x="48" y="252" width="528" height="40" fill="#e2e8dc"/>
+  <text x="72" y="278" fill="#1c2614" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">CLASSIC AEM SITES</text>
+  <text x="72" y="320" fill="#1c2614" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="600">Governed / complex surfaces</text>
+  <text x="72" y="348" fill="#1c2614" fill-opacity="0.5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Authenticated apps · heavy workflows · legacy trees</text>
+  <g fill="#dde5d5" stroke="#1c2614" stroke-opacity="0.18">
     <rect x="72" y="376" width="96" height="64"/>
     <rect x="184" y="376" width="96" height="64"/>
     <rect x="296" y="376" width="96" height="64"/>
@@ -32,7 +32,7 @@
     <rect x="296" y="456" width="96" height="64"/>
     <rect x="408" y="456" width="96" height="64"/>
   </g>
-  <g fill="#151c27" fill-opacity="0.18">
+  <g fill="#1c2614" fill-opacity="0.18">
     <rect x="84" y="392" width="56" height="5"/>
     <rect x="84" y="406" width="40" height="5"/>
     <rect x="196" y="392" width="56" height="5"/>
@@ -41,28 +41,28 @@
   </g>
 
   <!-- Edge panel -->
-  <rect x="600" y="252" width="552" height="300" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
-  <rect x="600" y="252" width="552" height="40" fill="#151c27"/>
-  <text x="624" y="278" fill="#9aa3ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">EDGE DELIVERY</text>
-  <text x="624" y="320" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="600">High-velocity marketing surfaces</text>
-  <text x="624" y="348" fill="#151c27" fill-opacity="0.5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Campaigns · articles · product stories</text>
-  <g fill="#f7f8fb" stroke="#151c27" stroke-width="1.25">
+  <rect x="600" y="252" width="552" height="300" fill="#ffffff" stroke="#1c2614" stroke-width="1.5"/>
+  <rect x="600" y="252" width="552" height="40" fill="#1c2614"/>
+  <text x="624" y="278" fill="#8db073" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">EDGE DELIVERY</text>
+  <text x="624" y="320" fill="#1c2614" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="600">High-velocity marketing surfaces</text>
+  <text x="624" y="348" fill="#1c2614" fill-opacity="0.5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Campaigns · articles · product stories</text>
+  <g fill="#f5f9f1" stroke="#1c2614" stroke-width="1.25">
     <rect x="640" y="380" width="180" height="88"/>
     <rect x="860" y="400" width="180" height="88"/>
     <rect x="720" y="500" width="180" height="32"/>
   </g>
-  <g stroke="#4b41e1" stroke-width="2" fill="none">
+  <g stroke="#506c31" stroke-width="2" fill="none">
     <path d="M730 424 H820"/>
     <path d="M820 424 C880 424 840 444 860 444"/>
     <path d="M730 468 V500"/>
     <path d="M950 444 C920 480 860 500 820 516"/>
   </g>
-  <g fill="#4b41e1">
+  <g fill="#506c31">
     <circle cx="730" cy="424" r="5"/>
     <circle cx="860" cy="444" r="5"/>
     <circle cx="810" cy="516" r="5"/>
   </g>
 
-  <rect x="48" y="580" width="28" height="3" fill="#4b41e1"/>
-  <text x="88" y="590" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Coexistence works when path ownership is written. Two political owners on one hostname fails.</text>
+  <rect x="48" y="580" width="28" height="3" fill="#506c31"/>
+  <text x="88" y="590" fill="#1c2614" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Coexistence works when path ownership is written. Two political owners on one hostname fails.</text>
 </svg>

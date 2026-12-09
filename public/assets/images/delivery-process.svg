@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="520" viewBox="0 0 760 520" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">Four-step digital delivery process</title>
+  <desc id="description">Clarify the need, architect the system, build and validate it, then operate and improve it.</desc>
+  <defs>
+    <filter id="shadow" x="37" y="112" width="686" height="322" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+  </defs>
+  <text x="44" y="78" fill="#506C31" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="2">A CLEAR PATH FROM BRIEF TO OWNERSHIP</text>
+  <path d="M124 262h510" stroke="#8DB073" stroke-width="3" stroke-linecap="round"/>
+  <path d="m623 252 12 10-12 10" stroke="#506C31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="45" y="157" width="160" height="218" rx="20" fill="#26351F" fill-opacity=".09" filter="url(#shadow)"/>
+  <rect x="225" y="157" width="160" height="218" rx="20" fill="#26351F" fill-opacity=".09" filter="url(#shadow)"/>
+  <rect x="405" y="157" width="160" height="218" rx="20" fill="#26351F" fill-opacity=".09" filter="url(#shadow)"/>
+  <rect x="585" y="157" width="130" height="218" rx="20" fill="#26351F" fill-opacity=".09" filter="url(#shadow)"/>
+  <rect x="36" y="148" width="160" height="218" rx="20" fill="#fff" stroke="#E2E8DC"/>
+  <rect x="216" y="148" width="160" height="218" rx="20" fill="#fff" stroke="#E2E8DC"/>
+  <rect x="396" y="148" width="160" height="218" rx="20" fill="#fff" stroke="#E2E8DC"/>
+  <rect x="576" y="148" width="148" height="218" rx="20" fill="#fff" stroke="#E2E8DC"/>
+  <circle cx="76" cy="190" r="17" fill="#EDF2E8"/>
+  <circle cx="256" cy="190" r="17" fill="#EDF2E8"/>
+  <circle cx="436" cy="190" r="17" fill="#EDF2E8"/>
+  <circle cx="616" cy="190" r="17" fill="#EDF2E8"/>
+  <text x="69" y="195" fill="#506C31" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">01</text>
+  <text x="249" y="195" fill="#506C31" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">02</text>
+  <text x="429" y="195" fill="#506C31" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">03</text>
+  <text x="609" y="195" fill="#506C31" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">04</text>
+  <text x="56" y="246" fill="#20291B" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">Clarify</text>
+  <text x="236" y="246" fill="#20291B" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">Architect</text>
+  <text x="416" y="246" fill="#20291B" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">Build</text>
+  <text x="596" y="246" fill="#20291B" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">Operate</text>
+  <text x="56" y="279" fill="#56614C" font-family="Arial, Helvetica, sans-serif" font-size="13">Align on users,</text>
+  <text x="56" y="299" fill="#56614C" font-family="Arial, Helvetica, sans-serif" font-size="13">outcomes, and</text>
+  <text x="56" y="319" fill="#56614C" font-family="Arial, Helvetica, sans-serif" font-size="13">constraints.</text>
+  <text x="236" y="279" fill="#56614C" font-family="Arial, Helvetica, sans-serif" font-size="13">Shape a system</text>
+  <text x="236" y="299" fill="#56614C" font-family="Arial, Helvetica, sans-serif" font-size="13">your team can</text>
+  <text x="236" y="319" fill="#56614C" font-family="Arial, Helvetica, sans-serif" font-size="13">own and change.</text>
+  <text x="416" y="279" fill="#56614C" font-family="Arial, Helvetica, sans-serif" font-size="13">Ship in usable</text>
+  <text x="416" y="299" fill="#56614C" font-family="Arial, Helvetica, sans-serif" font-size="13">increments and</text>
+  <text x="416" y="319" fill="#56614C" font-family="Arial, Helvetica, sans-serif" font-size="13">validate the work.</text>
+  <text x="596" y="279" fill="#56614C" font-family="Arial, Helvetica, sans-serif" font-size="13">Support, learn,</text>
+  <text x="596" y="299" fill="#56614C" font-family="Arial, Helvetica, sans-serif" font-size="13">and improve the</text>
+  <text x="596" y="319" fill="#56614C" font-family="Arial, Helvetica, sans-serif" font-size="13">live system.</text>
+</svg>

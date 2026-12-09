@@ -61,7 +61,7 @@ http://inspirations.localhost:4321/
 |-------|--------|-----|
 | Framework | Astro 7, `output: "static"` | Fast, crawlable, minimal JS for a marketing site |
 | Content | Typed matrix in `site.ts` + Astro Content Collections for blog | Single source of truth; MD posts with schema validation |
-| Styling | Global CSS + OKLCH tokens | No runtime CSS-in-JS; design tokens in `tokens.css` |
+| Styling | Global CSS + brand tokens | No runtime CSS-in-JS; design tokens in `tokens.css`, final theme in `theme.css` |
 | JS | Small islands in components | Mobile nav, motion, contact form, cookie consent |
 | Sitemap | `@astrojs/sitemap` | Auto-generated; filters hidden routes |
 | Deploy target | Static host (Cloudflare Pages, Netlify, etc.) | `public/_headers`, `public/_redirects` |
@@ -122,7 +122,6 @@ src/
 | `SiteMotion.astro` | Scroll, reveal, routing, dashboard interactivity |
 | `ContentLayout.astro` + `ContentNav.astro` | Sidebar nav for long-form pages |
 | `BlogCategoryFilter.astro` | Client-side blog category chips |
-| `public/assets/gh-logo.png` | Brand logo (header/footer, JSON-LD) |
 | `LegalDocument.astro` | Privacy/terms renderer |
 | `HUDLabel.astro`, `SignalDiagram.astro` | Technical UI accents |
 
@@ -137,9 +136,10 @@ src/
 
 | Asset | Role |
 |-------|------|
-| `fonts/` | Self-hosted Geist + Schibsted Grotesk WOFF2 |
-| `assets/gh-logo.png` | Brand logo mark (128×128, sourced from design assets) |
-| `favicon.svg`, `site.webmanifest` | PWA metadata |
+| `fonts/` | Self-hosted Geist + Poppins WOFF2 |
+| `assets/images/` | Source brand logos and on-palette service illustrations (SVG) |
+| `assets/brand/` | Web-ready transparent logo exports: `gh-mark*.png` (header/hero), `gh-logo-stacked*.png` (footer/about), `gh-icon-*.png` (manifest, JSON-LD) |
+| `favicon.ico`, `favicon.png`, `apple-touch-icon.png`, `site.webmanifest` | Icons + PWA metadata |
 | `og.png` | Default Open Graph image |
 | `_headers` | Security headers (CSP, HSTS-related, etc.) |
 | `_redirects` | Subdomain + apex → www rules |
@@ -249,17 +249,18 @@ Includes: skip link, `Header`, `<main>`, `Footer`, `CookieConsent`, `SiteMotion`
 
 ## Styling & design system
 
-Import chain: `BaseLayout` → `fonts.css` → `global.css` → `tokens.css` + `site-overrides.css`
+Import chain: `BaseLayout` → `fonts.css` → `global.css` (→ `tokens.css` + `site-overrides.css`) → `theme.css`
 
 ### `tokens.css`
 
-OKLCH color tokens, spacing, typography stacks:
+Brand palette, spacing, radii, shadows, and typography stacks:
 
-- `--font-display`: Schibsted Grotesk
-- `--font-body`: Geist
-- `--container`: 1280px
+- `--brand-olive` `#506C31` (primary) ? `--brand-sage` `#8DB073` (secondary) ? white surfaces
+- Derived tints: `--brand-olive-deep`, `--brand-olive-night`, `--brand-sage-light`, `--brand-sage-mist`, `--brand-sage-wash`
+- `--font-display`: Poppins ? `--font-body`: Geist
+- `--container`: 1240px ? `--radius`, `--radius-lg`, `--radius-pill`
 - `--page-x`, `--section-y`, `--gutter`: fluid spacing
-- `--signal-*`: brand accent palette
+- Legacy `--accent` / `--signal-*` tokens alias the brand palette
 
 ### `global.css`
 
@@ -267,7 +268,11 @@ Reset, typography, grid (`.grid-12`, `.span-*`), header/footer, heroes, cards, f
 
 ### `site-overrides.css`
 
-Homepage-specific motion, hero board, routing tabs, footer compact bar, contact mockup, article category chips.
+Homepage-specific motion, hero board, routing tabs, contact mockup, article category chips.
+
+### `theme.css`
+
+The "Hop for Innovation" visual layer loaded last: pill buttons and labels, rounded cards, header wordmark, home hero launch pad, olive bands, page-hero illustrations, and the `gh-footer`.
 
 ### Breakpoints
 
@@ -395,8 +400,8 @@ npx serve dist -l 4322
 |-----------|----------|
 | CSS inlined in HTML | `astro.config.mjs` → `inlineStylesheets: "always"` |
 | GA deferred until consent | `CookieConsent.astro` (removed from `<head>`) |
-| Brand logo at `/assets/gh-logo.png` | Correct mark from design assets; 128×128 web export |
-| Critical fonts only | `fonts.css` — Geist 400 + Schibsted 700, `font-display: optional` |
+| Brand logo at `/assets/brand/gh-mark.png` | Transparent export of the provided logo, sized for the header |
+| Critical fonts only | `fonts.css` — Geist 400–600 + Poppins 500–700, `font-display: swap` |
 | Font synthesis | `font-synthesis: weight` for 500/600 weights |
 | CSS minify | Lightning CSS via Vite |
 | Self-hosted fonts | `public/fonts/*.woff2` with preload in `BaseLayout` |

@@ -32,8 +32,8 @@ const titleId = `cookie-consent-title-${Astro.id}`;
         You can accept analytics cookies or continue with essential cookies only.
       </p>
       <div class="cookie-consent__actions">
-        <button type="button" class="btn btn--compact" data-cookie-accept>Accept analytics</button>
-        <button type="button" class="btn btn--secondary btn--compact" data-cookie-essential>Essential only</button>
+        <button type="button" class="btn btn-primary btn--compact" data-cookie-accept>Accept analytics</button>
+        <button type="button" class="btn btn-secondary btn--compact" data-cookie-essential>Essential only</button>
       </div>
     </div>
   </div>
@@ -48,10 +48,11 @@ const titleId = `cookie-consent-title-${Astro.id}`;
   }
 
   .cookie-consent__panel {
-    padding: 1rem 1.1rem;
+    padding: 1.15rem 1.25rem;
     border: 1px solid var(--line);
+    border-radius: var(--radius);
     background: var(--surface);
-    box-shadow: 0 12px 32px oklch(18% 0.02 258 / 0.12);
+    box-shadow: var(--shadow-lift);
   }
 
   .cookie-consent__title {

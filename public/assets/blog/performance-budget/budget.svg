@@ -1,57 +1,57 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="t d">
   <title id="t">Example performance budget board</title>
   <desc id="d">Budgets for JS, images, LCP, INP, and third parties with owners</desc>
-  <rect width="1200" height="600" fill="#f7f8fb"/>
+  <rect width="1200" height="600" fill="#f5f9f1"/>
 
-  <text x="48" y="48" fill="#151c27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2.5">PERFORMANCE BUDGET</text>
-  <text x="48" y="72" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">MARKETING SITE · EXAMPLE CEILINGS</text>
-  <line x1="48" y1="92" x2="1152" y2="92" stroke="#151c27" stroke-opacity="0.12"/>
+  <text x="48" y="48" fill="#1c2614" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2.5">PERFORMANCE BUDGET</text>
+  <text x="48" y="72" fill="#506c31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">MARKETING SITE · EXAMPLE CEILINGS</text>
+  <line x1="48" y1="92" x2="1152" y2="92" stroke="#1c2614" stroke-opacity="0.12"/>
 
-  <rect x="48" y="120" width="1104" height="44" fill="#151c27"/>
-  <text x="72" y="148" fill="#9aa3ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">SIGNAL</text>
-  <text x="360" y="148" fill="#9aa3ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">CEILING</text>
-  <text x="560" y="148" fill="#9aa3ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">WHERE ENFORCED</text>
-  <text x="880" y="148" fill="#9aa3ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">OWNER</text>
+  <rect x="48" y="120" width="1104" height="44" fill="#1c2614"/>
+  <text x="72" y="148" fill="#8db073" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">SIGNAL</text>
+  <text x="360" y="148" fill="#8db073" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">CEILING</text>
+  <text x="560" y="148" fill="#8db073" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">WHERE ENFORCED</text>
+  <text x="880" y="148" fill="#8db073" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">OWNER</text>
 
   <!-- rows -->
   <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">
-    <rect x="48" y="164" width="1104" height="56" fill="#ffffff" stroke="#151c27" stroke-opacity="0.1"/>
-    <rect x="48" y="164" width="8" height="56" fill="#4b41e1"/>
-    <text x="72" y="198" fill="#151c27" font-weight="600">JS (compressed, route)</text>
-    <text x="360" y="198" fill="#151c27">≤ 150 KB</text>
-    <text x="560" y="198" fill="#151c27" fill-opacity="0.65">CI bundle report</text>
-    <text x="880" y="198" fill="#151c27">Eng</text>
+    <rect x="48" y="164" width="1104" height="56" fill="#ffffff" stroke="#1c2614" stroke-opacity="0.1"/>
+    <rect x="48" y="164" width="8" height="56" fill="#506c31"/>
+    <text x="72" y="198" fill="#1c2614" font-weight="600">JS (compressed, route)</text>
+    <text x="360" y="198" fill="#1c2614">≤ 150 KB</text>
+    <text x="560" y="198" fill="#1c2614" fill-opacity="0.65">CI bundle report</text>
+    <text x="880" y="198" fill="#1c2614">Eng</text>
 
-    <rect x="48" y="220" width="1104" height="56" fill="#ffffff" stroke="#151c27" stroke-opacity="0.1"/>
-    <rect x="48" y="220" width="8" height="56" fill="#4b41e1"/>
-    <text x="72" y="254" fill="#151c27" font-weight="600">LCP element</text>
-    <text x="360" y="254" fill="#151c27">≤ 2.5 s (lab p75 target)</text>
-    <text x="560" y="254" fill="#151c27" fill-opacity="0.65">Lighthouse CI + field</text>
-    <text x="880" y="254" fill="#151c27">Eng + Design</text>
+    <rect x="48" y="220" width="1104" height="56" fill="#ffffff" stroke="#1c2614" stroke-opacity="0.1"/>
+    <rect x="48" y="220" width="8" height="56" fill="#506c31"/>
+    <text x="72" y="254" fill="#1c2614" font-weight="600">LCP element</text>
+    <text x="360" y="254" fill="#1c2614">≤ 2.5 s (lab p75 target)</text>
+    <text x="560" y="254" fill="#1c2614" fill-opacity="0.65">Lighthouse CI + field</text>
+    <text x="880" y="254" fill="#1c2614">Eng + Design</text>
 
-    <rect x="48" y="276" width="1104" height="56" fill="#ffffff" stroke="#151c27" stroke-opacity="0.1"/>
-    <rect x="48" y="276" width="8" height="56" fill="#4b41e1"/>
-    <text x="72" y="310" fill="#151c27" font-weight="600">Hero image</text>
-    <text x="360" y="310" fill="#151c27">≤ 200 KB · correct dims</text>
-    <text x="560" y="310" fill="#151c27" fill-opacity="0.65">PR checklist</text>
-    <text x="880" y="310" fill="#151c27">Design + Eng</text>
+    <rect x="48" y="276" width="1104" height="56" fill="#ffffff" stroke="#1c2614" stroke-opacity="0.1"/>
+    <rect x="48" y="276" width="8" height="56" fill="#506c31"/>
+    <text x="72" y="310" fill="#1c2614" font-weight="600">Hero image</text>
+    <text x="360" y="310" fill="#1c2614">≤ 200 KB · correct dims</text>
+    <text x="560" y="310" fill="#1c2614" fill-opacity="0.65">PR checklist</text>
+    <text x="880" y="310" fill="#1c2614">Design + Eng</text>
 
-    <rect x="48" y="332" width="1104" height="56" fill="#ffffff" stroke="#151c27" stroke-opacity="0.1"/>
-    <rect x="48" y="332" width="8" height="56" fill="#151c27"/>
-    <text x="72" y="366" fill="#151c27" font-weight="600">Third-party tags</text>
-    <text x="360" y="366" fill="#151c27">Allowlist only</text>
-    <text x="560" y="366" fill="#151c27" fill-opacity="0.65">Tag review board</text>
-    <text x="880" y="366" fill="#151c27">Marketing + Eng</text>
+    <rect x="48" y="332" width="1104" height="56" fill="#ffffff" stroke="#1c2614" stroke-opacity="0.1"/>
+    <rect x="48" y="332" width="8" height="56" fill="#1c2614"/>
+    <text x="72" y="366" fill="#1c2614" font-weight="600">Third-party tags</text>
+    <text x="360" y="366" fill="#1c2614">Allowlist only</text>
+    <text x="560" y="366" fill="#1c2614" fill-opacity="0.65">Tag review board</text>
+    <text x="880" y="366" fill="#1c2614">Marketing + Eng</text>
 
-    <rect x="48" y="388" width="1104" height="56" fill="#ffffff" stroke="#151c27" stroke-opacity="0.1"/>
-    <rect x="48" y="388" width="8" height="56" fill="#4b41e1"/>
-    <text x="72" y="422" fill="#151c27" font-weight="600">INP / interaction</text>
-    <text x="360" y="422" fill="#151c27">Good CWV band</text>
-    <text x="560" y="422" fill="#151c27" fill-opacity="0.65">Field RUM sample</text>
-    <text x="880" y="422" fill="#151c27">Eng</text>
+    <rect x="48" y="388" width="1104" height="56" fill="#ffffff" stroke="#1c2614" stroke-opacity="0.1"/>
+    <rect x="48" y="388" width="8" height="56" fill="#506c31"/>
+    <text x="72" y="422" fill="#1c2614" font-weight="600">INP / interaction</text>
+    <text x="360" y="422" fill="#1c2614">Good CWV band</text>
+    <text x="560" y="422" fill="#1c2614" fill-opacity="0.65">Field RUM sample</text>
+    <text x="880" y="422" fill="#1c2614">Eng</text>
   </g>
 
-  <rect x="48" y="480" width="1104" height="72" fill="#151c27"/>
-  <text x="72" y="512" fill="#f7f8fb" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Ceilings without owners are wishes.</text>
-  <text x="72" y="536" fill="#9aa3ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Over budget → cut scope, defer tag, or accept a written exception with an expiry date.</text>
+  <rect x="48" y="480" width="1104" height="72" fill="#1c2614"/>
+  <text x="72" y="512" fill="#f5f9f1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Ceilings without owners are wishes.</text>
+  <text x="72" y="536" fill="#8db073" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Over budget → cut scope, defer tag, or accept a written exception with an expiry date.</text>
 </svg>

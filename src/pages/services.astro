@@ -22,6 +22,7 @@ import { aemServices, digitalServices, getServicePath } from "../data/site";
     secondaryHref="#aem"
     secondaryLabel="AEM Services"
     visual="dashboard"
+    illustration={{ src: "/assets/images/delivery-process.svg", alt: "Delivery path from brief to ownership: Clarify, Architect, Build, Operate" }}
   />
 
   <section class="section-tight container">
@@ -68,7 +69,7 @@ import { aemServices, digitalServices, getServicePath } from "../data/site";
           <a class="capability-card card-interactive" href={getServicePath(service)} data-cursor-label="View →" style="background: transparent; border-color: rgba(255,255,255,.16);">
             <span class="article-meta">AEM capability</span>
             <h3 style="color: var(--inverse-ink);">{service.title}</h3>
-            <p style="color: oklch(88% 0.02 275);">{service.tagline}</p>
+            <p style="color: oklch(88% 0.02 125);">{service.tagline}</p>
           </a>
         ))}
       </div>
