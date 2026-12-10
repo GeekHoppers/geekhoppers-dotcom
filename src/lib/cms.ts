@@ -7,9 +7,8 @@
  * sleeps (free-tier hosting) or disappears, pages and rebuilds keep the last published
  * content.
  *
- * PUBLIC_API_URL is only used by the browser to submit job applications.
+ * Job applications are not handled by the backend: candidates email HR directly.
  */
-export const API_URL = (import.meta.env.PUBLIC_API_URL ?? process.env.PUBLIC_API_URL ?? "").replace(/\/$/, "");
 
 export type CmsJob = {
   slug: string;
