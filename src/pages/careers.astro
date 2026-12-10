@@ -3,9 +3,36 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
 import PageHero from "../components/PageHero.astro";
 import SectionIntro from "../components/SectionIntro.astro";
-import { careerLanes, openRoles } from "../data/site";
+import JobApplicationForm from "../components/JobApplicationForm.astro";
+import { careerLanes, openRoles, site } from "../data/site";
+import { API_URL, fetchJobs } from "../lib/backend";
 
-function applyMailto(role: (typeof openRoles)[number]) {
+// Jobs managed in the admin backend; site.ts roles are the offline fallback.
+const apiJobs = await fetchJobs();
+const roles = apiJobs
+  ? apiJobs.map((job) => ({
+      ...job,
+      applyEmail: site.hrEmail,
+      applySubject: `${job.title} — Geek Hoppers`,
+    }))
+  : openRoles.map((role) => ({ ...role, slug: role.id, summary: null, department: null }));
+const onlineApply = Boolean(API_URL && apiJobs?.length);
+
+const jobPostingJsonLd = roles.map((role) => ({
+  "@context": "https://schema.org",
+  "@type": "JobPosting",
+  title: role.title,
+  description: role.description,
+  employmentType: role.type === "Internship" ? "INTERN" : role.type.toUpperCase().replace("-", "_"),
+  hiringOrganization: { "@type": "Organization", name: site.name, sameAs: site.url },
+  jobLocation: {
+    "@type": "Place",
+    address: { "@type": "PostalAddress", addressLocality: "Noida", addressRegion: "Uttar Pradesh", addressCountry: "IN" },
+  },
+  directApply: onlineApply,
+}));
+
+function applyMailto(role: (typeof roles)[number]) {
   const body = [
     "Hi Geek Hoppers team,",
     "",
@@ -25,7 +52,8 @@ function applyMailto(role: (typeof openRoles)[number]) {
 <BaseLayout
   title="Careers · Engineering Roles at Geek Hoppers"
   description="Open roles and future engineering lanes at Geek Hoppers for interns, engineers, designers, AEM specialists, and AI/data builders."
-  active="company"
+  active="careers"
+  jsonLd={jobPostingJsonLd}
 >
   <PageHero
     label="Careers"
@@ -48,10 +76,15 @@ function applyMailto(role: (typeof openRoles)[number]) {
     <SectionIntro
       label="Open roles"
       title="Current openings."
-      description="Apply directly for live roles. For future lanes below, you can still register interest through a general note."
+      description={onlineApply
+        ? "Apply online for live roles below. For future lanes, you can still register interest through a general note."
+        : "Apply directly for live roles. For future lanes below, you can still register interest through a general note."}
     />
+    {roles.length === 0 && (
+      <p class="subhead">No open roles right now. Send a note below and we'll reach out when a lane opens.</p>
+    )}
     <div class="card-grid">
-      {openRoles.map((role) => (
+      {roles.map((role) => (
         <article class="capability-card career-role-card card-interactive">
           <span class="article-meta">Open / {role.type}</span>
           <h3>{role.title}</h3>
@@ -80,11 +113,24 @@ function applyMailto(role: (typeof openRoles)[number]) {
               {role.niceToHave.map((item) => <li>{item}</li>)}
             </ul>
           </div>
-          <Button href={applyMailto(role)} showArrow>Apply via email</Button>
+          {onlineApply ? (
+            <a class="btn btn-primary btn--arrow" href="#apply" data-apply-role={role.slug}>
+              <span class="btn-label">Apply now</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+          ) : (
+            <Button href={applyMailto(role)} showArrow>Apply via email</Button>
+          )}
         </article>
       ))}
     </div>
   </section>
+
+  {onlineApply && (
+    <section class="section-compact container">
+      <JobApplicationForm jobs={roles} apiUrl={API_URL} fallbackEmail={site.hrEmail} />
+    </section>
+  )}
 
   <section id="introduction" class="section container">
     <SectionIntro

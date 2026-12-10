@@ -26,6 +26,7 @@ export const navItems = [
   { label: "Services", href: "/services/", id: "services" },
   { label: "About", href: "/about/", id: "company" },
   { label: "Blog", href: "/blog/", id: "blog" },
+  { label: "Careers", href: "/careers/", id: "careers" },
 ];
 
 export function isNavItemVisible(id: string) {
