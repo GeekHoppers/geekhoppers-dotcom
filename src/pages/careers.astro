@@ -3,20 +3,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
 import PageHero from "../components/PageHero.astro";
 import SectionIntro from "../components/SectionIntro.astro";
-import JobApplicationForm from "../components/JobApplicationForm.astro";
 import { careerLanes, openRoles, site } from "../data/site";
-import { API_URL, fetchJobs } from "../lib/backend";
+import { getCmsJobs } from "../lib/cms";
 
-// Jobs managed in the admin backend; site.ts roles are the offline fallback.
-const apiJobs = await fetchJobs();
-const roles = apiJobs
-  ? apiJobs.map((job) => ({
-      ...job,
-      applyEmail: site.hrEmail,
-      applySubject: `${job.title} — Geek Hoppers`,
-    }))
+// Jobs published from the admin backend (committed snapshot); site.ts roles are used only
+// until the backend has published for the first time. Applications go straight to HR by
+// email: nothing about candidates is stored on our servers.
+const cmsJobs = getCmsJobs();
+const roles = cmsJobs
+  ? cmsJobs.map((job) => ({ ...job, applySubject: `Application: ${job.title} — Geek Hoppers` }))
   : openRoles.map((role) => ({ ...role, slug: role.id, summary: null, department: null }));
-const onlineApply = Boolean(API_URL && apiJobs?.length);
 
 const jobPostingJsonLd = roles.map((role) => ({
   "@context": "https://schema.org",
@@ -29,23 +25,32 @@ const jobPostingJsonLd = roles.map((role) => ({
     "@type": "Place",
     address: { "@type": "PostalAddress", addressLocality: "Noida", addressRegion: "Uttar Pradesh", addressCountry: "IN" },
   },
-  directApply: onlineApply,
+  directApply: false,
 }));
 
-function applyMailto(role: (typeof roles)[number]) {
+function applicationEmail(role: (typeof roles)[number]) {
   const body = [
     "Hi Geek Hoppers team,",
     "",
-    `I would like to apply for the ${role.title} role.`,
+    `I'd like to apply for the ${role.title} role.`,
     "",
-    "Background:",
+    "Name:",
+    "Phone:",
+    "LinkedIn:",
+    "GitHub / portfolio:",
+    "Availability / notice period:",
     "",
-    "Portfolio / GitHub:",
+    "A few lines about what I've built and why this role:",
     "",
-    "Availability:",
+    "",
+    "(My resume is attached.)",
   ].join("\n");
-
-  return `mailto:${role.applyEmail}?subject=${encodeURIComponent(role.applySubject)}&body=${encodeURIComponent(body)}`;
+  const to = site.hrEmail;
+  const subject = role.applySubject;
+  const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const outlook = `https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(to)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const mailto = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return { to, subject, gmail, outlook, mailto };
 }
 ---
 
@@ -76,9 +81,7 @@ function applyMailto(role: (typeof roles)[number]) {
     <SectionIntro
       label="Open roles"
       title="Current openings."
-      description={onlineApply
-        ? "Apply online for live roles below. For future lanes, you can still register interest through a general note."
-        : "Apply directly for live roles. For future lanes below, you can still register interest through a general note."}
+      description="Apply by email: your mail opens with the application pre-filled. Attach your resume and send. For future lanes below, you can still send a general note."
     />
     {roles.length === 0 && (
       <p class="subhead">No open roles right now. Send a note below and we'll reach out when a lane opens.</p>
@@ -113,24 +116,30 @@ function applyMailto(role: (typeof roles)[number]) {
               {role.niceToHave.map((item) => <li>{item}</li>)}
             </ul>
           </div>
-          {onlineApply ? (
-            <a class="btn btn-primary btn--arrow" href="#apply" data-apply-role={role.slug}>
-              <span class="btn-label">Apply now</span>
-              <span class="btn-arrow" aria-hidden="true">→</span>
-            </a>
-          ) : (
-            <Button href={applyMailto(role)} showArrow>Apply via email</Button>
-          )}
+          {(() => {
+            const mail = applicationEmail(role);
+            return (
+              <div class="career-apply">
+                <div class="career-apply__actions">
+                  <a class="btn btn-primary btn--arrow" href={mail.gmail} target="_blank" rel="noopener noreferrer">
+                    <span class="btn-label">Apply with Gmail</span>
+                    <span class="btn-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a class="btn btn-secondary" href={mail.mailto}>
+                    <span class="btn-label">Use my email app</span>
+                  </a>
+                  <a class="career-apply__alt" href={mail.outlook} target="_blank" rel="noopener noreferrer">Outlook</a>
+                </div>
+                <p class="career-apply__hint">
+                  Sends to <a href={`mailto:${mail.to}`}>{mail.to}</a> with subject "{mail.subject}". Remember to attach your resume (PDF or Word).
+                </p>
+              </div>
+            );
+          })()}
         </article>
       ))}
     </div>
   </section>
-
-  {onlineApply && (
-    <section class="section-compact container">
-      <JobApplicationForm jobs={roles} apiUrl={API_URL} fallbackEmail={site.hrEmail} />
-    </section>
-  )}
 
   <section id="introduction" class="section container">
     <SectionIntro
@@ -194,6 +203,38 @@ function applyMailto(role: (typeof roles)[number]) {
 
   .career-role-meta dd {
     margin: 0.2rem 0 0;
+  }
+
+  .career-apply {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 0.25rem;
+  }
+
+  .career-apply__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 0.75rem;
+  }
+
+  .career-apply__alt {
+    color: var(--brand-olive);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .career-apply__hint {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .career-apply__hint a {
+    color: var(--brand-olive);
+    font-weight: 600;
   }
 
   .career-role-block ul {
