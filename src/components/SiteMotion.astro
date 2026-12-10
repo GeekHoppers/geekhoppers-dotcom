@@ -12,13 +12,13 @@
   const finePointer = window.matchMedia("(pointer: fine)").matches;
   const root = document.documentElement;
 
+  // The mode class is normally set by an inline <head> script before first paint (BaseLayout);
+  // only touch <html> when it actually needs to change, since that restyles the whole page.
   const setPageMode = () => {
+    const mode = reduced ? "reduced-motion" : "motion-ready";
+    if (root.classList.contains(mode) && !root.classList.contains("static-page")) return;
     root.classList.remove("motion-ready", "static-page", "reduced-motion");
-    if (reduced) {
-      root.classList.add("reduced-motion");
-    } else {
-      root.classList.add("motion-ready");
-    }
+    root.classList.add(mode);
   };
 
   let headerScrollBound = false;
@@ -559,6 +559,7 @@
   };
 
   const initPageMotion = () => {
+    (window as typeof window & { __ghMotion?: boolean }).__ghMotion = true;
     try {
       pageCleanup?.();
       const cleanups: Array<() => void> = [];
@@ -572,15 +573,27 @@
       initReveals();
       bindHeaderScroll();
       initAnchors(cleanups);
-      initContentNav(cleanups);
       initMobileNav(cleanups);
-
-      initRoutingVisuals(cleanups);
-      initDashboardPanels(cleanups);
-
       initLivingHero(cleanups);
-      initPointerEffects(cleanups);
-      initFooter(cleanups);
+
+      // Decorative/secondary behaviour waits for idle time so it doesn't extend the first long task.
+      const idle =
+        (window as typeof window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number })
+          .requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1));
+      idle(
+        () => {
+          try {
+            initContentNav(cleanups);
+            initRoutingVisuals(cleanups);
+            initDashboardPanels(cleanups);
+            initPointerEffects(cleanups);
+            initFooter(cleanups);
+          } catch (error) {
+            console.error("SiteMotion deferred init failed:", error);
+          }
+        },
+        { timeout: 1500 },
+      );
     } catch (error) {
       console.error("SiteMotion init failed:", error);
       root.classList.add("static-page");

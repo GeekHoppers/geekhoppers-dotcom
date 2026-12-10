@@ -1,6 +1,7 @@
 ---
 import Button from "./Button.astro";
 import HeroVisual from "./HeroVisual.astro";
+import ResponsiveImage from "./ResponsiveImage.astro";
 import { trustedHtml } from "../utils/trustedHtml";
 
 interface Props {
@@ -13,6 +14,7 @@ interface Props {
   secondaryLabel?: string;
   visual?: "routing" | "dashboard" | "stack" | "inquiry" | "journal" | "none";
   visualLabel?: string;
+  illustration?: { src: string; alt: string; width?: number; height?: number };
 }
 
 const {
@@ -25,6 +27,7 @@ const {
   secondaryLabel,
   visual = "stack",
   visualLabel,
+  illustration,
 } = Astro.props;
 ---
 
@@ -48,7 +51,20 @@ const {
           </div>
         )}
       </div>
-      {visual !== "none" && (
+      {illustration ? (
+        <div class="hero-visual" data-entrance style="--delay: 200ms;">
+          <figure class="hero-illustration">
+            <ResponsiveImage
+              src={illustration.src}
+              alt={illustration.alt}
+              width={illustration.width ?? 760}
+              height={illustration.height ?? 520}
+              sizes="(min-width: 960px) 42vw, 100vw"
+              priority
+            />
+          </figure>
+        </div>
+      ) : visual !== "none" && (
         <div class="hero-visual" data-entrance style="--delay: 200ms;">
           <div class="visual-frame visual-frame--page">
             <HeroVisual variant={visual} label={visualLabel} interactive={visual === "routing"} />

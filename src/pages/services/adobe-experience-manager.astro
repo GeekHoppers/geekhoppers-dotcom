@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Button from "../../components/Button.astro";
-import HeroVisual from "../../components/HeroVisual.astro";
+import ResponsiveImage from "../../components/ResponsiveImage.astro";
 import PageHero from "../../components/PageHero.astro";
 import SectionIntro from "../../components/SectionIntro.astro";
 import { aemServices, buildContactHref, getServicePath } from "../../data/site";
@@ -30,6 +30,7 @@ const aemFitSignals = [
     secondaryHref="/faq/#aem"
     secondaryLabel="AEM FAQ"
     visual="stack"
+    illustration={{ src: "/assets/images/aem-content-platform.svg", alt: "Adobe Experience Manager platform connecting Sites, Assets, Forms, and Commerce" }}
   />
 
   <section class="section container">
@@ -83,7 +84,13 @@ const aemFitSignals = [
         </div>
       </div>
       <div class="span-6">
-        <HeroVisual variant="dashboard" label="Platform metrics" />
+<figure class="hero-illustration hero-illustration--on-dark">
+          <ResponsiveImage
+            src="/assets/images/scenes/aem-authoring.jpg"
+            alt="Illustration of content authors, developers and release teams working from one Adobe Experience Manager component model"
+            sizes="(min-width: 960px) 45vw, 100vw"
+          />
+        </figure>
       </div>
     </div>
   </section>

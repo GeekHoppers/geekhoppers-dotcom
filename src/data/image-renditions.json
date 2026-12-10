@@ -1,0 +1,986 @@
+{
+  "/assets/blog/accessibility-build-constraint/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/accessibility-build-constraint/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/accessibility-build-constraint/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/accessibility-build-constraint/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/accessibility-build-constraint/keyboard.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/accessibility-build-constraint/keyboard-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/accessibility-build-constraint/keyboard-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/accessibility-build-constraint/keyboard-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/aem-dam-reuse-contract/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/aem-dam-reuse-contract/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/aem-dam-reuse-contract/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/aem-dam-reuse-contract/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/ai-workflow-evaluation/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/ai-workflow-evaluation/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/ai-workflow-evaluation/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/ai-workflow-evaluation/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/ai-workflow-evaluation/stations.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/ai-workflow-evaluation/stations-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/ai-workflow-evaluation/stations-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/ai-workflow-evaluation/stations-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/api-contracts-for-frontends/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/api-contracts-for-frontends/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/api-contracts-for-frontends/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/api-contracts-for-frontends/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/auth-boundary-marketing-app/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/auth-boundary-marketing-app/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/auth-boundary-marketing-app/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/auth-boundary-marketing-app/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/cache-as-architecture/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/cache-as-architecture/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/cache-as-architecture/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/cache-as-architecture/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/cache-as-architecture/layers.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/cache-as-architecture/layers-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/cache-as-architecture/layers-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/cache-as-architecture/layers-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/component-library-sprawl/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/component-library-sprawl/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/component-library-sprawl/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/component-library-sprawl/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/content-preview-environments/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/content-preview-environments/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/content-preview-environments/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/content-preview-environments/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/cookie-consent-product/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/cookie-consent-product/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/cookie-consent-product/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/cookie-consent-product/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/dashboard-decision-first/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/dashboard-decision-first/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/dashboard-decision-first/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/dashboard-decision-first/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/dashboard-decision-first/signals.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/dashboard-decision-first/signals-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/dashboard-decision-first/signals-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/dashboard-decision-first/signals-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/design-tokens-contract/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/design-tokens-contract/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/design-tokens-contract/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/design-tokens-contract/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/dns-domain-ownership/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/dns-domain-ownership/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/dns-domain-ownership/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/dns-domain-ownership/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/documentation-as-product/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/documentation-as-product/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/documentation-as-product/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/documentation-as-product/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/edge-delivery-content-contract/coexistence-art.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/edge-delivery-content-contract/coexistence-art-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/edge-delivery-content-contract/coexistence-art-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/edge-delivery-content-contract/coexistence-art-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/edge-delivery-content-contract/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/edge-delivery-content-contract/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/edge-delivery-content-contract/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/edge-delivery-content-contract/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/error-pages-trust/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/error-pages-trust/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/error-pages-trust/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/error-pages-trust/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/feature-flags-discipline/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/feature-flags-discipline/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/feature-flags-discipline/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/feature-flags-discipline/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/frontend-observability/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/frontend-observability/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/frontend-observability/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/frontend-observability/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/i18n-url-strategy/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/i18n-url-strategy/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/i18n-url-strategy/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/i18n-url-strategy/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/image-delivery-pipeline/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/image-delivery-pipeline/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/image-delivery-pipeline/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/image-delivery-pipeline/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/lead-form-reliability/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/lead-form-reliability/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/lead-form-reliability/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/lead-form-reliability/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/lead-form-reliability/envelopes.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/lead-form-reliability/envelopes-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/lead-form-reliability/envelopes-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/lead-form-reliability/envelopes-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/logging-without-pii/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/logging-without-pii/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/logging-without-pii/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/logging-without-pii/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/marketing-site-not-spa/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/marketing-site-not-spa/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/marketing-site-not-spa/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/marketing-site-not-spa/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/marketing-site-not-spa/pages.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/marketing-site-not-spa/pages-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/marketing-site-not-spa/pages-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/marketing-site-not-spa/pages-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/monorepo-site-repos/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/monorepo-site-repos/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/monorepo-site-repos/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/monorepo-site-repos/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/performance-budget/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/performance-budget/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/performance-budget/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/performance-budget/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/performance-budget/measure.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/performance-budget/measure-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/performance-budget/measure-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/performance-budget/measure-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/post-launch-ownership/calendar.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/post-launch-ownership/calendar-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/post-launch-ownership/calendar-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/post-launch-ownership/calendar-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/post-launch-ownership/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/post-launch-ownership/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/post-launch-ownership/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/post-launch-ownership/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/rate-limits-public-apis/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/rate-limits-public-apis/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/rate-limits-public-apis/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/rate-limits-public-apis/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/redirect-migration-map/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/redirect-migration-map/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/redirect-migration-map/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/redirect-migration-map/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/staging-matches-production/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/staging-matches-production/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/staging-matches-production/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/staging-matches-production/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/technical-seo-systems/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/technical-seo-systems/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/technical-seo-systems/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/technical-seo-systems/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/technical-seo-systems/orient.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/technical-seo-systems/orient-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/technical-seo-systems/orient-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/technical-seo-systems/orient-1280.webp"
+      ]
+    ]
+  },
+  "/assets/blog/webhook-reliability/cover.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/blog/webhook-reliability/cover-480.webp"
+      ],
+      [
+        800,
+        "/assets/blog/webhook-reliability/cover-800.webp"
+      ],
+      [
+        1280,
+        "/assets/blog/webhook-reliability/cover-1280.webp"
+      ]
+    ]
+  },
+  "/assets/images/scenes/aem-authoring.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/images/scenes/aem-authoring-480.webp"
+      ],
+      [
+        800,
+        "/assets/images/scenes/aem-authoring-800.webp"
+      ],
+      [
+        1280,
+        "/assets/images/scenes/aem-authoring-1280.webp"
+      ]
+    ]
+  },
+  "/assets/images/scenes/careers-team.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/images/scenes/careers-team-480.webp"
+      ],
+      [
+        800,
+        "/assets/images/scenes/careers-team-800.webp"
+      ],
+      [
+        1280,
+        "/assets/images/scenes/careers-team-1280.webp"
+      ]
+    ]
+  },
+  "/assets/images/scenes/inspiration-aem-content-operations.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/images/scenes/inspiration-aem-content-operations-480.webp"
+      ],
+      [
+        800,
+        "/assets/images/scenes/inspiration-aem-content-operations-800.webp"
+      ],
+      [
+        1280,
+        "/assets/images/scenes/inspiration-aem-content-operations-1280.webp"
+      ]
+    ]
+  },
+  "/assets/images/scenes/inspiration-ai-workflow-console.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/images/scenes/inspiration-ai-workflow-console-480.webp"
+      ],
+      [
+        800,
+        "/assets/images/scenes/inspiration-ai-workflow-console-800.webp"
+      ],
+      [
+        1280,
+        "/assets/images/scenes/inspiration-ai-workflow-console-1280.webp"
+      ]
+    ]
+  },
+  "/assets/images/scenes/inspiration-e-commerce-platform.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/images/scenes/inspiration-e-commerce-platform-480.webp"
+      ],
+      [
+        800,
+        "/assets/images/scenes/inspiration-e-commerce-platform-800.webp"
+      ],
+      [
+        1280,
+        "/assets/images/scenes/inspiration-e-commerce-platform-1280.webp"
+      ]
+    ]
+  },
+  "/assets/images/scenes/inspiration-enterprise-website-system.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/images/scenes/inspiration-enterprise-website-system-480.webp"
+      ],
+      [
+        800,
+        "/assets/images/scenes/inspiration-enterprise-website-system-800.webp"
+      ],
+      [
+        1280,
+        "/assets/images/scenes/inspiration-enterprise-website-system-1280.webp"
+      ]
+    ]
+  },
+  "/assets/images/scenes/inspiration-healthcare-portal.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/images/scenes/inspiration-healthcare-portal-480.webp"
+      ],
+      [
+        800,
+        "/assets/images/scenes/inspiration-healthcare-portal-800.webp"
+      ],
+      [
+        1280,
+        "/assets/images/scenes/inspiration-healthcare-portal-1280.webp"
+      ]
+    ]
+  },
+  "/assets/images/scenes/inspiration-portfolio-personal-brand.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/images/scenes/inspiration-portfolio-personal-brand-480.webp"
+      ],
+      [
+        800,
+        "/assets/images/scenes/inspiration-portfolio-personal-brand-800.webp"
+      ],
+      [
+        1280,
+        "/assets/images/scenes/inspiration-portfolio-personal-brand-1280.webp"
+      ]
+    ]
+  },
+  "/assets/images/scenes/inspiration-saas-analytics-dashboard.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/images/scenes/inspiration-saas-analytics-dashboard-480.webp"
+      ],
+      [
+        800,
+        "/assets/images/scenes/inspiration-saas-analytics-dashboard-800.webp"
+      ],
+      [
+        1280,
+        "/assets/images/scenes/inspiration-saas-analytics-dashboard-1280.webp"
+      ]
+    ]
+  },
+  "/assets/images/scenes/inspiration-startup-mvp-launchpad.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/images/scenes/inspiration-startup-mvp-launchpad-480.webp"
+      ],
+      [
+        800,
+        "/assets/images/scenes/inspiration-startup-mvp-launchpad-800.webp"
+      ],
+      [
+        1280,
+        "/assets/images/scenes/inspiration-startup-mvp-launchpad-1280.webp"
+      ]
+    ]
+  },
+  "/assets/images/scenes/services-map.jpg": {
+    "width": 1280,
+    "height": 720,
+    "srcset": [
+      [
+        480,
+        "/assets/images/scenes/services-map-480.webp"
+      ],
+      [
+        800,
+        "/assets/images/scenes/services-map-800.webp"
+      ],
+      [
+        1280,
+        "/assets/images/scenes/services-map-1280.webp"
+      ]
+    ]
+  },
+  "/assets/brand/gh-mark.png": {
+    "width": 512,
+    "height": 375,
+    "srcset": [
+      [
+        160,
+        "/assets/brand/gh-mark-160.webp"
+      ],
+      [
+        320,
+        "/assets/brand/gh-mark-320.webp"
+      ],
+      [
+        480,
+        "/assets/brand/gh-mark-480.webp"
+      ],
+      [
+        512,
+        "/assets/brand/gh-mark-512.webp"
+      ]
+    ]
+  },
+  "/assets/brand/gh-logo-stacked.png": {
+    "width": 764,
+    "height": 618,
+    "srcset": [
+      [
+        160,
+        "/assets/brand/gh-logo-stacked-160.webp"
+      ],
+      [
+        320,
+        "/assets/brand/gh-logo-stacked-320.webp"
+      ],
+      [
+        480,
+        "/assets/brand/gh-logo-stacked-480.webp"
+      ],
+      [
+        764,
+        "/assets/brand/gh-logo-stacked-764.webp"
+      ]
+    ]
+  },
+  "/assets/brand/gh-logo-stacked-white.png": {
+    "width": 764,
+    "height": 618,
+    "srcset": [
+      [
+        160,
+        "/assets/brand/gh-logo-stacked-white-160.webp"
+      ],
+      [
+        320,
+        "/assets/brand/gh-logo-stacked-white-320.webp"
+      ],
+      [
+        480,
+        "/assets/brand/gh-logo-stacked-white-480.webp"
+      ],
+      [
+        764,
+        "/assets/brand/gh-logo-stacked-white-764.webp"
+      ]
+    ]
+  }
+}

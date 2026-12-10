@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Button from "../../components/Button.astro";
-import HeroVisual from "../../components/HeroVisual.astro";
 import PageHero from "../../components/PageHero.astro";
 import SectionIntro from "../../components/SectionIntro.astro";
 import { buildContactHref, digitalServices, getServicePath, processSteps } from "../../data/site";
@@ -30,6 +29,7 @@ const engagementSignals = [
     secondaryHref="/services/"
     secondaryLabel="All Services"
     visual="dashboard"
+    illustration={{ src: "/assets/images/digital-product-engineering.svg", alt: "Product system diagram connecting websites, web apps, AI workflows, and data support" }}
   />
 
   <section class="section container">
@@ -76,7 +76,7 @@ const engagementSignals = [
             <span class="step-index">{step.label}</span>
             <div>
               <h3 style="color: var(--inverse-ink);">{step.title}</h3>
-              <p style="color: oklch(88% 0.02 275);">{step.description}</p>
+              <p style="color: oklch(88% 0.02 125);">{step.description}</p>
             </div>
           </div>
         ))}
@@ -121,7 +121,16 @@ const engagementSignals = [
         <Button href={webAppContactHref}>Start a Digital Inquiry</Button>
       </div>
       <div class="span-6">
-        <HeroVisual variant="stack" label="Delivery flow" />
+<figure class="hero-illustration">
+          <img
+            src="/assets/images/delivery-process.svg"
+            alt="Delivery path from brief to ownership: clarify, architect, build and operate"
+            width="760"
+            height="520"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
       </div>
     </div>
   </section>

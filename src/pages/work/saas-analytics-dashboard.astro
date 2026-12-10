@@ -25,7 +25,7 @@ const contactHref = saasDashboard ? getWorkProjectContactHref(saasDashboard) : "
     secondaryHref="/inspirations/saas-analytics-dashboard/"
     secondaryLabel="Reference Detail"
     visual="dashboard"
-
+    illustration={{ src: "/assets/images/dashboard-concept.svg", alt: "Concept SaaS analytics interface with decision contract and workflow panels" }}
   />
 
   <section class="section-tight container">
@@ -38,7 +38,7 @@ const contactHref = saasDashboard ? getWorkProjectContactHref(saasDashboard) : "
       <div class="dashboard-grid">
         <div class="dashboard-cell">
           <span class="hud-label">Pipeline health</span>
-          <div class="bars" aria-label="Pipeline health chart">
+          <div class="bars" role="img" aria-label="Pipeline health chart">
             <span style="height: 42%; --delay: 40ms;"></span>
             <span style="height: 58%; --delay: 80ms;"></span>
             <span style="height: 64%; --delay: 120ms;"></span>
@@ -58,13 +58,13 @@ const contactHref = saasDashboard ? getWorkProjectContactHref(saasDashboard) : "
         </div>
         <div class="dashboard-cell">
           <span class="hud-label">Account segments</span>
-          <p class="subhead" style="color: oklch(88% 0.02 275); margin-top: 1rem;">
+          <p class="subhead" style="color: oklch(88% 0.02 125); margin-top: 1rem;">
             Enterprise, mid-market, and trial flows share a single scan model without hiding priority signals.
           </p>
         </div>
         <div class="dashboard-cell">
           <span class="hud-label">Next action</span>
-          <p class="subhead" style="color: oklch(88% 0.02 275); margin-top: 1rem;">
+          <p class="subhead" style="color: oklch(88% 0.02 125); margin-top: 1rem;">
             The interface favors explicit decisions: review, assign, forecast, investigate, or export.
           </p>
         </div>

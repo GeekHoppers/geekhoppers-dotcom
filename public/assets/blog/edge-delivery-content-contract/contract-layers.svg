@@ -1,24 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="t d">
   <title id="t">Content contract four layers</title>
   <desc id="d">Author, model, blocks, and delivery as stacked contract layers</desc>
-  <rect width="1200" height="640" fill="#f7f8fb"/>
+  <rect width="1200" height="640" fill="#f5f9f1"/>
 
-  <text x="48" y="48" fill="#151c27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2.5">CONTENT CONTRACT</text>
-  <text x="48" y="72" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">WRITE THIS BEFORE THE STACK DIAGRAM</text>
-  <line x1="48" y1="92" x2="1152" y2="92" stroke="#151c27" stroke-opacity="0.12"/>
+  <text x="48" y="48" fill="#1c2614" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2.5">CONTENT CONTRACT</text>
+  <text x="48" y="72" fill="#506c31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">WRITE THIS BEFORE THE STACK DIAGRAM</text>
+  <line x1="48" y1="92" x2="1152" y2="92" stroke="#1c2614" stroke-opacity="0.12"/>
 
   <!-- 01 -->
-  <rect x="48" y="120" width="1104" height="100" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
-  <rect x="48" y="120" width="10" height="100" fill="#4b41e1"/>
-  <text x="84" y="152" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">01  AUTHOR</text>
-  <text x="84" y="184" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="600">Who writes, reviews, and can publish</text>
-  <text x="84" y="208" fill="#151c27" fill-opacity="0.5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Roster · approval gates · weekly owners</text>
-  <g fill="#ffffff" stroke="#151c27" stroke-opacity="0.25" stroke-width="1.25">
+  <rect x="48" y="120" width="1104" height="100" fill="#ffffff" stroke="#1c2614" stroke-width="1.5"/>
+  <rect x="48" y="120" width="10" height="100" fill="#506c31"/>
+  <text x="84" y="152" fill="#506c31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">01  AUTHOR</text>
+  <text x="84" y="184" fill="#1c2614" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="600">Who writes, reviews, and can publish</text>
+  <text x="84" y="208" fill="#1c2614" fill-opacity="0.5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Roster · approval gates · weekly owners</text>
+  <g fill="#ffffff" stroke="#1c2614" stroke-opacity="0.25" stroke-width="1.25">
     <rect x="900" y="144" width="70" height="52"/>
     <rect x="984" y="144" width="70" height="52"/>
     <rect x="1068" y="144" width="70" height="52"/>
   </g>
-  <g fill="#151c27" fill-opacity="0.2">
+  <g fill="#1c2614" fill-opacity="0.2">
     <rect x="914" y="160" width="42" height="6"/>
     <rect x="914" y="174" width="30" height="6"/>
     <rect x="998" y="160" width="42" height="6"/>
@@ -28,31 +28,31 @@
   </g>
 
   <!-- 02 -->
-  <rect x="48" y="236" width="1104" height="100" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
-  <rect x="48" y="236" width="10" height="100" fill="#4b41e1"/>
-  <text x="84" y="268" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">02  MODEL</text>
-  <text x="84" y="300" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="600">Page families and required fields</text>
-  <text x="84" y="324" fill="#151c27" fill-opacity="0.5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Five to twelve families · not fifty wireframes</text>
-  <rect x="900" y="264" width="238" height="14" fill="#eef0f6"/>
-  <rect x="900" y="264" width="150" height="14" fill="#4b41e1" fill-opacity="0.4"/>
-  <rect x="900" y="288" width="238" height="14" fill="#eef0f6"/>
-  <rect x="900" y="288" width="100" height="14" fill="#4b41e1" fill-opacity="0.6"/>
-  <rect x="900" y="312" width="238" height="14" fill="#eef0f6"/>
-  <rect x="900" y="312" width="180" height="14" fill="#151c27" fill-opacity="0.18"/>
+  <rect x="48" y="236" width="1104" height="100" fill="#ffffff" stroke="#1c2614" stroke-width="1.5"/>
+  <rect x="48" y="236" width="10" height="100" fill="#506c31"/>
+  <text x="84" y="268" fill="#506c31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">02  MODEL</text>
+  <text x="84" y="300" fill="#1c2614" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="600">Page families and required fields</text>
+  <text x="84" y="324" fill="#1c2614" fill-opacity="0.5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Five to twelve families · not fifty wireframes</text>
+  <rect x="900" y="264" width="238" height="14" fill="#edf2e8"/>
+  <rect x="900" y="264" width="150" height="14" fill="#506c31" fill-opacity="0.4"/>
+  <rect x="900" y="288" width="238" height="14" fill="#edf2e8"/>
+  <rect x="900" y="288" width="100" height="14" fill="#506c31" fill-opacity="0.6"/>
+  <rect x="900" y="312" width="238" height="14" fill="#edf2e8"/>
+  <rect x="900" y="312" width="180" height="14" fill="#1c2614" fill-opacity="0.18"/>
 
   <!-- 03 -->
-  <rect x="48" y="352" width="1104" height="100" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
-  <rect x="48" y="352" width="10" height="100" fill="#4b41e1"/>
-  <text x="84" y="384" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">03  BLOCKS</text>
-  <text x="84" y="416" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="600">Named inventory with owners and budgets</text>
-  <text x="84" y="440" fill="#151c27" fill-opacity="0.5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Job names · allowed fields · eager / lazy class</text>
-  <g fill="#ffffff" stroke="#151c27" stroke-width="1.25">
+  <rect x="48" y="352" width="1104" height="100" fill="#ffffff" stroke="#1c2614" stroke-width="1.5"/>
+  <rect x="48" y="352" width="10" height="100" fill="#506c31"/>
+  <text x="84" y="384" fill="#506c31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">03  BLOCKS</text>
+  <text x="84" y="416" fill="#1c2614" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="600">Named inventory with owners and budgets</text>
+  <text x="84" y="440" fill="#1c2614" fill-opacity="0.5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Job names · allowed fields · eager / lazy class</text>
+  <g fill="#ffffff" stroke="#1c2614" stroke-width="1.25">
     <rect x="860" y="376" width="68" height="52"/>
     <rect x="940" y="376" width="68" height="52"/>
     <rect x="1020" y="376" width="68" height="52"/>
     <rect x="1100" y="376" width="68" height="52"/>
   </g>
-  <g fill="#4b41e1" fill-opacity="0.14">
+  <g fill="#506c31" fill-opacity="0.14">
     <rect x="868" y="384" width="52" height="16"/>
     <rect x="948" y="384" width="52" height="16"/>
     <rect x="1028" y="384" width="52" height="16"/>
@@ -60,13 +60,13 @@
   </g>
 
   <!-- 04 -->
-  <rect x="48" y="468" width="1104" height="100" fill="#151c27"/>
-  <rect x="48" y="468" width="10" height="100" fill="#4b41e1"/>
-  <text x="84" y="500" fill="#9aa3ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">04  DELIVERY</text>
-  <text x="84" y="532" fill="#f7f8fb" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="600">Publish definition of done</text>
-  <text x="84" y="556" fill="#f7f8fb" fill-opacity="0.65" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Metadata · accessibility · legal · tracking · preview sign-off</text>
-  <circle cx="1088" cy="518" r="20" fill="none" stroke="#4b41e1" stroke-width="2.5"/>
-  <circle cx="1088" cy="518" r="7" fill="#4b41e1"/>
+  <rect x="48" y="468" width="1104" height="100" fill="#1c2614"/>
+  <rect x="48" y="468" width="10" height="100" fill="#506c31"/>
+  <text x="84" y="500" fill="#8db073" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">04  DELIVERY</text>
+  <text x="84" y="532" fill="#f5f9f1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="600">Publish definition of done</text>
+  <text x="84" y="556" fill="#f5f9f1" fill-opacity="0.65" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Metadata · accessibility · legal · tracking · preview sign-off</text>
+  <circle cx="1088" cy="518" r="20" fill="none" stroke="#506c31" stroke-width="2.5"/>
+  <circle cx="1088" cy="518" r="7" fill="#506c31"/>
 
-  <text x="48" y="612" fill="#151c27" fill-opacity="0.45" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">If layer 01–03 are vague, layer 04 only ships confusion faster.</text>
+  <text x="48" y="612" fill="#1c2614" fill-opacity="0.45" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">If layer 01–03 are vague, layer 04 only ships confusion faster.</text>
 </svg>

@@ -7,14 +7,14 @@ updated: 2026-07-08
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/rate-limits-public-apis/cover.jpg
-coverAlt: Metal gate valve partially closed with indigo handle accent
+coverAlt: "Illustration of heavy traffic from many users stopped at a rate-limit gate returning 429, protecting the API server"
 ---
 
 If a URL is public, someone will script it.
 
 Login, search, lead forms, password reset, and JSON endpoints attract credential stuffing, spam, and cost amplification. Rate limiting is not hostility to users — it is **fair allocation** under abuse.
 
-![Gate valve with indigo handle](/assets/blog/rate-limits-public-apis/cover.jpg)
+![Illustration of heavy traffic from many users stopped at a rate-limit gate returning 429, protecting the API server](/assets/blog/rate-limits-public-apis/cover.jpg)
 
 *Throttle the flood. Keep the path open for people.*
 

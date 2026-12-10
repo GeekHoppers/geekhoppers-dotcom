@@ -12,3 +12,5 @@ lighthouse-reports/
 
 # Test Companion onboarding (local, per-machine)
 .test-companion/
+
+__pycache__/

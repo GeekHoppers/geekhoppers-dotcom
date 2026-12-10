@@ -4,6 +4,7 @@ import Button from "../../components/Button.astro";
 import ContentLayout from "../../components/ContentLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import SectionIntro from "../../components/SectionIntro.astro";
+import ResponsiveImage from "../../components/ResponsiveImage.astro";
 import { getBlogPath, formatBlogDate, getBlogRouteSlugs, getRelatedBlogPosts, type BlogEntry } from "../../lib/blog";
 import { getCollection, render } from "astro:content";
 
@@ -33,13 +34,23 @@ const articleJsonLd = {
   datePublished: formatBlogDate(entry.data.date),
   dateModified: formatBlogDate(entry.data.updated),
   ...(cover ? { image: new URL(cover, Astro.site).toString() } : {}),
+  mainEntityOfPage: new URL(getBlogPath(entry), Astro.site).toString(),
+  articleSection: entry.data.category,
+  inLanguage: "en",
   author: {
     "@type": "Organization",
     name: entry.data.author,
+    url: Astro.site?.toString(),
   },
   publisher: {
     "@type": "Organization",
     name: "Geek Hoppers",
+    logo: {
+      "@type": "ImageObject",
+      url: new URL("/assets/brand/gh-icon-512.png", Astro.site).toString(),
+      width: 512,
+      height: 512,
+    },
   },
 };
 ---
@@ -62,7 +73,7 @@ const articleJsonLd = {
     primaryLabel="Discuss a Build"
     secondaryHref="/blog/"
     secondaryLabel="Back to Blog"
-    visual="journal"
+    visual="none"
   />
 
   <section class="section-tight container">
@@ -103,6 +114,14 @@ const articleJsonLd = {
             data-cursor-label="Read →"
             data-blog-category={item.data.category}
           >
+            {item.data.cover && (
+              <ResponsiveImage
+                class="article-card__cover"
+                src={item.data.cover}
+                alt=""
+                sizes="(min-width: 1200px) 400px, (min-width: 720px) 45vw, 100vw"
+              />
+            )}
             <div class="article-card__top">
               <span class="article-card__category" data-category={item.data.category}>{item.data.category}</span>
               <span class="article-meta">{item.data.readTime}</span>

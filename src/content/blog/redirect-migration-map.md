@@ -7,14 +7,14 @@ updated: 2026-07-11
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/redirect-migration-map/cover.jpg
-coverAlt: Folded cream map with an indigo path between points
+coverAlt: "Illustration of old URLs being sent through a 301 redirect signpost to the matching pages on the new website"
 ---
 
 Redesigns love new paths. Users and crawlers love old ones.
 
 Without a redirect map, you donate equity to 404s. Search migration practice is consistent with common sense: map old→new, use permanent redirects when the move is permanent, update internal links, and monitor coverage after launch.
 
-![Map with indigo path](/assets/blog/redirect-migration-map/cover.jpg)
+![Illustration of old URLs being sent through a 301 redirect signpost to the matching pages on the new website](/assets/blog/redirect-migration-map/cover.jpg)
 
 *Draw the path before you move the city.*
 

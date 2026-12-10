@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
-import HeroVisual from "../components/HeroVisual.astro";
+import ResponsiveImage from "../components/ResponsiveImage.astro";
 import LaneCards from "../components/LaneCards.astro";
 import PageHero from "../components/PageHero.astro";
 import SectionIntro from "../components/SectionIntro.astro";
@@ -22,6 +22,7 @@ import { aemServices, digitalServices, getServicePath } from "../data/site";
     secondaryHref="#aem"
     secondaryLabel="AEM Services"
     visual="dashboard"
+    illustration={{ src: "/assets/images/delivery-process.svg", alt: "Delivery path from brief to ownership: Clarify, Architect, Build, Operate" }}
   />
 
   <section class="section-tight container">
@@ -68,7 +69,7 @@ import { aemServices, digitalServices, getServicePath } from "../data/site";
           <a class="capability-card card-interactive" href={getServicePath(service)} data-cursor-label="View →" style="background: transparent; border-color: rgba(255,255,255,.16);">
             <span class="article-meta">AEM capability</span>
             <h3 style="color: var(--inverse-ink);">{service.title}</h3>
-            <p style="color: oklch(88% 0.02 275);">{service.tagline}</p>
+            <p style="color: oklch(88% 0.02 125);">{service.tagline}</p>
           </a>
         ))}
       </div>
@@ -80,15 +81,19 @@ import { aemServices, digitalServices, getServicePath } from "../data/site";
       <div class="span-6" data-reveal="left">
         <SectionIntro
           label="Service map"
-          title="Every service has a detail route."
-          description="The old content has been preserved as a clearer static service matrix: capabilities, tools, process, and related paths are available without hiding behind a single services block."
+          title="Two lanes, one engineering standard."
+          description="Digital Engineering covers websites, web applications, AI workflows and data dashboards. Enterprise AEM covers Sites, Edge Delivery, Assets, Forms, Commerce and Cloud Service. Every service below has its own page with scope, tools and process."
         />
         <Button href="/services/digital-engineering/" showArrow>Digital Lane</Button>
       </div>
       <div class="span-6" data-reveal="right" style="--d: 100ms;">
-        <div class="visual-frame">
-          <HeroVisual variant="dashboard" />
-        </div>
+<figure class="hero-illustration">
+          <ResponsiveImage
+            src="/assets/images/scenes/services-map.jpg"
+            alt="Illustration of Geek Hoppers' two service lanes: digital engineering for websites, apps, AI and data, and enterprise Adobe Experience Manager"
+            sizes="(min-width: 960px) 45vw, 100vw"
+          />
+        </figure>
       </div>
     </div>
   </section>

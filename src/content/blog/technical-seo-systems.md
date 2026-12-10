@@ -7,7 +7,7 @@ updated: 2026-07-20
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/technical-seo-systems/cover.jpg
-coverAlt: Library catalog drawers with one open drawer casting an indigo path of light
+coverAlt: "Illustration of a search engine crawler reading a site map and indexing clean, canonical web pages"
 ---
 
 SEO meetings often start in the wrong room.
@@ -18,7 +18,7 @@ Search engines are machines that **discover URLs, choose a canonical, and decide
 
 We treat technical SEO as index hygiene: crawl, canonicalize, declare intent, monitor. Keyword theater comes later, if at all.
 
-![Catalog drawers with an indigo path of light](/assets/blog/technical-seo-systems/cover.jpg)
+![Illustration of a search engine crawler reading a site map and indexing clean, canonical web pages](/assets/blog/technical-seo-systems/cover.jpg)
 
 *Discovery is plumbing. Ranking arguments on broken plumbing are noise.*
 
@@ -112,7 +112,7 @@ Watch:
 
 Search Console is necessary and late. Pair it with crawl checks in CI for robots, canonical host, and sitemap validity where you can.
 
-![Compass with indigo needle on pale stone](/assets/blog/technical-seo-systems/orient.jpg)
+![Illustration of a sitemap, crawler and canonical pages feeding a growing index coverage chart](/assets/blog/technical-seo-systems/orient.jpg)
 
 *Orientation first. Distance rankings second.*
 

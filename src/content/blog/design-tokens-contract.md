@@ -7,7 +7,7 @@ updated: 2026-06-16
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/design-tokens-contract/cover.jpg
-coverAlt: Metal letterpress punches and an indigo ink block on a cream grid sheet
+coverAlt: "Illustration of brand color swatches as design tokens exported to the website, iOS and Android apps"
 ---
 
 Most "token" projects start with a bulk export.
@@ -18,7 +18,7 @@ Tokens are not a file format stunt. They are a **contract** for how visual decis
 
 The [Design Tokens Community Group](https://www.w3.org/community/design-tokens/) (a W3C Community Group) publishes a format so design tools and code generators can exchange those decisions without proprietary lock-in. That interoperability is useful. It does not replace product discipline about what is allowed to exist.
 
-![Letterpress punches and indigo ink on grid paper](/assets/blog/design-tokens-contract/cover.jpg)
+![Illustration of brand color swatches as design tokens exported to the website, iOS and Android apps](/assets/blog/design-tokens-contract/cover.jpg)
 
 *Shared primitives. Controlled ink. Not freehand on every surface.*
 

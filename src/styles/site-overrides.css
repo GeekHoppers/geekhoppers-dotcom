@@ -52,7 +52,7 @@ html:not(.motion-ready) [data-reveal-auto] {
 }
 
 .hero--dossier .hero-field-word {
-  color: oklch(51% 0.21 274 / 0.12);
+  color: oklch(51% 0.109 128 / 0.12);
   filter: blur(12px);
   opacity: 0.85;
 }
@@ -92,7 +92,7 @@ html:not(.motion-ready) [data-reveal-auto] {
 }
 
 .hero--page .subhead {
-  color: oklch(32% 0.028 255);
+  color: oklch(32% 0.02 125);
 }
 
 .marquee-band {
@@ -110,7 +110,7 @@ html:not(.motion-ready) [data-reveal-auto] {
 }
 
 .marquee-item {
-  color: oklch(90% 0.01 255 / 0.72);
+  color: oklch(90% 0.01 125 / 0.72);
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 600;
@@ -132,7 +132,7 @@ html:not(.motion-ready) [data-reveal-auto] {
 /* Quote band — static giant type, no overlapping marquee */
 .quote-band {
   overflow: hidden;
-  background: linear-gradient(135deg, oklch(51% 0.21 274), oklch(47% 0.23 290), oklch(58% 0.18 238)) !important;
+  background: linear-gradient(135deg, oklch(51% 0.109 128), oklch(47% 0.11 128), oklch(58% 0.094 128)) !important;
 }
 
 .quote-band__statement {
@@ -181,8 +181,8 @@ html:not(.motion-ready) [data-reveal-auto] {
 
 .lane-card:nth-child(1)::after {
   background:
-    radial-gradient(circle 9rem at var(--px, 50%) var(--py, 50%), oklch(58% 0.18 238 / 0.14), transparent 72%),
-    linear-gradient(105deg, transparent 38%, oklch(72% 0.18 265 / 0.12) 50%, transparent 62%);
+    radial-gradient(circle 9rem at var(--px, 50%) var(--py, 50%), oklch(58% 0.094 128 / 0.14), transparent 72%),
+    linear-gradient(105deg, transparent 38%, oklch(72% 0.094 128 / 0.12) 50%, transparent 62%);
 }
 
 .lane-card:nth-child(1):hover::after {
@@ -194,7 +194,7 @@ html:not(.motion-ready) [data-reveal-auto] {
 }
 
 .build-map-head.is-pinned {
-  background: linear-gradient(180deg, var(--signal-paper, oklch(97% 0.008 260)) 72%, transparent);
+  background: linear-gradient(180deg, var(--signal-paper, oklch(97% 0.008 125)) 72%, transparent);
   padding-bottom: 1.5rem;
 }
 
@@ -254,7 +254,7 @@ html.is-booting .brand-logo {
 .capability-card:hover,
 .card-interactive:hover,
 .lane-card:hover {
-  box-shadow: 0 0 0 1px var(--signal), 0 0 24px oklch(51% 0.21 274 / 0.08);
+  box-shadow: 0 0 0 1px var(--signal), 0 0 24px oklch(51% 0.109 128 / 0.08);
 }
 
 .hero-board__title {
@@ -271,7 +271,7 @@ html.is-booting .brand-logo {
 }
 
 .hero-board__lanes-label {
-  color: oklch(38% 0.03 255);
+  color: oklch(38% 0.02 125);
   font-family: var(--font-mono);
   font-size: 0.62rem;
   letter-spacing: 0.08em;
@@ -283,7 +283,7 @@ html.is-booting .brand-logo {
   display: inline-flex;
   align-items: stretch;
   border: 1px solid var(--signal-rule);
-  background: oklch(99% 0.006 255);
+  background: oklch(99% 0.006 125);
   border-radius: 4px;
   overflow: hidden;
 }
@@ -292,7 +292,7 @@ html.is-booting .brand-logo {
   border: 0;
   border-inline-end: 1px solid var(--signal-rule);
   background: transparent;
-  color: oklch(38% 0.03 255);
+  color: oklch(38% 0.02 125);
   font-family: var(--font-mono);
   font-size: 0.62rem;
   font-weight: 700;
@@ -308,7 +308,7 @@ html.is-booting .brand-logo {
 }
 
 .hero-lane-tab:hover {
-  background: oklch(94% 0.02 275);
+  background: oklch(94% 0.02 125);
   color: var(--signal-ink);
 }
 
@@ -325,7 +325,7 @@ html.is-booting .brand-logo {
 /* Hero routing board — one active lane at a time */
 .hero-board__surface[data-lane-active] .route-path--hot {
   opacity: 0.12;
-  stroke: oklch(51% 0.21 274 / 0.35);
+  stroke: oklch(51% 0.109 128 / 0.35);
   stroke-width: 1.4;
   stroke-dasharray: none;
   animation: none;
@@ -344,7 +344,7 @@ html.is-booting .brand-logo {
   opacity: 1;
   stroke: var(--signal);
   stroke-width: 3;
-  filter: drop-shadow(0 0 8px oklch(51% 0.21 274 / 0.45));
+  filter: drop-shadow(0 0 8px oklch(51% 0.109 128 / 0.45));
   animation: route-pulse 4.4s linear infinite;
 }
 
@@ -369,7 +369,7 @@ html.is-booting .brand-logo {
 }
 
 .route-map-label {
-  fill: oklch(34% 0.03 255);
+  fill: oklch(34% 0.02 125);
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.08em;
@@ -390,7 +390,7 @@ html.is-booting .brand-logo {
 .routing-lane-tab {
   border: 1px solid oklch(100% 0 0 / 0.18);
   background: transparent;
-  color: oklch(82% 0.02 265);
+  color: oklch(82% 0.02 125);
   font-family: var(--font-mono);
   font-size: 0.58rem;
   font-weight: 700;
@@ -434,12 +434,12 @@ html.is-booting .brand-logo {
 }
 
 .visual-dashboard.is-updating .dashboard-readout {
-  border-color: oklch(72% 0.15 250 / 0.55);
+  border-color: oklch(72% 0.078 128 / 0.55);
 }
 
 .dashboard-readout__label {
   display: block;
-  color: oklch(72% 0.03 265);
+  color: oklch(72% 0.02 125);
   font-family: var(--font-mono);
   font-size: 0.58rem;
   letter-spacing: 0.08em;
@@ -456,7 +456,7 @@ html.is-booting .brand-logo {
 .dashboard-readout__values strong {
   font-size: 1.35rem;
   line-height: 1;
-  color: oklch(96% 0.01 265);
+  color: oklch(96% 0.01 125);
 }
 
 .dashboard-readout__delta {
@@ -467,7 +467,7 @@ html.is-booting .brand-logo {
 
 .dashboard-readout__delta.is-up { color: oklch(72% 0.17 155); }
 .dashboard-readout__delta.is-down { color: oklch(68% 0.18 25); }
-.dashboard-readout__delta.is-flat { color: oklch(72% 0.03 265); }
+.dashboard-readout__delta.is-flat { color: oklch(72% 0.02 125); }
 
 .dashboard-sparkline {
   width: 7.5rem;
@@ -477,7 +477,7 @@ html.is-booting .brand-logo {
 
 .dashboard-sparkline path {
   fill: none;
-  stroke: oklch(72% 0.15 250);
+  stroke: oklch(72% 0.078 128);
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -485,7 +485,7 @@ html.is-booting .brand-logo {
 }
 
 .dashboard-sparkline__dot {
-  fill: oklch(88% 0.12 250);
+  fill: oklch(88% 0.062 128);
   transition: cy 360ms var(--ease-out);
 }
 
@@ -495,13 +495,13 @@ html.is-booting .brand-logo {
 
 .visual-dashboard .mini-chart__bar:not(.is-active) i {
   opacity: 0.72;
-  background: oklch(58% 0.18 238 / 0.55);
+  background: oklch(58% 0.094 128 / 0.55);
   transition: opacity 200ms var(--ease-out), background-color 200ms var(--ease-out);
 }
 
 .visual-dashboard .mini-chart__bar.is-active i {
   opacity: 1;
-  background: linear-gradient(180deg, oklch(72% 0.15 250), oklch(51% 0.21 274));
+  background: linear-gradient(180deg, oklch(72% 0.078 128), oklch(51% 0.109 128));
 }
 
 .visual-frame--dark .visual-dashboard .mini-chart,
@@ -525,7 +525,7 @@ html.is-booting .brand-logo {
   align-items: center;
   gap: 0.45rem;
   background: var(--inverse);
-  color: oklch(82% 0.02 265);
+  color: oklch(82% 0.02 125);
   padding: 0.65rem 0.7rem;
   transition: background-color 240ms var(--ease-out), transform 240ms var(--ease-out), opacity 240ms var(--ease-out);
 }
@@ -549,7 +549,7 @@ html.is-booting .brand-logo {
 }
 
 .mini-grid__cell[data-status="watch"] .mini-grid__status {
-  background: oklch(72% 0.17 55);
+  background: oklch(72% 0.105 130);
 }
 
 .mini-grid__cell[data-status="alert"] .mini-grid__status {
@@ -566,7 +566,7 @@ html.is-booting .brand-logo {
 .mini-grid__value {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  color: oklch(94% 0.01 265);
+  color: oklch(94% 0.01 125);
 }
 
 .hero-board .scanline {
@@ -574,7 +574,7 @@ html.is-booting .brand-logo {
 }
 
 .scanline {
-  background: linear-gradient(180deg, transparent, oklch(72% 0.17 55 / 0.28), transparent) !important;
+  background: linear-gradient(180deg, transparent, oklch(72% 0.105 130 / 0.28), transparent) !important;
 }
 
 ::view-transition-old(root) {
@@ -816,7 +816,7 @@ html.is-booting .brand-logo {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 40% 80% at var(--footer-glow-x) 50%, oklch(51% 0.21 274 / 0.08), transparent 70%);
+  background: radial-gradient(ellipse 40% 80% at var(--footer-glow-x) 50%, oklch(51% 0.109 128 / 0.08), transparent 70%);
   pointer-events: none;
   z-index: 0;
 }
@@ -859,7 +859,7 @@ html.is-booting .brand-logo {
 
 .signal-diagram .node-hot { animation: node-breathe 3s ease-in-out infinite; }
 .signal-diagram .active--glow {
-  filter: drop-shadow(0 0 6px oklch(72% 0.17 55 / 0.55));
+  filter: drop-shadow(0 0 6px oklch(72% 0.105 130 / 0.55));
   stroke: var(--amber);
 }
 
@@ -887,7 +887,7 @@ html.is-booting .brand-logo {
 .field.is-focused select,
 .field.is-focused textarea {
   transform: translateY(-3px);
-  box-shadow: 0 0 0 3px oklch(51% 0.21 274 / 0.14), 0 8px 24px oklch(51% 0.21 274 / 0.08);
+  box-shadow: 0 0 0 3px oklch(51% 0.109 128 / 0.14), 0 8px 24px oklch(51% 0.109 128 / 0.08);
 }
 
 .terminal-boot {
@@ -912,7 +912,7 @@ html.is-booting .brand-logo {
   font-size: clamp(0.75rem, 1.5vw, 0.9rem);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: oklch(82% 0.15 270);
+  color: oklch(82% 0.078 128);
 }
 
 .terminal-boot__line--ready { color: var(--amber); }
@@ -925,9 +925,9 @@ html.is-booting .footer {
 
 .split-band::before {
   background:
-    radial-gradient(ellipse 55% 60% at 20% 30%, oklch(47% 0.23 290 / 0.18), transparent 60%),
-    radial-gradient(ellipse 45% 50% at 80% 70%, oklch(58% 0.18 238 / 0.14), transparent 55%),
-    linear-gradient(180deg, oklch(54% 0.18 275 / 0.11), transparent 42%) !important;
+    radial-gradient(ellipse 55% 60% at 20% 30%, oklch(47% 0.11 128 / 0.18), transparent 60%),
+    radial-gradient(ellipse 45% 50% at 80% 70%, oklch(58% 0.094 128 / 0.14), transparent 55%),
+    linear-gradient(180deg, oklch(54% 0.094 128 / 0.11), transparent 42%) !important;
 }
 
 .hero-particles {
@@ -962,11 +962,11 @@ html.is-booting .footer {
 }
 
 .mini-chart__bar:hover i {
-  background: oklch(58% 0.18 238);
+  background: oklch(58% 0.094 128);
 }
 
 .mini-chart__bar.is-active i {
-  background: oklch(72% 0.15 250);
+  background: oklch(72% 0.078 128);
 }
 
 @media (max-width: 900px) {
@@ -1012,11 +1012,11 @@ html.static-page .marquee-track {
 /* Card type differentiation — service vs article vs career */
 .capability-card:not(.capability-card--ghost) {
   border-inline-start: 3px solid var(--accent);
-  background: linear-gradient(135deg, oklch(48% 0.2 275 / 0.04), var(--surface-raised) 45%);
+  background: linear-gradient(135deg, oklch(48% 0.104 128 / 0.04), var(--surface-raised) 45%);
 }
 
 .article-card {
-  border-block-start: 2px solid var(--accent-soft, oklch(48% 0.2 275 / 0.35));
+  border-block-start: 2px solid var(--accent-soft, oklch(48% 0.104 128 / 0.35));
 }
 
 .article-card .article-meta {
@@ -1028,7 +1028,7 @@ html.static-page .marquee-track {
 .career-lane-card {
   background: var(--surface-low);
   border-style: dashed;
-  border-color: oklch(48% 0.2 275 / 0.28);
+  border-color: oklch(48% 0.104 128 / 0.28);
 }
 
 .career-lane-card .lane-skills {
@@ -1051,15 +1051,15 @@ html.static-page .marquee-track {
 
 .article-card__category[data-category="Web Development"],
 .article-card__category[data-category="Architecture"] {
-  background: oklch(94% 0.04 238);
-  color: oklch(42% 0.14 238);
+  background: oklch(94% 0.02 125);
+  color: oklch(42% 0.073 128);
 }
 
 .article-card__category[data-category="AI"],
 .article-card__category[data-category="AI & ML"],
 .article-card__category[data-category="Artificial Intelligence"] {
-  background: oklch(94% 0.05 290);
-  color: oklch(42% 0.18 290);
+  background: oklch(94% 0.02 125);
+  color: oklch(42% 0.094 128);
 }
 
 .article-card__category[data-category="Security"],
@@ -1076,8 +1076,8 @@ html.static-page .marquee-track {
 
 .article-card__category[data-category="Business"],
 .article-card__category[data-category="E-Commerce"] {
-  background: oklch(94% 0.04 210);
-  color: oklch(40% 0.12 210);
+  background: oklch(94% 0.02 125);
+  color: oklch(40% 0.062 128);
 }
 
 /* Contact inquiry form mockup */
@@ -1227,15 +1227,15 @@ html.static-page .marquee-track {
 }
 
 .about-value-card:hover {
-  border-color: oklch(48% 0.2 275 / 0.45);
-  box-shadow: 0 0 0 1px oklch(48% 0.2 275 / 0.12);
+  border-color: oklch(48% 0.104 128 / 0.45);
+  box-shadow: 0 0 0 1px oklch(48% 0.104 128 / 0.12);
 }
 
 /* Page hero visual — match homepage routing board */
 .hero--page .visual-frame--page {
   border: 1px solid var(--signal-rule);
-  background: linear-gradient(180deg, oklch(100% 0 0 / 0.92), oklch(97% 0.018 258 / 0.95));
-  box-shadow: 0 8px 0 oklch(18% 0.025 258 / 0.06);
+  background: linear-gradient(180deg, oklch(100% 0 0 / 0.92), oklch(97% 0.018 125 / 0.95));
+  box-shadow: 0 8px 0 oklch(18% 0.02 125 / 0.06);
 }
 
 .hero--page .visual-frame--page .visual-panel::after {
@@ -1253,20 +1253,20 @@ html.static-page .marquee-track {
 
 /* Hero lane selector — high-contrast active state */
 .hero-board__lane-group .hero-lane-tab.is-active {
-  background: oklch(13% 0.025 258);
+  background: oklch(13% 0.02 125);
   color: oklch(100% 0 0);
-  box-shadow: inset 0 -2px 0 oklch(72% 0.17 55);
+  box-shadow: inset 0 -2px 0 oklch(72% 0.105 130);
 }
 
 .hero-board__lane-group .hero-lane-tab.is-active:hover {
-  background: oklch(18% 0.025 258);
+  background: oklch(18% 0.02 125);
   color: oklch(100% 0 0);
 }
 
 /* Hero routing diagram — one lane clearly lit */
 .hero-board__surface[data-lane-active] .route-path--hot {
   opacity: 0.1 !important;
-  stroke: oklch(51% 0.21 274 / 0.3) !important;
+  stroke: oklch(51% 0.109 128 / 0.3) !important;
   stroke-width: 1.5 !important;
   filter: none !important;
   animation: none !important;
@@ -1279,25 +1279,25 @@ html.static-page .marquee-track {
 .hero-board__surface[data-lane-active="digital"] .route-path--one,
 .hero-board__surface[data-hover-lane="digital"] .route-path--one {
   opacity: 1 !important;
-  stroke: oklch(72% 0.17 55) !important;
+  stroke: oklch(72% 0.105 130) !important;
   stroke-width: 3.5 !important;
-  filter: drop-shadow(0 0 6px oklch(72% 0.17 55 / 0.55)) !important;
+  filter: drop-shadow(0 0 6px oklch(72% 0.105 130 / 0.55)) !important;
 }
 
 .hero-board__surface[data-lane-active="aem"] .route-path--two,
 .hero-board__surface[data-hover-lane="aem"] .route-path--two {
   opacity: 1 !important;
-  stroke: oklch(58% 0.18 238) !important;
+  stroke: oklch(58% 0.094 128) !important;
   stroke-width: 3.5 !important;
-  filter: drop-shadow(0 0 6px oklch(58% 0.18 238 / 0.55)) !important;
+  filter: drop-shadow(0 0 6px oklch(58% 0.094 128 / 0.55)) !important;
 }
 
 .hero-board__surface[data-lane-active="operate"] .route-path--three,
 .hero-board__surface[data-hover-lane="operate"] .route-path--three {
   opacity: 1 !important;
-  stroke: oklch(47% 0.23 290) !important;
+  stroke: oklch(47% 0.11 128) !important;
   stroke-width: 3.5 !important;
-  filter: drop-shadow(0 0 6px oklch(47% 0.23 290 / 0.55)) !important;
+  filter: drop-shadow(0 0 6px oklch(47% 0.11 128 / 0.55)) !important;
 }
 
 .hero-board__surface[data-lane-active] .route-map-label,
@@ -1315,13 +1315,13 @@ html.static-page .marquee-track {
 }
 
 .hero-board__surface[data-lane-active] .route-map-label {
-  fill: oklch(28% 0.03 255);
+  fill: oklch(28% 0.02 125);
   font-weight: 700;
 }
 
-.hero-board__surface[data-lane-active="digital"] [data-lane-label="digital"] { fill: oklch(55% 0.14 55); }
-.hero-board__surface[data-lane-active="aem"] [data-lane-label="aem"] { fill: oklch(42% 0.14 238); }
-.hero-board__surface[data-lane-active="operate"] [data-lane-label="operate"] { fill: oklch(40% 0.18 290); }
+.hero-board__surface[data-lane-active="digital"] [data-lane-label="digital"] { fill: oklch(55% 0.091 130); }
+.hero-board__surface[data-lane-active="aem"] [data-lane-label="aem"] { fill: oklch(42% 0.073 128); }
+.hero-board__surface[data-lane-active="operate"] [data-lane-label="operate"] { fill: oklch(40% 0.094 128); }
 
 /* Page hero routing tabs — light panel, dark readable text */
 .hero--page .routing-lane-tabs,
@@ -1334,8 +1334,8 @@ html.static-page .marquee-track {
 .hero--page .routing-lane-tab,
 .visual-frame--page .routing-lane-tab {
   border: 1px solid var(--signal-rule);
-  background: oklch(99% 0.006 255);
-  color: oklch(32% 0.03 255);
+  background: oklch(99% 0.006 125);
+  color: oklch(32% 0.02 125);
   font-family: var(--font-mono);
   font-size: 0.6rem;
   font-weight: 700;
@@ -1349,8 +1349,8 @@ html.static-page .marquee-track {
 .hero--page .routing-lane-tab:hover,
 .visual-frame--page .routing-lane-tab.is-active,
 .visual-frame--page .routing-lane-tab:hover {
-  border-color: oklch(13% 0.025 258);
-  background: oklch(13% 0.025 258);
+  border-color: oklch(13% 0.02 125);
+  background: oklch(13% 0.02 125);
   color: oklch(100% 0 0);
 }
 
@@ -1358,7 +1358,7 @@ html.static-page .marquee-track {
 .hero--page .visual-routing[data-lane-active] .trace.live,
 .visual-frame--page .visual-routing[data-lane-active] .trace.live {
   opacity: 0.12;
-  stroke: oklch(51% 0.21 274 / 0.35);
+  stroke: oklch(51% 0.109 128 / 0.35);
 }
 
 .hero--page .visual-routing[data-lane-active="digital"] .trace.live[data-lane="digital"],
@@ -1373,17 +1373,17 @@ html.static-page .marquee-track {
 
 .hero--page .visual-routing[data-lane-active="digital"] .trace.live[data-lane="digital"],
 .visual-frame--page .visual-routing[data-lane-active="digital"] .trace.live[data-lane="digital"] {
-  stroke: oklch(72% 0.17 55);
+  stroke: oklch(72% 0.105 130);
 }
 
 .hero--page .visual-routing[data-lane-active="aem"] .trace.live[data-lane="aem"],
 .visual-frame--page .visual-routing[data-lane-active="aem"] .trace.live[data-lane="aem"] {
-  stroke: oklch(58% 0.18 238);
+  stroke: oklch(58% 0.094 128);
 }
 
 .hero--page .visual-routing[data-lane-active="core"] .trace.live[data-lane="core"],
 .visual-frame--page .visual-routing[data-lane-active="core"] .trace.live[data-lane="core"] {
-  stroke: oklch(47% 0.23 290);
+  stroke: oklch(47% 0.11 128);
 }
 
 .hero--page .visual-routing[data-lane-active] .route-label,
@@ -1420,7 +1420,7 @@ html.static-page .marquee-track {
 .split-band .route-map--on-dark div {
   border: 1px solid oklch(100% 0 0 / 0.2);
   background: oklch(100% 0 0 / 0.05);
-  color: oklch(94% 0.01 265);
+  color: oklch(94% 0.01 125);
   font-family: var(--font-mono);
   font-size: 0.64rem;
   letter-spacing: 0.04em;
@@ -1430,7 +1430,7 @@ html.static-page .marquee-track {
 }
 
 .split-band .route-map--on-dark div:hover {
-  border-color: oklch(72% 0.15 250 / 0.65);
+  border-color: oklch(72% 0.078 128 / 0.65);
   background: oklch(100% 0 0 / 0.12);
   color: oklch(100% 0 0);
 }

@@ -1,32 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="t d">
   <title id="t">Cache layers and invalidation</title>
   <desc id="d">Browser, CDN, application, and origin caches with different rules</desc>
-  <rect width="1200" height="620" fill="#f7f8fb"/>
+  <rect width="1200" height="620" fill="#f5f9f1"/>
 
-  <text x="48" y="48" fill="#151c27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2.5">CACHE LAYERS</text>
-  <text x="48" y="72" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">EACH LAYER NEEDS A RULE AND A KILL SWITCH</text>
-  <line x1="48" y1="92" x2="1152" y2="92" stroke="#151c27" stroke-opacity="0.12"/>
+  <text x="48" y="48" fill="#1c2614" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2.5">CACHE LAYERS</text>
+  <text x="48" y="72" fill="#506c31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">EACH LAYER NEEDS A RULE AND A KILL SWITCH</text>
+  <line x1="48" y1="92" x2="1152" y2="92" stroke="#1c2614" stroke-opacity="0.12"/>
 
   <!-- Layers stacked -->
-  <rect x="48" y="130" width="1104" height="88" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
-  <rect x="48" y="130" width="12" height="88" fill="#4b41e1"/>
-  <text x="84" y="164" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">01  BROWSER</text>
-  <text x="84" y="194" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Immutable assets · hashed filenames · long Cache-Control</text>
+  <rect x="48" y="130" width="1104" height="88" fill="#ffffff" stroke="#1c2614" stroke-width="1.5"/>
+  <rect x="48" y="130" width="12" height="88" fill="#506c31"/>
+  <text x="84" y="164" fill="#506c31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">01  BROWSER</text>
+  <text x="84" y="194" fill="#1c2614" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Immutable assets · hashed filenames · long Cache-Control</text>
 
-  <rect x="48" y="234" width="1104" height="88" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
-  <rect x="48" y="234" width="12" height="88" fill="#4b41e1"/>
-  <text x="84" y="268" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">02  CDN / EDGE</text>
-  <text x="84" y="298" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Public HTML/API · TTL + purge on publish · vary carefully</text>
+  <rect x="48" y="234" width="1104" height="88" fill="#ffffff" stroke="#1c2614" stroke-width="1.5"/>
+  <rect x="48" y="234" width="12" height="88" fill="#506c31"/>
+  <text x="84" y="268" fill="#506c31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">02  CDN / EDGE</text>
+  <text x="84" y="298" fill="#1c2614" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Public HTML/API · TTL + purge on publish · vary carefully</text>
 
-  <rect x="48" y="338" width="1104" height="88" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
-  <rect x="48" y="338" width="12" height="88" fill="#151c27"/>
-  <text x="84" y="372" fill="#151c27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">03  APPLICATION</text>
-  <text x="84" y="402" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Computed fragments · explicit keys · event or TTL invalidation</text>
+  <rect x="48" y="338" width="1104" height="88" fill="#ffffff" stroke="#1c2614" stroke-width="1.5"/>
+  <rect x="48" y="338" width="12" height="88" fill="#1c2614"/>
+  <text x="84" y="372" fill="#1c2614" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">03  APPLICATION</text>
+  <text x="84" y="402" fill="#1c2614" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Computed fragments · explicit keys · event or TTL invalidation</text>
 
-  <rect x="48" y="442" width="1104" height="88" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
-  <rect x="48" y="442" width="12" height="88" fill="#151c27"/>
-  <text x="84" y="476" fill="#151c27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">04  ORIGIN / DB</text>
-  <text x="84" y="506" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Source of truth · never assume edge equals origin</text>
+  <rect x="48" y="442" width="1104" height="88" fill="#ffffff" stroke="#1c2614" stroke-width="1.5"/>
+  <rect x="48" y="442" width="12" height="88" fill="#1c2614"/>
+  <text x="84" y="476" fill="#1c2614" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">04  ORIGIN / DB</text>
+  <text x="84" y="506" fill="#1c2614" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Source of truth · never assume edge equals origin</text>
 
-  <text x="48" y="580" fill="#151c27" fill-opacity="0.5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Personalized HTML at the CDN without a cache key model is how you leak one user to another.</text>
+  <text x="48" y="580" fill="#1c2614" fill-opacity="0.5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Personalized HTML at the CDN without a cache key model is how you leak one user to another.</text>
 </svg>

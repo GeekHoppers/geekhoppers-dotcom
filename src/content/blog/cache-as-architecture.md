@@ -7,7 +7,7 @@ updated: 2026-07-21
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/cache-as-architecture/cover.jpg
-coverAlt: A paper plane and its delayed indigo-tinted reflection in glass on a cool white table
+coverAlt: "Illustration of a request travelling from a browser to a CDN edge cache that serves a hit, with the origin server and database behind it"
 ---
 
 “Turn on caching” is not a plan.
@@ -16,7 +16,7 @@ It is how teams ship a homepage that stays wrong for forty minutes after a price
 
 Cache is an architecture choice: **what may be stale, for how long, for whom, and how it dies when the source of truth moves.** Speed is the side effect. Correctness is the product.
 
-![Paper plane with a lagging indigo reflection in glass](/assets/blog/cache-as-architecture/cover.jpg)
+![Illustration of a request travelling from a browser to a CDN edge cache that serves a hit, with the origin server and database behind it](/assets/blog/cache-as-architecture/cover.jpg)
 
 *Faster copies are still copies. Know which reflection you are serving.*
 
@@ -114,7 +114,7 @@ Write the window down. Make legal and commerce sign it when relevant.
 - Error pages that would sticky a 500 to the edge for a full TTL (cache 5xx carefully or not at all)
 - Admin and preview routes (and keep them off the public CDN host when you can)
 
-![Nested translucent frames like layered copies](/assets/blog/cache-as-architecture/layers.jpg)
+![Illustration of a CMS publish purging the CDN edge cache by tag, then the CDN refilling from the origin server](/assets/blog/cache-as-architecture/layers.jpg)
 
 *Every layer is another copy. Depth without a purge plan is archaeology.*
 

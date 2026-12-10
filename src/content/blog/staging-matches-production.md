@@ -7,7 +7,7 @@ updated: 2026-06-20
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/staging-matches-production/cover.jpg
-coverAlt: Two nearly identical white doorways with a slight misalignment and an indigo divider
+coverAlt: "Illustration of a staging server and a production server running the same build artifact so they behave identically"
 ---
 
 "Works on staging" is not a compliment when staging is a toy.
@@ -16,7 +16,7 @@ Toy staging has no CDN, no real image pipeline, admin-only sample data, every fe
 
 Staging should be a **smaller production**, not a parallel fantasy.
 
-![Two similar doorways slightly misaligned](/assets/blog/staging-matches-production/cover.jpg)
+![Illustration of a staging server and a production server running the same build artifact so they behave identically](/assets/blog/staging-matches-production/cover.jpg)
 
 *If the doors differ too much, walking through the first teaches nothing about the second.*
 

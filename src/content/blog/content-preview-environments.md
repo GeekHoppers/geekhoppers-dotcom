@@ -7,14 +7,14 @@ updated: 2026-07-06
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/content-preview-environments/cover.jpg
-coverAlt: Frosted glass cube previewing a blurred cream page inside, indigo edge
+coverAlt: "Illustration of a content change creating a pull request, deploying a preview website, and a reviewer approving it"
 ---
 
 "Looks good in the CMS form" is not review.
 
 Authors and stakeholders need a URL that renders the page **as production would** — with the right templates, partials, and personalization rules either applied or clearly labeled. AEM, headless CMSs, and static preview deploys solve this differently; the product requirement is the same.
 
-![Frosted preview cube with indigo edge](/assets/blog/content-preview-environments/cover.jpg)
+![Illustration of a content change creating a pull request, deploying a preview website, and a reviewer approving it](/assets/blog/content-preview-environments/cover.jpg)
 
 *Show the page before it is the page of record.*
 

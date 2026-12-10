@@ -1,77 +1,77 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" aria-labelledby="t d">
   <title id="t">AI workflow with evaluation gate</title>
   <desc id="d">Intake, retrieval, model step, grade gate, then publish or human review</desc>
-  <rect width="1200" height="580" fill="#f7f8fb"/>
+  <rect width="1200" height="580" fill="#f5f9f1"/>
 
-  <text x="48" y="48" fill="#151c27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2.5">AI WORKFLOW</text>
-  <text x="48" y="72" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">GRADE GATE BEFORE PUBLISH</text>
-  <line x1="48" y1="92" x2="1152" y2="92" stroke="#151c27" stroke-opacity="0.12"/>
+  <text x="48" y="48" fill="#1c2614" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2.5">AI WORKFLOW</text>
+  <text x="48" y="72" fill="#506c31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">GRADE GATE BEFORE PUBLISH</text>
+  <line x1="48" y1="92" x2="1152" y2="92" stroke="#1c2614" stroke-opacity="0.12"/>
 
   <!-- Steps -->
   <g>
     <!-- 01 -->
-    <rect x="48" y="140" width="180" height="160" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
-    <rect x="48" y="140" width="180" height="36" fill="#e8ebf1"/>
-    <text x="64" y="163" fill="#151c27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">01  INTAKE</text>
-    <text x="64" y="210" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">Source event</text>
-    <text x="64" y="236" fill="#151c27" fill-opacity="0.55" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Ticket, email,</text>
-    <text x="64" y="256" fill="#151c27" fill-opacity="0.55" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">form, or file</text>
+    <rect x="48" y="140" width="180" height="160" fill="#ffffff" stroke="#1c2614" stroke-width="1.5"/>
+    <rect x="48" y="140" width="180" height="36" fill="#e2e8dc"/>
+    <text x="64" y="163" fill="#1c2614" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">01  INTAKE</text>
+    <text x="64" y="210" fill="#1c2614" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">Source event</text>
+    <text x="64" y="236" fill="#1c2614" fill-opacity="0.55" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Ticket, email,</text>
+    <text x="64" y="256" fill="#1c2614" fill-opacity="0.55" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">form, or file</text>
 
     <!-- arrow -->
-    <path d="M238 220 H268" stroke="#4b41e1" stroke-width="2" fill="none"/>
-    <polygon points="268,214 280,220 268,226" fill="#4b41e1"/>
+    <path d="M238 220 H268" stroke="#506c31" stroke-width="2" fill="none"/>
+    <polygon points="268,214 280,220 268,226" fill="#506c31"/>
 
     <!-- 02 -->
-    <rect x="290" y="140" width="180" height="160" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
-    <rect x="290" y="140" width="180" height="36" fill="#e8ebf1"/>
-    <text x="306" y="163" fill="#151c27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">02  CONTEXT</text>
-    <text x="306" y="210" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">Retrieve / tools</text>
-    <text x="306" y="236" fill="#151c27" fill-opacity="0.55" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Docs, CRM, policy,</text>
-    <text x="306" y="256" fill="#151c27" fill-opacity="0.55" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">or none if pure text</text>
+    <rect x="290" y="140" width="180" height="160" fill="#ffffff" stroke="#1c2614" stroke-width="1.5"/>
+    <rect x="290" y="140" width="180" height="36" fill="#e2e8dc"/>
+    <text x="306" y="163" fill="#1c2614" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">02  CONTEXT</text>
+    <text x="306" y="210" fill="#1c2614" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">Retrieve / tools</text>
+    <text x="306" y="236" fill="#1c2614" fill-opacity="0.55" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Docs, CRM, policy,</text>
+    <text x="306" y="256" fill="#1c2614" fill-opacity="0.55" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">or none if pure text</text>
 
-    <path d="M480 220 H510" stroke="#4b41e1" stroke-width="2" fill="none"/>
-    <polygon points="510,214 522,220 510,226" fill="#4b41e1"/>
+    <path d="M480 220 H510" stroke="#506c31" stroke-width="2" fill="none"/>
+    <polygon points="510,214 522,220 510,226" fill="#506c31"/>
 
     <!-- 03 -->
-    <rect x="532" y="140" width="180" height="160" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
-    <rect x="532" y="140" width="180" height="36" fill="#e8ebf1"/>
-    <text x="548" y="163" fill="#151c27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">03  MODEL</text>
-    <text x="548" y="210" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">Generate</text>
-    <text x="548" y="236" fill="#151c27" fill-opacity="0.55" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Draft, classify,</text>
-    <text x="548" y="256" fill="#151c27" fill-opacity="0.55" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">extract, or plan</text>
+    <rect x="532" y="140" width="180" height="160" fill="#ffffff" stroke="#1c2614" stroke-width="1.5"/>
+    <rect x="532" y="140" width="180" height="36" fill="#e2e8dc"/>
+    <text x="548" y="163" fill="#1c2614" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">03  MODEL</text>
+    <text x="548" y="210" fill="#1c2614" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">Generate</text>
+    <text x="548" y="236" fill="#1c2614" fill-opacity="0.55" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Draft, classify,</text>
+    <text x="548" y="256" fill="#1c2614" fill-opacity="0.55" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">extract, or plan</text>
 
-    <path d="M722 220 H752" stroke="#4b41e1" stroke-width="2" fill="none"/>
-    <polygon points="752,214 764,220 752,226" fill="#4b41e1"/>
+    <path d="M722 220 H752" stroke="#506c31" stroke-width="2" fill="none"/>
+    <polygon points="752,214 764,220 752,226" fill="#506c31"/>
 
     <!-- 04 grade gate -->
-    <rect x="774" y="140" width="180" height="160" fill="#ffffff" stroke="#4b41e1" stroke-width="2"/>
-    <rect x="774" y="140" width="180" height="36" fill="#4b41e1"/>
-    <text x="790" y="163" fill="#f7f8fb" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">04  GRADE</text>
-    <text x="790" y="210" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">Pass / fail rules</text>
-    <text x="790" y="236" fill="#151c27" fill-opacity="0.55" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Checks, scores,</text>
-    <text x="790" y="256" fill="#151c27" fill-opacity="0.55" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">policy, schema</text>
+    <rect x="774" y="140" width="180" height="160" fill="#ffffff" stroke="#506c31" stroke-width="2"/>
+    <rect x="774" y="140" width="180" height="36" fill="#506c31"/>
+    <text x="790" y="163" fill="#f5f9f1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">04  GRADE</text>
+    <text x="790" y="210" fill="#1c2614" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">Pass / fail rules</text>
+    <text x="790" y="236" fill="#1c2614" fill-opacity="0.55" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Checks, scores,</text>
+    <text x="790" y="256" fill="#1c2614" fill-opacity="0.55" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">policy, schema</text>
 
-    <path d="M964 190 H994" stroke="#4b41e1" stroke-width="2" fill="none"/>
-    <path d="M964 250 H994" stroke="#151c27" stroke-width="2" fill="none"/>
-    <polygon points="994,184 1006,190 994,196" fill="#4b41e1"/>
-    <polygon points="994,244 1006,250 994,256" fill="#151c27"/>
+    <path d="M964 190 H994" stroke="#506c31" stroke-width="2" fill="none"/>
+    <path d="M964 250 H994" stroke="#1c2614" stroke-width="2" fill="none"/>
+    <polygon points="994,184 1006,190 994,196" fill="#506c31"/>
+    <polygon points="994,244 1006,250 994,256" fill="#1c2614"/>
 
     <!-- 05a publish -->
-    <rect x="1016" y="148" width="136" height="70" fill="#151c27"/>
-    <text x="1032" y="178" fill="#9aa3ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1">PASS</text>
-    <text x="1032" y="200" fill="#f7f8fb" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">Ship / act</text>
+    <rect x="1016" y="148" width="136" height="70" fill="#1c2614"/>
+    <text x="1032" y="178" fill="#8db073" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1">PASS</text>
+    <text x="1032" y="200" fill="#f5f9f1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">Ship / act</text>
 
     <!-- 05b review -->
-    <rect x="1016" y="236" width="136" height="70" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
-    <text x="1032" y="266" fill="#151c27" fill-opacity="0.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1">FAIL</text>
-    <text x="1032" y="288" fill="#151c27" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">Human queue</text>
+    <rect x="1016" y="236" width="136" height="70" fill="#ffffff" stroke="#1c2614" stroke-width="1.5"/>
+    <text x="1032" y="266" fill="#1c2614" fill-opacity="0.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1">FAIL</text>
+    <text x="1032" y="288" fill="#1c2614" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">Human queue</text>
   </g>
 
   <!-- Metrics strip -->
-  <rect x="48" y="340" width="1104" height="160" fill="#ffffff" stroke="#151c27" stroke-width="1.5"/>
-  <rect x="48" y="340" width="10" height="160" fill="#4b41e1"/>
-  <text x="84" y="372" fill="#4b41e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5">MEASURE ON EVERY RUN</text>
-  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#151c27">
+  <rect x="48" y="340" width="1104" height="160" fill="#ffffff" stroke="#1c2614" stroke-width="1.5"/>
+  <rect x="48" y="340" width="10" height="160" fill="#506c31"/>
+  <text x="84" y="372" fill="#506c31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5">MEASURE ON EVERY RUN</text>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#1c2614">
     <text x="84" y="410" font-weight="600">Task success</text>
     <text x="84" y="434" fill-opacity="0.55" font-size="13">Did it meet the grade definition?</text>
     <text x="340" y="410" font-weight="600">Retrieval quality</text>
@@ -81,5 +81,5 @@
     <text x="900" y="410" font-weight="600">Cost / latency</text>
     <text x="900" y="434" fill-opacity="0.55" font-size="13">Per successful outcome</text>
   </g>
-  <text x="84" y="478" fill="#151c27" fill-opacity="0.45" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Demos optimize for cleverness. Production optimizes for graded outcomes and a known fail path.</text>
+  <text x="84" y="478" fill="#1c2614" fill-opacity="0.45" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Demos optimize for cleverness. Production optimizes for graded outcomes and a known fail path.</text>
 </svg>

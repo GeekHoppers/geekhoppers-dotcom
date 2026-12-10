@@ -7,14 +7,14 @@ updated: 2026-07-10
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/auth-boundary-marketing-app/cover.jpg
-coverAlt: Glass wall dividing bright lobby from darker interior with indigo threshold
+coverAlt: "Illustration of a public marketing website separated by a security shield from the logged-in application server and its session cookie"
 ---
 
 One SPA to rule the homepage and the dashboard feels efficient until XSS on a blog comment form sits on the same origin as the session cookie for billing.
 
 Trust boundaries exist for a reason. Public content and authenticated product surfaces should differ in **host, cookie scope, CSP, and deploy cadence**.
 
-![Glass wall with indigo threshold](/assets/blog/auth-boundary-marketing-app/cover.jpg)
+![Illustration of a public marketing website separated by a security shield from the logged-in application server and its session cookie](/assets/blog/auth-boundary-marketing-app/cover.jpg)
 
 *Lobby and vault. Different rules.*
 

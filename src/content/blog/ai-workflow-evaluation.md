@@ -7,7 +7,7 @@ updated: 2026-07-14
 readTime: 13 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/ai-workflow-evaluation/cover.jpg
-coverAlt: Cream dossiers on a metal table with an indigo measuring tape stretched across them
+coverAlt: "Illustration of requests flowing into an AI model whose answers are scored on a quality gauge before shipping, with a human reviewing the rest"
 ---
 
 The demo is easy.
@@ -18,7 +18,7 @@ Six weeks later the same team is arguing about tone, missing context, wrong poli
 
 We treat production AI as a workflow with an explicit pass/fail definition — not as a chat surface that “feels smart.” Model choice comes after the grade, the fail path, and the measurement plan exist in writing.
 
-![Dossiers graded by an indigo measuring tape on a metal table](/assets/blog/ai-workflow-evaluation/cover.jpg)
+![Illustration of requests flowing into an AI model whose answers are scored on a quality gauge before shipping, with a human reviewing the rest](/assets/blog/ai-workflow-evaluation/cover.jpg)
 
 *If you cannot measure the output, you cannot operate the feature.*
 
@@ -124,7 +124,7 @@ Those reject reasons become the next eval cases. That loop is how quality compou
 
 Chat UIs that hide sources and checks train users to either over-trust or ignore the system. Neither is operable.
 
-![Three stations in a white corridor: intake, indigo gate, folder shelf](/assets/blog/ai-workflow-evaluation/stations.jpg)
+![Illustration of an AI workflow: intake documents, a knowledge database for context, the AI model, and a grading gate](/assets/blog/ai-workflow-evaluation/stations.jpg)
 
 *Intake → gate → archive. The middle station is where most demos pretend nothing can go wrong.*
 

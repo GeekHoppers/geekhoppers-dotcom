@@ -7,14 +7,14 @@ updated: 2026-07-09
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/component-library-sprawl/cover.jpg
-coverAlt: Scattered identical small white blocks with one indigo block aligned
+coverAlt: "Illustration of one shared component library feeding consistent buttons and blocks into the website, web app and mobile app"
 ---
 
 Every team eventually ships `Button`, `ButtonNew`, `PrimaryButton`, and `MarketingCTA` that differ by two pixels and a shadow.
 
 That is not flexibility. That is **sprawl** — and it taxes every future feature with decision fatigue, inconsistent accessibility, and endless one-off CSS. Design systems work when the default is reuse, and new primitives require a case.
 
-![White blocks with one indigo block aligned](/assets/blog/component-library-sprawl/cover.jpg)
+![Illustration of one shared component library feeding consistent buttons and blocks into the website, web app and mobile app](/assets/blog/component-library-sprawl/cover.jpg)
 
 *Alignment is the product. Drift is the default without governance.*
 

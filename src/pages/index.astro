@@ -2,9 +2,9 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
 import BuildMap from "../components/BuildMap.astro";
-import HeroVisual from "../components/HeroVisual.astro";
 import HomeHero from "../components/HomeHero.astro";
 import LaneCards from "../components/LaneCards.astro";
+import ResponsiveImage from "../components/ResponsiveImage.astro";
 import SectionIntro from "../components/SectionIntro.astro";
 import { getBlogPath } from "../lib/blog";
 import { getInspirationPath, inspirations } from "../data/site";
@@ -17,7 +17,7 @@ const posts = (await getCollection("blog"))
 
 <BaseLayout
   title="Geek Hoppers | Reliable Digital Systems"
-  description="Geek Hoppers designs and develops websites, web applications, AI workflows, data dashboards, and Adobe Experience Manager solutions for startups, growing teams, and enterprise programs."
+  description="Geek Hoppers designs and builds websites, web apps, AI workflows, data dashboards and Adobe Experience Manager platforms for startups and enterprise teams."
   active=""
   home
 >
@@ -86,9 +86,16 @@ const posts = (await getCollection("blog"))
         </div>
       </div>
       <div class="span-6" data-reveal>
-        <div class="visual-frame visual-frame--dark">
-          <HeroVisual variant="dashboard" label="AEM metrics" signalIndex={2} maxBars={5} />
-        </div>
+        <figure class="hero-illustration hero-illustration--on-dark">
+          <img
+            src="/assets/images/aem-content-platform.svg"
+            alt="Adobe Experience Manager platform connecting Sites, Assets, Forms, and Commerce"
+            width="760"
+            height="520"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
       </div>
     </div>
   </section>
@@ -130,6 +137,14 @@ const posts = (await getCollection("blog"))
       <div class="article-grid">
         {posts.map((post) => (
           <a class="article-card card-interactive" href={getBlogPath(post)} data-cursor-label="Read →">
+            {post.data.cover && (
+              <ResponsiveImage
+                class="article-card__cover"
+                src={post.data.cover}
+                alt=""
+                sizes="(min-width: 1200px) 400px, (min-width: 720px) 45vw, 100vw"
+              />
+            )}
             <div class="article-card__top">
               <span class="article-card__category" data-category={post.data.category}>{post.data.category}</span>
               <span class="article-meta">{post.data.readTime}</span>

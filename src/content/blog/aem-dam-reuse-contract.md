@@ -7,14 +7,14 @@ updated: 2026-06-26
 readTime: 12 min read
 author: Geek Hoppers Studio
 cover: /assets/blog/aem-dam-reuse-contract/cover.jpg
-coverAlt: Archive boxes on a shelf with one indigo spine stepped forward
+coverAlt: "Illustration of a central AEM Assets library reusing approved images across the website, mobile app, email and print"
 ---
 
 Uploading files into AEM Assets (or any DAM) is not digital asset management.
 
 Management starts when someone can find the **right** asset, know whether they may use it, request the correct rendition, and retire the wrong one without a Slack archaeology dig. Adobe Experience Manager Assets is built around metadata, processing profiles, and governance for a reason: it is meant to be a system of record for reuse — not Dropbox with a CMS login.
 
-![Archive boxes with one indigo spine forward](/assets/blog/aem-dam-reuse-contract/cover.jpg)
+![Illustration of a central AEM Assets library reusing approved images across the website, mobile app, email and print](/assets/blog/aem-dam-reuse-contract/cover.jpg)
 
 *Findable. Licensable. Retirable. Otherwise it is only storage.*
 

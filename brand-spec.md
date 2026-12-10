@@ -1,32 +1,22 @@
-# Geekhoppers Brand Spec
+# Geek Hoppers Brand Spec
 
 ## Identity Assets
 
-- Current source designs use a typographic wordmark: `Geekhoppers` / `GEEKHOPPERS` set in the site typography. No separate logo mark was supplied in the project exports.
-- Favicon and social card are generated as lightweight SVG brand assets under `public/`.
-- Local visual reference asset: `public/assets/blueprint-team.png`, copied from the provided blueprint-style screen export.
-
-## Source References
-
-- Primary style source: `humane_artisan/DESIGN.md`
-- Home: `geekhoppers_home_technical_signal_fix/code.html`
-- Services: `geekhoppers_services_unified_design/code.html`
-- Contact: `geekhoppers_contact_final_refinement/code.html`
-- FAQ: `geekhoppers_faq_protocol_finalized/code.html`
-- Careers: `geekhoppers_careers_refined_lanes/code.html`
-- Article: `geekhoppers_building_scalable_web_applications_finalized/code.html`
+- Production logo supplied in `public/assets/images/`: the "GH" rocket mark with the "GEEK HOPPERS" wordmark and "HOP FOR INNOVATION" tagline (`logo_2.png`, `logo_3.png`, `geek-hoppers-icon.png`, `GEEK HOPPERS.png`, `geek-hoppers-logo-transparent.png`).
+- Web exports with true transparency (generated from the supplied logos) live in `public/assets/brand/` in color and white variants; see `DESIGN.md` for where each is used.
+- Favicons (`/favicon.ico`, `/favicon.png`, `/apple-touch-icon.png`) and the social card (`/og.png`) are generated from the same mark.
+- On-palette illustrations for services/work pages: `public/assets/images/*.svg`.
 
 ## Brand Tokens
 
-- Ink: near-black
-- Surface: cool off-white
-- Structural line: translucent ink
-- Accent: technical indigo
-- Display family: Instrument Serif
+- Primary: Olive Green `#506C31` (80, 108, 49)
+- Secondary: Sage Green `#8DB073` (141, 176, 115)
+- Surface: White `#FFFFFF`, with sage-wash alternate sections
+- Ink: deep olive-black `#1C2614`
+- Display family: Poppins
 - Text family: Geist
-- Utility family: system monospace
-- Geometry: sharp, zero-radius surfaces
+- Geometry: rounded cards (18–28px) and pill-shaped buttons, tabs, and labels
 
 ## Notes
 
-The new project should preserve the existing typographic wordmark rather than inventing a decorative logo. If a production logo becomes available later, replace the wordmark component and update this spec.
+Use the logo mark rather than recreating it. Keep "GEEK" in sage and "HOPPERS" in olive wherever the wordmark is set as live text. Do not place the color logo on olive backgrounds; use the white variant instead.

@@ -1,6 +1,5 @@
 ---
 import Button from "./Button.astro";
-import HUDLabel from "./HUDLabel.astro";
 import { heroLanes } from "../data/site";
 import { trustedHtml } from "../utils/trustedHtml";
 
@@ -10,82 +9,81 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+const lanes = Object.entries(heroLanes) as [keyof typeof heroLanes, (typeof heroLanes)[keyof typeof heroLanes]][];
 const defaultLane = heroLanes.digital;
+const tabLabels: Record<string, string> = { digital: "Digital", aem: "AEM", operate: "Operate" };
 ---
 
-<section class="hero hero--dossier" data-living-hero data-lane-active="digital" aria-labelledby="home-hero-title">
-  <div class="container hero-dossier">
-    <div class="hero-dossier__top" aria-label="Studio operating context">
-      <span>Geek Hoppers / Noida</span>
-      <span>Web systems · AI workflows · Data products · AEM</span>
-      <span>Static-first / accessible / maintainable</span>
+<section class="gh-hero" data-living-hero data-lane-active="digital" aria-labelledby="home-hero-title">
+  <div class="gh-hero__backdrop" aria-hidden="true">
+    <span class="gh-hero__orb gh-hero__orb--one"></span>
+    <span class="gh-hero__orb gh-hero__orb--two"></span>
+    <svg class="gh-hero__trail" viewBox="0 0 800 400" preserveAspectRatio="none">
+      <path d="M-20 360 C 220 380, 420 300, 820 20" />
+    </svg>
+  </div>
+
+  <div class="container gh-hero__grid">
+    <div class="gh-hero__copy">
+      <p class="gh-pill">
+        <span class="gh-pill__dot" aria-hidden="true"></span>
+        Hop for Innovation · Noida to worldwide
+      </p>
+      <h1 id="home-hero-title" class="gh-hero__title" set:html={trustedHtml(title)} />
+      <p class="gh-hero__lede">{description}</p>
+      <div class="gh-hero__actions">
+        <Button href="/contact/">Start a project</Button>
+        <Button href="/services/" variant="secondary" showArrow>Explore services</Button>
+      </div>
+      <ul class="gh-hero__checks" aria-label="Build priorities">
+        <li>Semantic HTML</li>
+        <li>Performance budget</li>
+        <li>Authoring model</li>
+        <li>Post-launch support</li>
+      </ul>
     </div>
 
-    <div class="hero-dossier__grid">
-      <div class="hero-dossier__copy">
-        <HUDLabel text="Studio protocol" className="hero-hud" />
-        <h1 id="home-hero-title" class="display hero-title">
-          <span class="display-line" set:html={trustedHtml(title)} />
-        </h1>
-        <p class="subhead hero-subhead">{description}</p>
-        <div class="hero-actions hero-btns">
-          <Button href="/contact/">Start a project</Button>
-          <Button href="/services/" variant="secondary" showArrow>Explore services</Button>
+    <div class="gh-launchpad" aria-label="Delivery lanes">
+      <div class="gh-launchpad__head">
+        <img class="gh-launchpad__mark" src="/assets/brand/gh-mark.png" alt="" width="88" height="64" decoding="async" />
+        <div>
+          <p class="gh-launchpad__kicker">Launch pad</p>
+          <p class="gh-launchpad__title" id="hero-lanes-label">Pick a lane to see how we build</p>
         </div>
       </div>
 
-      <div class="hero-board" aria-label="Routing board" data-cursor-label="Explore lanes">
-        <div class="hero-board__header">
-          <span class="hero-board__title">Routing table</span>
-          <div class="hero-board__lanes">
-            <span class="hero-board__lanes-label" id="hero-lanes-label">Select lane</span>
-            <div class="hero-board__lane-group" role="tablist" aria-labelledby="hero-lanes-label">
-              <button type="button" class="hero-lane-tab is-active" data-lane="digital" role="tab" aria-selected="true">
-                Digital
-              </button>
-              <button type="button" class="hero-lane-tab" data-lane="aem" role="tab" aria-selected="false">
-                AEM
-              </button>
-              <button type="button" class="hero-lane-tab" data-lane="operate" role="tab" aria-selected="false">
-                Operate
-              </button>
-            </div>
+      <div class="gh-launchpad__tabs" role="tablist" aria-labelledby="hero-lanes-label">
+        {lanes.map(([key], index) => (
+          <button
+            type="button"
+            class:list={["hero-lane-tab", { "is-active": index === 0 }]}
+            data-lane={key}
+            role="tab"
+            aria-selected={index === 0 ? "true" : "false"}
+          >
+            {tabLabels[key] ?? key}
+          </button>
+        ))}
+      </div>
+
+      <div class="gh-launchpad__panels">
+        {lanes.map(([key, lane]) => (
+          <div class="gh-launchpad__panel" data-lane-panel={key}>
+            <p class="gh-launchpad__lane">{lane.label}</p>
+            <p class="gh-launchpad__summary">{lane.summary}</p>
+            <ol class="gh-launchpad__steps">
+              {lane.steps.map((step, index) => (
+                <li><span>{String(index + 1).padStart(2, "0")}</span>{step}</li>
+              ))}
+            </ol>
+            <a class="gh-launchpad__link" href={lane.href}>Explore {lane.label} <span aria-hidden="true">→</span></a>
           </div>
-        </div>
-        <div class="hero-board__surface" data-routing-visual data-lane-active="digital">
-          <span class="scanline"></span>
-          <svg class="route-map-hero" viewBox="0 0 520 360" aria-hidden="true">
-            <path class="route-path route-path--base" d="M62 178 H178 L276 78 H458" />
-            <path class="route-path route-path--base" d="M178 178 L278 284 H458" />
-            <path class="route-path route-path--base" d="M62 178 H178 L292 178 H458" />
-            <path class="route-path route-path--hot route-path--one" data-lane-path="digital" d="M62 178 H178 L276 78 H458" />
-            <path class="route-path route-path--hot route-path--two" data-lane-path="aem" d="M178 178 L278 284 H458" />
-            <path class="route-path route-path--hot route-path--three" data-lane-path="operate" d="M62 178 H178 L292 178 H458" />
-            <circle class="route-node route-node--source" cx="62" cy="178" r="6" />
-            <circle class="route-node route-node--hub" cx="178" cy="178" r="7" />
-            <circle class="route-node route-node--digital" data-lane-node="digital" cx="276" cy="78" r="6" />
-            <circle class="route-node route-node--aem" data-lane-node="aem" cx="278" cy="284" r="6" />
-            <circle class="route-node route-node--operate" data-lane-node="operate" cx="292" cy="178" r="6" />
-            <circle class="route-node route-node--end route-node--digital" data-lane-node="digital" cx="458" cy="78" r="6" />
-            <circle class="route-node route-node--end route-node--aem" data-lane-node="aem" cx="458" cy="284" r="6" />
-            <circle class="route-node route-node--end route-node--operate" data-lane-node="operate" cx="458" cy="178" r="6" />
-            <text class="route-map-label" data-lane-label="digital" x="48" y="168">Brief</text>
-            <text class="route-map-label route-map-label--end" data-lane-label="digital" x="468" y="68">Digital</text>
-            <text class="route-map-label route-map-label--end" data-lane-label="aem" x="468" y="274">AEM</text>
-            <text class="route-map-label route-map-label--end" data-lane-label="operate" x="468" y="168">Operate</text>
-          </svg>
-        </div>
-        <div class="hero-board__footer" data-lane-footer>
-          {defaultLane.footer.map((item) => <span>{item}</span>)}
-        </div>
+        ))}
       </div>
-    </div>
 
-    <div class="hero-dossier__ledger" aria-label="Build priorities">
-      <span>Semantic HTML</span>
-      <span>Performance budget</span>
-      <span>Authoring model</span>
-      <span>Post-launch support</span>
+      <div class="gh-launchpad__footer" data-lane-footer>
+        {defaultLane.footer.map((item) => <span>{item}</span>)}
+      </div>
     </div>
   </div>
 </section>
