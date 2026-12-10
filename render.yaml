@@ -1,0 +1,107 @@
+# Render Blueprint for the section subdomain sites.
+#
+# careers.geekhoppers.com, blog.geekhoppers.com (+ blogs.) and inspirations.geekhoppers.com are
+# separate static sites built from this repo with SITE_SECTION set (see src/data/sections.mjs).
+# The main www site ("Geek Hoppers Website") is managed in the Render dashboard; when the
+# subdomains are live, set SECTION_SUBDOMAINS=true on it so its links point here.
+# Full steps: README -> "Subdomains & redirects".
+services:
+  - type: web
+    runtime: static
+    name: geekhoppers-careers
+    branch: main
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    # Redeploy when main changes (code merges and content the admin backend commits).
+    autoDeploy: true
+    pullRequestPreviewsEnabled: false
+    envVars:
+      - key: SITE_SECTION
+        value: careers
+      - key: NODE_VERSION
+        value: "24"
+    domains:
+      - careers.geekhoppers.com
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /_astro/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /fonts/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+
+  - type: web
+    runtime: static
+    name: geekhoppers-blog
+    branch: main
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    # Redeploy when main changes (code merges and content the admin backend commits).
+    autoDeploy: true
+    pullRequestPreviewsEnabled: false
+    envVars:
+      - key: SITE_SECTION
+        value: blog
+      - key: NODE_VERSION
+        value: "24"
+    domains:
+      - blog.geekhoppers.com
+      - blogs.geekhoppers.com
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /_astro/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /fonts/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+
+  - type: web
+    runtime: static
+    name: geekhoppers-inspirations
+    branch: main
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    # Redeploy when main changes (code merges and content the admin backend commits).
+    autoDeploy: true
+    pullRequestPreviewsEnabled: false
+    envVars:
+      - key: SITE_SECTION
+        value: inspirations
+      - key: NODE_VERSION
+        value: "24"
+    domains:
+      - inspirations.geekhoppers.com
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /_astro/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /fonts/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable

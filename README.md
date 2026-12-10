@@ -352,21 +352,44 @@ Sitemap excludes: `/404`, `/work/`, `/wall-of-love/`, `/privacy/`, `/terms/` (an
 
 ## Subdomains & redirects
 
-### Dev (`astro.config.mjs`)
+Three sections have their own subdomain. The single source of truth is `src/data/sections.mjs`:
 
-Vite plugin rewrites host-based requests:
+| Subdomain | Section | Aliases |
+|-----------|---------|---------|
+| `careers.geekhoppers.com` | `/careers/` | — |
+| `blog.geekhoppers.com` | `/blog/` | `blogs.geekhoppers.com` |
+| `inspirations.geekhoppers.com` | `/inspirations/` | `inspiration.geekhoppers.com` |
 
-- `blog.*` → `/blog/*`
-- `inspirations.*` / `inspiration.*` → `/inspirations/*`
+### How the build works
 
-### Production (`public/_redirects`)
+`src/integrations/section-subdomains.mjs` runs last in the build and is controlled by two env vars:
 
-```text
-https://blog.geekhoppers.com/*        → /blog/:splat 200
-https://inspirations.geekhoppers.com/* → /inspirations/:splat 200
-https://geekhoppers.com/*             → https://www.geekhoppers.com/:splat 301
-```
+| Env | Build output |
+|-----|--------------|
+| *(none)* | Single-host site; `/careers/`, `/blog/`… are normal pages. Used for local dev and previews. |
+| `SITE_SECTION=blog` (or `careers`, `inspirations`) | **Section site**: `dist/` holds only that section at the root (`/my-post/`), plus shared assets. Links to other sections and to the main site become absolute (`https://www.geekhoppers.com/about/`, `https://careers.geekhoppers.com/`). Canonical, Open Graph, breadcrumb JSON-LD, `sitemap-*.xml` and `robots.txt` all use the subdomain. |
+| `SECTION_SUBDOMAINS=true` | **Main www site** with subdomains on: every link, canonical and sitemap entry for a section points at its subdomain, section pages are left out of the www sitemap, and `/blog/...` etc. become redirect pages to the matching subdomain URL. |
 
+Cookie consent is stored in a `.geekhoppers.com` cookie, so a choice on one host applies to all of them.
+
+### Dev
+
+The dev server (`npm run dev`) maps `careers.localhost`, `blog.localhost`, `blogs.localhost`, `inspirations.localhost` (and `<name>.geekhoppers.com`) to the matching section, so `http://blog.localhost:4321/` shows the blog index. To preview a real section build: `SITE_SECTION=blog npm run build && npm run preview`.
+
+### Production (Render + Hostinger DNS)
+
+1. **Merge** this branch into `main` (the www site and the section sites deploy from `main`).
+2. **Create the section sites**: Render → New → Blueprint → `GeekHoppers/geekhoppers-dotcom`. `render.yaml` defines `geekhoppers-careers`, `geekhoppers-blog` and `geekhoppers-inspirations` (static, `SITE_SECTION` set, custom domains attached, security headers, auto-deploy from `main`).
+3. **DNS at Hostinger** (hPanel → Domains → geekhoppers.com → DNS): add `CNAME careers → geekhoppers-careers.onrender.com`, `CNAME blog → geekhoppers-blog.onrender.com`, `CNAME blogs → geekhoppers-blog.onrender.com`, `CNAME inspirations → geekhoppers-inspirations.onrender.com`. Use the exact `*.onrender.com` hostnames Render shows. Render then verifies each domain and issues HTTPS certificates.
+4. **Switch the www site over** once all subdomains load: on the "Geek Hoppers Website" static site, add env `SECTION_SUBDOMAINS=true` and these Redirect/Rewrite rules (Redirect, 301), then redeploy:
+   - `/careers/*` → `https://careers.geekhoppers.com/*`
+   - `/blog/*` → `https://blog.geekhoppers.com/*`
+   - `/inspirations/*` → `https://inspirations.geekhoppers.com/*`
+
+   (The build also writes redirect pages at those paths, so old links keep working even without the rules.)
+5. **Admin publishing**: the section sites auto-deploy when the backend commits content to `main`. If you keep auto-deploy off anywhere, add that site's deploy hook to the backend's `DEPLOY_HOOK_URL` (comma-separated list).
+
+`public/_redirects` holds the equivalent rules for Netlify/Cloudflare Pages; Render ignores it.
 ---
 
 ## Deployment & headers

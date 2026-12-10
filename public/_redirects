@@ -1,3 +1,8 @@
-https://blog.geekhoppers.com/* /blog/:splat 200
-https://inspirations.geekhoppers.com/* /inspirations/:splat 200
+# Netlify/Cloudflare-Pages style rules (ignored by Render; see render.yaml and README).
+# Section subdomains are separate sites built with SITE_SECTION; on the www site, old section
+# paths redirect to them.
 https://geekhoppers.com/* https://www.geekhoppers.com/:splat 301!
+/careers /careers/ 301
+/careers/* https://careers.geekhoppers.com/:splat 301
+/blog/* https://blog.geekhoppers.com/:splat 301
+/inspirations/* https://inspirations.geekhoppers.com/:splat 301

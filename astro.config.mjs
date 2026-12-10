@@ -3,36 +3,32 @@ import { defineConfig } from "astro/config";
 import responsiveImages from "./src/integrations/responsive-images.mjs";
 import purgeUnusedCss from "./src/integrations/purge-css.mjs";
 import sitemapCanonicalOnly from "./src/integrations/sitemap-canonical-only.mjs";
+import sectionSubdomains from "./src/integrations/section-subdomains.mjs";
+import { SECTIONS, currentSection } from "./src/data/sections.mjs";
+
+// Fail fast on a mistyped SITE_SECTION.
+currentSection();
 
 const site = process.env.SITE_URL || "https://www.geekhoppers.com";
 const productionHost = new URL(site).hostname;
 const rootDomain = productionHost.replace(/^www\./, "");
 
-const sectionHosts = [
-  {
-    section: "blog",
-    basePath: "/blog",
+// Host-based routing for the dev server: careers.localhost, blog.localhost, ?
+// map to /careers/, /blog/, ? Production subdomains are built per section; see
+// src/data/sections.mjs and src/integrations/section-subdomains.mjs.
+const sectionHosts = Object.entries(SECTIONS).map(([section, config]) => {
+  const names = [section, ...config.aliases.map((alias) => alias.split(".")[0])];
+  const envKey = section.toUpperCase();
+  return {
+    section,
+    basePath: config.basePath,
     hosts: [
-      "blog.localhost",
-      "blog.127.0.0.1",
-      process.env.BLOG_HOST,
-      process.env.PUBLIC_BLOG_HOST,
-      `blog.${rootDomain}`,
+      ...names.flatMap((name) => [`${name}.localhost`, `${name}.127.0.0.1`, `${name}.${rootDomain}`]),
+      process.env[`${envKey}_HOST`],
+      process.env[`PUBLIC_${envKey}_HOST`],
     ],
-  },
-  {
-    section: "inspirations",
-    basePath: "/inspirations",
-    hosts: [
-      "inspirations.localhost",
-      "inspiration.localhost",
-      "inspirations.127.0.0.1",
-      process.env.INSPIRATIONS_HOST,
-      process.env.PUBLIC_INSPIRATIONS_HOST,
-      `inspirations.${rootDomain}`,
-    ],
-  },
-].map((entry) => ({
+  };
+}).map((entry) => ({
   ...entry,
   hosts: [...new Set(entry.hosts.filter(Boolean).map((host) => host.toLowerCase()))],
 }));
@@ -91,6 +87,8 @@ export default defineConfig({
         !page.includes("/terms"),
     }),
     sitemapCanonicalOnly(),
+    // must stay last: restructures dist/ for section subdomains
+    sectionSubdomains(),
   ],
   build: {
     inlineStylesheets: "always",
