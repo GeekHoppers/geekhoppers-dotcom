@@ -1,0 +1,323 @@
+---
+import type { ApiJob } from "../lib/backend";
+
+interface Props {
+  jobs: Pick<ApiJob, "slug" | "title">[];
+  apiUrl: string;
+  fallbackEmail: string;
+}
+
+const { jobs, apiUrl, fallbackEmail } = Astro.props;
+---
+
+<form
+  class="job-apply"
+  id="apply"
+  data-job-apply
+  data-api={apiUrl}
+  data-fallback-email={fallbackEmail}
+  enctype="multipart/form-data"
+  novalidate
+>
+  <div class="job-apply__head">
+    <h3>Apply for a role</h3>
+    <p>Takes about two minutes. We reply to every application within five business days.</p>
+  </div>
+
+  <div class="job-apply__grid">
+    <div class="field field-full">
+      <label for="apply-job">Role</label>
+      <select id="apply-job" name="job" required data-apply-job>
+        {jobs.map((job) => <option value={job.slug}>{job.title}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for="apply-name">Full name</label>
+      <input id="apply-name" name="name" autocomplete="name" required maxlength="120" />
+      <span class="field-error" data-error-for="name" hidden></span>
+    </div>
+    <div class="field">
+      <label for="apply-email">Email</label>
+      <input id="apply-email" name="email" type="email" autocomplete="email" required maxlength="200" />
+      <span class="field-error" data-error-for="email" hidden></span>
+    </div>
+    <div class="field">
+      <label for="apply-phone">Phone <span class="optional">(optional)</span></label>
+      <input id="apply-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" />
+      <span class="field-error" data-error-for="phone" hidden></span>
+    </div>
+    <div class="field">
+      <label for="apply-linkedin">LinkedIn <span class="optional">(optional)</span></label>
+      <input id="apply-linkedin" name="linkedinUrl" type="url" placeholder="https://linkedin.com/in/…" maxlength="300" />
+      <span class="field-error" data-error-for="linkedinUrl" hidden></span>
+    </div>
+    <div class="field field-full">
+      <label for="apply-portfolio">GitHub or portfolio <span class="optional">(optional)</span></label>
+      <input id="apply-portfolio" name="portfolioUrl" type="url" placeholder="https://github.com/…" maxlength="300" />
+      <span class="field-error" data-error-for="portfolioUrl" hidden></span>
+    </div>
+    <div class="field field-full">
+      <label for="apply-note">Why this role? <span class="optional">(optional)</span></label>
+      <textarea id="apply-note" name="coverNote" rows="4" maxlength="3000" placeholder="A few lines about what you've built and what you want to learn."></textarea>
+      <span class="field-error" data-error-for="coverNote" hidden></span>
+    </div>
+    <div class="field field-full">
+      <label for="apply-resume">Resume</label>
+      <input id="apply-resume" name="resume" type="file" accept=".pdf,.doc,.docx" required aria-describedby="apply-resume-hint" />
+      <span class="field-hint" id="apply-resume-hint">PDF or Word, up to 5 MB.</span>
+      <span class="field-error" data-error-for="resume" hidden></span>
+    </div>
+    <div class="job-apply__trap" aria-hidden="true">
+      <label for="apply-website">Website</label>
+      <input id="apply-website" name="website" tabindex="-1" autocomplete="off" />
+    </div>
+    <label class="job-apply__consent field-full">
+      <input type="checkbox" name="consent" value="true" required />
+      <span>I agree that Geek Hoppers may store my details and resume to assess this application.</span>
+    </label>
+    <span class="field-error field-full" data-error-for="consent" hidden></span>
+  </div>
+
+  <div class="job-apply__status" role="status" aria-live="polite" data-apply-status hidden></div>
+  <button class="btn btn-primary" type="submit" data-apply-submit>
+    <span class="btn-label">Submit application</span>
+  </button>
+</form>
+
+<script>
+  const MAX_BYTES = 5 * 1024 * 1024;
+  const ALLOWED = [".pdf", ".doc", ".docx"];
+
+  document.querySelectorAll<HTMLFormElement>("[data-job-apply]").forEach((form) => {
+    const api = form.dataset.api ?? "";
+    const status = form.querySelector<HTMLElement>("[data-apply-status]")!;
+    const submit = form.querySelector<HTMLButtonElement>("[data-apply-submit]")!;
+    const jobSelect = form.querySelector<HTMLSelectElement>("[data-apply-job]")!;
+
+    // "Apply" buttons on role cards preselect the role.
+    document.querySelectorAll<HTMLAnchorElement>("[data-apply-role]").forEach((link) => {
+      link.addEventListener("click", () => {
+        jobSelect.value = link.dataset.applyRole ?? jobSelect.value;
+      });
+    });
+
+    const setError = (name: string, message: string) => {
+      const slot = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+      const input = form.elements.namedItem(name);
+      if (slot) {
+        slot.textContent = message;
+        slot.hidden = !message;
+      }
+      if (input instanceof HTMLElement) {
+        input.toggleAttribute("aria-invalid", Boolean(message));
+        input.closest(".field")?.classList.toggle("is-invalid", Boolean(message));
+      }
+    };
+
+    const showStatus = (message: string, state: "ok" | "error") => {
+      status.textContent = message;
+      status.dataset.state = state;
+      status.hidden = false;
+    };
+
+    const validate = (data: FormData) => {
+      const errors: Record<string, string> = {};
+      const name = String(data.get("name") ?? "").trim();
+      const email = String(data.get("email") ?? "").trim();
+      const resume = data.get("resume");
+      if (name.length < 2) errors.name = "Please enter your full name.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "Enter a valid email address.";
+      for (const key of ["linkedinUrl", "portfolioUrl"]) {
+        const value = String(data.get(key) ?? "").trim();
+        if (value && !/^https?:\/\/\S+$/i.test(value)) errors[key] = "Enter a full link starting with https://";
+      }
+      if (!(resume instanceof File) || !resume.size) {
+        errors.resume = "Attach your resume.";
+      } else if (!ALLOWED.some((ext) => resume.name.toLowerCase().endsWith(ext))) {
+        errors.resume = "Upload a PDF or Word document.";
+      } else if (resume.size > MAX_BYTES) {
+        errors.resume = "Resume must be 5 MB or smaller.";
+      }
+      if (!data.get("consent")) errors.consent = "Please confirm consent so we can review your application.";
+      return errors;
+    };
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      status.hidden = true;
+      const data = new FormData(form);
+      ["name", "email", "phone", "linkedinUrl", "portfolioUrl", "coverNote", "resume", "consent"].forEach((key) => setError(key, ""));
+      const errors = validate(data);
+      if (Object.keys(errors).length) {
+        Object.entries(errors).forEach(([key, message]) => setError(key, message));
+        form.querySelector<HTMLElement>("[aria-invalid]")?.focus();
+        return;
+      }
+
+      if (!api) {
+        const email = form.dataset.fallbackEmail ?? "";
+        showStatus(`Online applications are temporarily unavailable. Please email your resume to ${email}.`, "error");
+        return;
+      }
+
+      const job = String(data.get("job"));
+      data.delete("job");
+      submit.disabled = true;
+      submit.querySelector(".btn-label")!.textContent = "Sending…";
+      try {
+        const response = await fetch(`${api}/api/jobs/${encodeURIComponent(job)}/applications`, { method: "POST", body: data });
+        if (response.status === 201) {
+          form.reset();
+          showStatus("Thanks — your application is in. We'll reply by email within five business days.", "ok");
+        } else if (response.status === 422) {
+          const body = await response.json().catch(() => ({}));
+          Object.entries((body.fields ?? {}) as Record<string, string>).forEach(([key, message]) => setError(key, message));
+          showStatus("Please fix the highlighted fields.", "error");
+        } else if (response.status === 429) {
+          showStatus("Too many attempts from this network. Please try again in an hour.", "error");
+        } else {
+          throw new Error(`HTTP ${response.status}`);
+        }
+      } catch {
+        const email = form.dataset.fallbackEmail ?? "";
+        showStatus(`Something went wrong sending your application. Please try again, or email your resume to ${email}.`, "error");
+      } finally {
+        submit.disabled = false;
+        submit.querySelector(".btn-label")!.textContent = "Submit application";
+      }
+    });
+  });
+</script>
+
+<style>
+  .job-apply {
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .job-apply__head h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.4rem;
+  }
+
+  .job-apply__head p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .job-apply__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+  }
+
+  .field-full {
+    grid-column: 1 / -1;
+  }
+
+  .field label {
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  .optional,
+  .field-hint {
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 0.85rem;
+  }
+
+  .field input:not([type="checkbox"]),
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .field input[type="file"] {
+    padding: 0.55rem;
+  }
+
+  .field textarea {
+    resize: vertical;
+  }
+
+  .field.is-invalid input,
+  .field.is-invalid textarea,
+  .field.is-invalid select {
+    border-color: #c0583d;
+  }
+
+  .field-error {
+    color: #9a4430;
+    font-size: 0.85rem;
+  }
+
+  .job-apply__consent {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .job-apply__consent input {
+    margin-top: 0.25rem;
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .job-apply__trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .job-apply__status {
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    font-weight: 600;
+  }
+
+  .job-apply__status[data-state="ok"] {
+    background: var(--brand-sage-mist);
+    color: var(--brand-olive-deep);
+  }
+
+  .job-apply__status[data-state="error"] {
+    background: #fbeae4;
+    color: #9a4430;
+  }
+
+  .job-apply .btn {
+    justify-self: start;
+  }
+
+  @media (max-width: 640px) {
+    .job-apply__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .job-apply .btn {
+      justify-self: stretch;
+    }
+  }
+</style>
