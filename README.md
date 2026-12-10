@@ -467,17 +467,26 @@ Also update sitemap filter in `astro.config.mjs` when enabling hidden routes.
 | `PUBLIC_GA_MEASUREMENT_ID` | Optional | GA4 property ID |
 | `BLOG_HOST` / `PUBLIC_BLOG_HOST` | Optional | Extra blog subdomain host |
 | `INSPIRATIONS_HOST` / `PUBLIC_INSPIRATIONS_HOST` | Optional | Extra inspirations subdomain host |
-| `PUBLIC_API_URL` | Optional | Base URL of the **geekhoppers-backend** API (e.g. `https://api.geekhoppers.com`, or `http://localhost:8787` locally). When set, the build pulls published blog posts and job openings from it and the careers page shows the online application form. When unset or unreachable, the build uses local markdown and `openRoles` in `site.ts`, and careers falls back to apply-by-email. If you change the API host, also update `connect-src` in `public/_headers`. |
+| `PUBLIC_API_URL` | Optional | Base URL of the **geekhoppers-backend** API (e.g. `https://geekhoppers-backend.onrender.com`). Used only by the careers application form in the browser; the build never calls the API. Its origin is added to `connect-src` in `dist/_headers` automatically. Without it, careers falls back to apply-by-email. |
 
 ### Backend (careers + blog admin)
 
-Job openings, job applications, and blog posts are managed in a separate repository, **geekhoppers-backend** (Node + SQLite API with an `/admin` web UI). The site stays static:
+Job openings, job applications, and blog posts are managed in a separate repository, **geekhoppers-backend** (Node + SQLite API with an `/admin` web UI).
 
-- `src/lib/backend.ts` fetches `/api/jobs` and `/api/posts` **at build time**
-- `src/content.config.ts` merges backend posts into the `blog` collection (backend wins on slug clashes), rendering their markdown with Astro
-- `src/pages/careers.astro` renders backend jobs (with `JobPosting` JSON-LD) and `JobApplicationForm.astro` posts applications with the resume straight to `POST /api/jobs/:slug/applications`
-- The backend calls a deploy hook after publishing so the static site rebuilds with the new content
+The site never depends on the backend being awake. When something is published, changed or unpublished in the admin, the backend **commits a snapshot of published content into this repo**:
 
+| Path | Contents |
+|------|----------|
+| `src/data/cms/jobs.json` | Published job openings |
+| `src/data/cms/posts.json` | Published blog posts (markdown body included) |
+| `public/cms-media/` | Images uploaded in the admin and used by published posts |
+
+That commit triggers the normal site deploy. Builds read only these files:
+
+- `src/lib/cms.ts` exposes the snapshot. `src/content.config.ts` merges CMS posts into the `blog` collection (CMS wins on slug clashes). `src/pages/careers.astro` renders CMS jobs with `JobPosting` JSON-LD, falling back to `openRoles` in `site.ts` until the first publish.
+- If the backend sleeps (e.g. Render free tier after 15 minutes idle), is redeployed, or loses its disk, the site and every rebuild keep showing the last published jobs and posts. On a fresh database the backend restores them from this snapshot.
+- `JobApplicationForm.astro` is the only live call. It wakes the API in the background when the careers page loads, waits up to 90 seconds for a cold start, tells the applicant if the server is still waking up, and falls back to the HR email on failure.
+- Don't edit `src/data/cms/` by hand; changes are overwritten on the next publish.
 ---
 
 ## Adding content

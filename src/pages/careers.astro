@@ -5,10 +5,11 @@ import PageHero from "../components/PageHero.astro";
 import SectionIntro from "../components/SectionIntro.astro";
 import JobApplicationForm from "../components/JobApplicationForm.astro";
 import { careerLanes, openRoles, site } from "../data/site";
-import { API_URL, fetchJobs } from "../lib/backend";
+import { API_URL, getCmsJobs } from "../lib/cms";
 
-// Jobs managed in the admin backend; site.ts roles are the offline fallback.
-const apiJobs = await fetchJobs();
+// Jobs published from the admin backend (committed snapshot); site.ts roles are used only
+// until the backend has published for the first time.
+const apiJobs = getCmsJobs();
 const roles = apiJobs
   ? apiJobs.map((job) => ({
       ...job,
@@ -16,7 +17,7 @@ const roles = apiJobs
       applySubject: `${job.title} — Geek Hoppers`,
     }))
   : openRoles.map((role) => ({ ...role, slug: role.id, summary: null, department: null }));
-const onlineApply = Boolean(API_URL && apiJobs?.length);
+const onlineApply = Boolean(API_URL && roles.length);
 
 const jobPostingJsonLd = roles.map((role) => ({
   "@context": "https://schema.org",

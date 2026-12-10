@@ -1,8 +1,8 @@
 ---
-import type { ApiJob } from "../lib/backend";
+import type { CmsJob } from "../lib/cms";
 
 interface Props {
-  jobs: Pick<ApiJob, "slug" | "title">[];
+  jobs: Pick<CmsJob, "slug" | "title">[];
   apiUrl: string;
   fallbackEmail: string;
 }
@@ -87,12 +87,28 @@ const { jobs, apiUrl, fallbackEmail } = Astro.props;
 <script>
   const MAX_BYTES = 5 * 1024 * 1024;
   const ALLOWED = [".pdf", ".doc", ".docx"];
+  // Free-tier hosts put the API to sleep when idle; a cold start can take up to a minute.
+  const SUBMIT_TIMEOUT_MS = 90_000;
+  const SLOW_NOTICE_MS = 5_000;
+
+  const fetchWithTimeout = (url: string, init: RequestInit, ms: number) => {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), ms);
+    return fetch(url, { ...init, signal: controller.signal }).finally(() => window.clearTimeout(timer));
+  };
 
   document.querySelectorAll<HTMLFormElement>("[data-job-apply]").forEach((form) => {
     const api = form.dataset.api ?? "";
     const status = form.querySelector<HTMLElement>("[data-apply-status]")!;
     const submit = form.querySelector<HTMLButtonElement>("[data-apply-submit]")!;
     const jobSelect = form.querySelector<HTMLSelectElement>("[data-apply-job]")!;
+
+    // Wake a sleeping API while the visitor reads the role, so submitting feels instant.
+    if (api) {
+      const warm = () => fetchWithTimeout(`${api}/api/health`, { mode: "cors" }, SUBMIT_TIMEOUT_MS).catch(() => undefined);
+      if ("requestIdleCallback" in window) window.requestIdleCallback(() => warm(), { timeout: 3000 });
+      else window.setTimeout(warm, 1500);
+    }
 
     // "Apply" buttons on role cards preselect the role.
     document.querySelectorAll<HTMLAnchorElement>("[data-apply-role]").forEach((link) => {
@@ -164,8 +180,15 @@ const { jobs, apiUrl, fallbackEmail } = Astro.props;
       data.delete("job");
       submit.disabled = true;
       submit.querySelector(".btn-label")!.textContent = "Sending…";
+      const slowNotice = window.setTimeout(() => {
+        showStatus("Still sending — our application server is waking up, this can take up to a minute. Please keep this page open.", "ok");
+      }, SLOW_NOTICE_MS);
       try {
-        const response = await fetch(`${api}/api/jobs/${encodeURIComponent(job)}/applications`, { method: "POST", body: data });
+        const response = await fetchWithTimeout(
+          `${api}/api/jobs/${encodeURIComponent(job)}/applications`,
+          { method: "POST", body: data },
+          SUBMIT_TIMEOUT_MS,
+        );
         if (response.status === 201) {
           form.reset();
           showStatus("Thanks — your application is in. We'll reply by email within five business days.", "ok");
@@ -182,6 +205,7 @@ const { jobs, apiUrl, fallbackEmail } = Astro.props;
         const email = form.dataset.fallbackEmail ?? "";
         showStatus(`Something went wrong sending your application. Please try again, or email your resume to ${email}.`, "error");
       } finally {
+        window.clearTimeout(slowNotice);
         submit.disabled = false;
         submit.querySelector(".btn-label")!.textContent = "Submit application";
       }

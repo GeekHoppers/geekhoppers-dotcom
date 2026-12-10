@@ -1,6 +1,7 @@
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 import responsiveImages from "./src/integrations/responsive-images.mjs";
+import apiCsp from "./src/integrations/api-csp.mjs";
 import purgeUnusedCss from "./src/integrations/purge-css.mjs";
 import sitemapCanonicalOnly from "./src/integrations/sitemap-canonical-only.mjs";
 
@@ -82,6 +83,7 @@ export default defineConfig({
   integrations: [
     responsiveImages(),
     purgeUnusedCss(),
+    apiCsp(),
     sitemap({
       filter: (page) =>
         !page.includes("/404") &&
