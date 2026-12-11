@@ -369,7 +369,7 @@ Three sections have their own subdomain. The single source of truth is `src/data
 | *(none)* | Single-host site; `/careers/`, `/blog/`… are normal pages. Used for local dev and previews. |
 | `SITE_SECTION=blog` (or `careers`, `inspirations`) | **Section site**: `dist/` holds only that section at the root (`/my-post/`), plus shared assets. Links to other sections and to the main site become absolute (`https://www.geekhoppers.com/about/`, `https://careers.geekhoppers.com/`). Canonical, Open Graph, breadcrumb JSON-LD, `sitemap-*.xml` and `robots.txt` all use the subdomain. |
 | `SECTION_SUBDOMAINS=true` | **Main www site** with subdomains on: every link, canonical and sitemap entry for a section points at its subdomain, section pages are left out of the www sitemap, and `/blog/...` etc. become redirect pages to the matching subdomain URL. |
-| `SECTION_HOST_REDIRECTS=true` | With `SECTION_SUBDOMAINS=true`: leave `/careers/`, `/blog/`, `/inspirations/` out of `dist/` entirely so the host's 301 rules handle them (Render only applies rules where no file exists). |
+| `SECTION_HOST_REDIRECTS=true` | With `SECTION_SUBDOMAINS=true`: leave `/careers/`, `/blog/`, `/inspirations/` out of `dist/` entirely so the host's 301 rules (`vercel.json`) handle them. |
 
 Cookie consent is stored in a `.geekhoppers.com` cookie, so a choice on one host applies to all of them.
 
@@ -377,29 +377,34 @@ Cookie consent is stored in a `.geekhoppers.com` cookie, so a choice on one host
 
 The dev server (`npm run dev`) maps `careers.localhost`, `blog.localhost`, `blogs.localhost`, `inspirations.localhost` (and `<name>.geekhoppers.com`) to the matching section, so `http://blog.localhost:4321/` shows the blog index. To preview a real section build: `SITE_SECTION=blog npm run build && npm run preview`.
 
-### Production (Vercel section sites + Render www + Hostinger DNS)
+### Production (Vercel + Hostinger DNS)
 
-The www site stays on Render. Render's free plan allows only two custom domains (`geekhoppers.com` and `www`), so the section sites run on Vercel.
+The whole frontend runs on Vercel (team "Harsh Sinha's projects"); only the admin backend (`adminconsole.geekhoppers.com`) runs on Render. Every project imports `GeekHoppers/geekhoppers-dotcom` (`main`, framework Astro, Node 24.x) and redeploys on every push to `main`, including the content commits the admin backend makes, so no deploy hooks are needed. `vercel.json` sets the build command, output directory, trailing slashes, security/cache headers and the www → subdomain 301s.
 
-1. **Merge** into `main` (the www site and the section sites deploy from `main`).
-2. **Create the section sites** on Vercel: one project per section, all importing `GeekHoppers/geekhoppers-dotcom` (`main`), framework Astro. `vercel.json` sets the build command, output directory, trailing slashes and security/cache headers.
+| Vercel project | Env | Domains |
+|---|---|---|
+| `geekhoppers-www` | `SECTION_SUBDOMAINS=true`, `SECTION_HOST_REDIRECTS=true`, `SITE_URL`, `PUBLIC_GOOGLE_FORM_*`, `PUBLIC_GA_MEASUREMENT_ID` | `www.geekhoppers.com`; `geekhoppers.com` redirects (301) to it |
+| `geekhoppers-careers` | `SITE_SECTION=careers` | `careers.geekhoppers.com` |
+| `geekhoppers-blog` | `SITE_SECTION=blog` | `blog.geekhoppers.com`; `blogs.geekhoppers.com` redirects (308) to it |
+| `geekhoppers-inspirations` | `SITE_SECTION=inspirations` | `inspirations.geekhoppers.com`; `inspiration.geekhoppers.com` redirects (308) to it |
 
-   | Vercel project | Env | Domains |
-   |---|---|---|
-   | `geekhoppers-careers` | `SITE_SECTION=careers` | `careers.geekhoppers.com` |
-   | `geekhoppers-blog` | `SITE_SECTION=blog` | `blog.geekhoppers.com`; `blogs.geekhoppers.com` redirects (308) to it |
-   | `geekhoppers-inspirations` | `SITE_SECTION=inspirations` | `inspirations.geekhoppers.com`; `inspiration.geekhoppers.com` redirects (308) to it |
+DNS at Hostinger (hPanel → Domains → geekhoppers.com → DNS):
 
-3. **DNS at Hostinger** (hPanel → Domains → geekhoppers.com → DNS): `CNAME careers`, `blog`, `blogs`, `inspirations` and `inspiration` → `cname.vercel-dns.com`. Vercel then verifies each domain and issues HTTPS certificates.
-4. **Switch the www site over** once all subdomains load: on the "Geek Hoppers Website" static site, add env `SECTION_SUBDOMAINS=true` and `SECTION_HOST_REDIRECTS=true`, add these Redirect/Rewrite rules (Redirect, 301), then redeploy:
-   - `/careers/*` → `https://careers.geekhoppers.com/*` and `/careers` → `https://careers.geekhoppers.com/`
-   - `/blog/*` → `https://blog.geekhoppers.com/*` and `/blog` → `https://blog.geekhoppers.com/`
-   - `/inspirations/*` → `https://inspirations.geekhoppers.com/*` and `/inspirations` → `https://inspirations.geekhoppers.com/`
+| Record | Value |
+|---|---|
+| `A @` | `76.76.21.21` (Vercel) |
+| `CNAME www`, `careers`, `blog`, `blogs`, `inspirations`, `inspiration` | `cname.vercel-dns.com` |
+| `CNAME adminconsole` | `geekhoppers-backend.onrender.com` (admin backend; not in any sitemap, `noindex` + `Disallow: /`) |
 
-   (Without `SECTION_HOST_REDIRECTS`, the build writes redirect pages at those paths instead, which work on any host but are not 301s.)
-5. **Admin publishing**: the Vercel section sites deploy automatically on every push to `main`, including the content commits the backend makes. The www site has auto-deploy off; the backend calls its deploy hook (`DEPLOY_HOOK_URL`, comma-separated list).
+Old URLs such as `www.geekhoppers.com/blog/<post>/` return 301 to `blog.geekhoppers.com/<post>/` (`vercel.json` redirects, scoped to the www host). With `SECTION_HOST_REDIRECTS=true` the www build leaves the section pages out; without it, the build writes meta-refresh pages at those paths instead.
 
-`public/_redirects` holds the equivalent rules for Netlify/Cloudflare Pages; Render and Vercel ignore it.
+`public/_redirects` holds the equivalent rules for Netlify/Cloudflare Pages; Vercel ignores it.
+
+### Sitemaps, Google Search Console and Google Analytics
+
+- **Sitemaps**: `https://www.geekhoppers.com/sitemap-index.xml` lists the www sitemap plus `https://careers.geekhoppers.com/sitemap-0.xml`, `https://blog.geekhoppers.com/sitemap-0.xml` and `https://inspirations.geekhoppers.com/sitemap-0.xml`. Each subdomain also serves its own `robots.txt` and `sitemap-index.xml`. Only canonical, indexable pages are listed (aliases, `noindex` pages, 404, legal pages and the admin console are excluded). Entries carry `<lastmod>` from the page's structured data (`datePublished`/`dateModified`/`datePosted`) and `<image:image>` for page-specific share images.
+- **Search Console**: use one **Domain property** for `geekhoppers.com` (verified by the `google-site-verification` TXT record at Hostinger); it covers every subdomain, so cross-subdomain sitemaps are accepted. Submit `https://www.geekhoppers.com/sitemap-index.xml` under *Sitemaps*. (URL-prefix properties per subdomain also work: submit that host's `/sitemap-index.xml`.)
+- **Analytics**: one GA4 property (`G-CRR2480SV0`) on every host, loaded only after cookie consent. The cookie lives on `.geekhoppers.com`, so a visit that moves from www to blog stays one session. Each page view sends the full `page_location` and a `content_group` (`www`, `careers`, `blog`, `inspirations`) for per-site reports. Link Search Console in GA4 under *Admin → Product links → Search Console links* to see search queries next to traffic.
 ---
 
 ## Deployment & headers
