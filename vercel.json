@@ -5,12 +5,12 @@
   "outputDirectory": "dist",
   "trailingSlash": true,
   "redirects": [
-    { "source": "/careers", "has": [{ "type": "host", "value": "www.geekhoppers.com" }], "destination": "https://careers.geekhoppers.com/", "statusCode": 301 },
-    { "source": "/careers/:path*", "has": [{ "type": "host", "value": "www.geekhoppers.com" }], "destination": "https://careers.geekhoppers.com/:path*", "statusCode": 301 },
-    { "source": "/blog", "has": [{ "type": "host", "value": "www.geekhoppers.com" }], "destination": "https://blog.geekhoppers.com/", "statusCode": 301 },
-    { "source": "/blog/:path*", "has": [{ "type": "host", "value": "www.geekhoppers.com" }], "destination": "https://blog.geekhoppers.com/:path*", "statusCode": 301 },
-    { "source": "/inspirations", "has": [{ "type": "host", "value": "www.geekhoppers.com" }], "destination": "https://inspirations.geekhoppers.com/", "statusCode": 301 },
-    { "source": "/inspirations/:path*", "has": [{ "type": "host", "value": "www.geekhoppers.com" }], "destination": "https://inspirations.geekhoppers.com/:path*", "statusCode": 301 }
+    { "source": "/careers", "destination": "https://careers.geekhoppers.com/", "statusCode": 301 },
+    { "source": "/careers/:path*", "destination": "https://careers.geekhoppers.com/:path*", "statusCode": 301 },
+    { "source": "/blog", "destination": "https://blog.geekhoppers.com/", "statusCode": 301 },
+    { "source": "/blog/:path*", "destination": "https://blog.geekhoppers.com/:path*", "statusCode": 301 },
+    { "source": "/inspirations", "destination": "https://inspirations.geekhoppers.com/", "statusCode": 301 },
+    { "source": "/inspirations/:path*", "destination": "https://inspirations.geekhoppers.com/:path*", "statusCode": 301 }
   ],
   "headers": [
     {
