@@ -8,7 +8,7 @@
  *   sitemap entry point at the subdomains, and turns /<section>/... into redirects.
  * - With neither set, the site behaves as a single host (local development, previews).
  *
- * Used by astro.config.mjs, src/integrations/section-subdomains.mjs and render.yaml docs.
+ * Used by astro.config.mjs, src/integrations/section-subdomains.mjs and the README deploy docs.
  */
 export const MAIN_ORIGIN = "https://www.geekhoppers.com";
 export const ROOT_DOMAIN = "geekhoppers.com";

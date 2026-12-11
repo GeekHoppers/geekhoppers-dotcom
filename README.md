@@ -376,20 +376,29 @@ Cookie consent is stored in a `.geekhoppers.com` cookie, so a choice on one host
 
 The dev server (`npm run dev`) maps `careers.localhost`, `blog.localhost`, `blogs.localhost`, `inspirations.localhost` (and `<name>.geekhoppers.com`) to the matching section, so `http://blog.localhost:4321/` shows the blog index. To preview a real section build: `SITE_SECTION=blog npm run build && npm run preview`.
 
-### Production (Render + Hostinger DNS)
+### Production (Vercel section sites + Render www + Hostinger DNS)
 
-1. **Merge** this branch into `main` (the www site and the section sites deploy from `main`).
-2. **Create the section sites**: Render → New → Blueprint → `GeekHoppers/geekhoppers-dotcom`. `render.yaml` defines `geekhoppers-careers`, `geekhoppers-blog` and `geekhoppers-inspirations` (static, `SITE_SECTION` set, custom domains attached, security headers, auto-deploy from `main`).
-3. **DNS at Hostinger** (hPanel → Domains → geekhoppers.com → DNS): add `CNAME careers → geekhoppers-careers.onrender.com`, `CNAME blog → geekhoppers-blog.onrender.com`, `CNAME blogs → geekhoppers-blog.onrender.com`, `CNAME inspirations → geekhoppers-inspirations.onrender.com`. Use the exact `*.onrender.com` hostnames Render shows. Render then verifies each domain and issues HTTPS certificates.
+The www site stays on Render. Render's free plan allows only two custom domains (`geekhoppers.com` and `www`), so the section sites run on Vercel.
+
+1. **Merge** into `main` (the www site and the section sites deploy from `main`).
+2. **Create the section sites** on Vercel: one project per section, all importing `GeekHoppers/geekhoppers-dotcom` (`main`), framework Astro. `vercel.json` sets the build command, output directory, trailing slashes and security/cache headers.
+
+   | Vercel project | Env | Domains |
+   |---|---|---|
+   | `geekhoppers-careers` | `SITE_SECTION=careers` | `careers.geekhoppers.com` |
+   | `geekhoppers-blog` | `SITE_SECTION=blog` | `blog.geekhoppers.com`; `blogs.geekhoppers.com` redirects (308) to it |
+   | `geekhoppers-inspirations` | `SITE_SECTION=inspirations` | `inspirations.geekhoppers.com`; `inspiration.geekhoppers.com` redirects (308) to it |
+
+3. **DNS at Hostinger** (hPanel → Domains → geekhoppers.com → DNS): `CNAME careers`, `blog`, `blogs`, `inspirations` and `inspiration` → `cname.vercel-dns.com`. Vercel then verifies each domain and issues HTTPS certificates.
 4. **Switch the www site over** once all subdomains load: on the "Geek Hoppers Website" static site, add env `SECTION_SUBDOMAINS=true` and these Redirect/Rewrite rules (Redirect, 301), then redeploy:
    - `/careers/*` → `https://careers.geekhoppers.com/*`
    - `/blog/*` → `https://blog.geekhoppers.com/*`
    - `/inspirations/*` → `https://inspirations.geekhoppers.com/*`
 
    (The build also writes redirect pages at those paths, so old links keep working even without the rules.)
-5. **Admin publishing**: the section sites auto-deploy when the backend commits content to `main`. If you keep auto-deploy off anywhere, add that site's deploy hook to the backend's `DEPLOY_HOOK_URL` (comma-separated list).
+5. **Admin publishing**: the Vercel section sites deploy automatically on every push to `main`, including the content commits the backend makes. The www site has auto-deploy off; the backend calls its deploy hook (`DEPLOY_HOOK_URL`, comma-separated list).
 
-`public/_redirects` holds the equivalent rules for Netlify/Cloudflare Pages; Render ignores it.
+`public/_redirects` holds the equivalent rules for Netlify/Cloudflare Pages; Render and Vercel ignore it.
 ---
 
 ## Deployment & headers

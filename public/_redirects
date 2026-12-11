@@ -1,4 +1,4 @@
-# Netlify/Cloudflare-Pages style rules (ignored by Render; see render.yaml and README).
+# Netlify/Cloudflare-Pages style rules (ignored by Render and Vercel; see vercel.json and README).
 # Section subdomains are separate sites built with SITE_SECTION; on the www site, old section
 # paths redirect to them.
 https://geekhoppers.com/* https://www.geekhoppers.com/:splat 301!
