@@ -95,6 +95,10 @@ function buildSection(root, key, logger) {
   const sectionPrefix = `${MAIN_ORIGIN}${basePath}`;
   for (const name of readdirSync(root).filter((n) => /^sitemap-.*\.xml$/.test(n))) cpSync(join(root, name), join(out, name));
   rewriteSitemap(out, (loc) => (loc === sectionPrefix || loc.startsWith(`${sectionPrefix}/`) ? `${origin}${loc.slice(sectionPrefix.length) || "/"}` : undefined));
+  for (const name of readdirSync(out).filter((n) => /^sitemap-\d+\.xml$/.test(n))) {
+    const file = join(out, name);
+    writeFileSync(file, readFileSync(file, "utf8").replaceAll(`<image:loc>${MAIN_ORIGIN}/`, `<image:loc>${origin}/`));
+  }
   if (existsSync(join(out, "sitemap-index.xml"))) {
     writeFileSync(join(out, "sitemap-index.xml"), readFileSync(join(out, "sitemap-index.xml"), "utf8").replaceAll(MAIN_ORIGIN, origin));
   }
@@ -106,8 +110,8 @@ function buildSection(root, key, logger) {
 }
 
 function buildMain(root, logger, env = process.env) {
-  // With host 301 rules (Render only applies them where no file exists), drop the section
-  // pages; otherwise leave meta-refresh pages so old URLs still forward.
+  // With host 301 rules (vercel.json), drop the section pages so nothing shadows the
+  // redirects; otherwise leave meta-refresh pages so old URLs still forward.
   const hostRedirects = /^(1|true|yes)$/i.test(env.SECTION_HOST_REDIRECTS ?? "");
   let stubs = 0;
   for (const [key, { basePath }] of Object.entries(SECTIONS)) {
@@ -132,6 +136,15 @@ function buildMain(root, logger, env = process.env) {
     pages += 1;
   }
   rewriteSitemap(root, (loc) => (sectionForPath(new URL(loc).pathname) ? undefined : loc));
+  // One sitemap index for the whole domain: Search Console (Domain property) accepts
+  // cross-subdomain sitemaps, so submitting www's index covers every section site.
+  const index = join(root, "sitemap-index.xml");
+  if (existsSync(index)) {
+    const entries = Object.keys(SECTIONS)
+      .map((key) => `<sitemap><loc>${sectionOrigin(key)}/sitemap-0.xml</loc></sitemap>`)
+      .join("");
+    writeFileSync(index, readFileSync(index, "utf8").replace("</sitemapindex>", `${entries}</sitemapindex>`));
+  }
   logger.info(`linked ${pages} pages to section subdomains; ${stubs} section URLs ${hostRedirects ? "left to host redirects" : "now redirect"}`);
 }
 
