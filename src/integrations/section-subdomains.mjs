@@ -105,10 +105,18 @@ function buildSection(root, key, logger) {
   logger.info(`built ${origin} (${pages} pages)`);
 }
 
-function buildMain(root, logger) {
+function buildMain(root, logger, env = process.env) {
+  // With host 301 rules (Render only applies them where no file exists), drop the section
+  // pages; otherwise leave meta-refresh pages so old URLs still forward.
+  const hostRedirects = /^(1|true|yes)$/i.test(env.SECTION_HOST_REDIRECTS ?? "");
   let stubs = 0;
   for (const [key, { basePath }] of Object.entries(SECTIONS)) {
     const dir = join(root, basePath.slice(1));
+    if (hostRedirects) {
+      stubs += walk(dir, ".html").length;
+      rmSync(dir, { recursive: true, force: true });
+      continue;
+    }
     for (const file of walk(dir, ".html")) {
       const rel = relative(dir, dirname(file)).split(sep).filter(Boolean).join("/");
       const url = `${sectionOrigin(key)}/${rel ? `${rel}/` : ""}`;
@@ -124,7 +132,7 @@ function buildMain(root, logger) {
     pages += 1;
   }
   rewriteSitemap(root, (loc) => (sectionForPath(new URL(loc).pathname) ? undefined : loc));
-  logger.info(`linked ${pages} pages to section subdomains; ${stubs} section URLs now redirect`);
+  logger.info(`linked ${pages} pages to section subdomains; ${stubs} section URLs ${hostRedirects ? "left to host redirects" : "now redirect"}`);
 }
 
 export default function sectionSubdomains() {

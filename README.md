@@ -362,13 +362,14 @@ Three sections have their own subdomain. The single source of truth is `src/data
 
 ### How the build works
 
-`src/integrations/section-subdomains.mjs` runs last in the build and is controlled by two env vars:
+`src/integrations/section-subdomains.mjs` runs last in the build and is controlled by these env vars:
 
 | Env | Build output |
 |-----|--------------|
 | *(none)* | Single-host site; `/careers/`, `/blog/`… are normal pages. Used for local dev and previews. |
 | `SITE_SECTION=blog` (or `careers`, `inspirations`) | **Section site**: `dist/` holds only that section at the root (`/my-post/`), plus shared assets. Links to other sections and to the main site become absolute (`https://www.geekhoppers.com/about/`, `https://careers.geekhoppers.com/`). Canonical, Open Graph, breadcrumb JSON-LD, `sitemap-*.xml` and `robots.txt` all use the subdomain. |
 | `SECTION_SUBDOMAINS=true` | **Main www site** with subdomains on: every link, canonical and sitemap entry for a section points at its subdomain, section pages are left out of the www sitemap, and `/blog/...` etc. become redirect pages to the matching subdomain URL. |
+| `SECTION_HOST_REDIRECTS=true` | With `SECTION_SUBDOMAINS=true`: leave `/careers/`, `/blog/`, `/inspirations/` out of `dist/` entirely so the host's 301 rules handle them (Render only applies rules where no file exists). |
 
 Cookie consent is stored in a `.geekhoppers.com` cookie, so a choice on one host applies to all of them.
 
@@ -390,12 +391,12 @@ The www site stays on Render. Render's free plan allows only two custom domains 
    | `geekhoppers-inspirations` | `SITE_SECTION=inspirations` | `inspirations.geekhoppers.com`; `inspiration.geekhoppers.com` redirects (308) to it |
 
 3. **DNS at Hostinger** (hPanel → Domains → geekhoppers.com → DNS): `CNAME careers`, `blog`, `blogs`, `inspirations` and `inspiration` → `cname.vercel-dns.com`. Vercel then verifies each domain and issues HTTPS certificates.
-4. **Switch the www site over** once all subdomains load: on the "Geek Hoppers Website" static site, add env `SECTION_SUBDOMAINS=true` and these Redirect/Rewrite rules (Redirect, 301), then redeploy:
-   - `/careers/*` → `https://careers.geekhoppers.com/*`
-   - `/blog/*` → `https://blog.geekhoppers.com/*`
-   - `/inspirations/*` → `https://inspirations.geekhoppers.com/*`
+4. **Switch the www site over** once all subdomains load: on the "Geek Hoppers Website" static site, add env `SECTION_SUBDOMAINS=true` and `SECTION_HOST_REDIRECTS=true`, add these Redirect/Rewrite rules (Redirect, 301), then redeploy:
+   - `/careers/*` → `https://careers.geekhoppers.com/*` and `/careers` → `https://careers.geekhoppers.com/`
+   - `/blog/*` → `https://blog.geekhoppers.com/*` and `/blog` → `https://blog.geekhoppers.com/`
+   - `/inspirations/*` → `https://inspirations.geekhoppers.com/*` and `/inspirations` → `https://inspirations.geekhoppers.com/`
 
-   (The build also writes redirect pages at those paths, so old links keep working even without the rules.)
+   (Without `SECTION_HOST_REDIRECTS`, the build writes redirect pages at those paths instead, which work on any host but are not 301s.)
 5. **Admin publishing**: the Vercel section sites deploy automatically on every push to `main`, including the content commits the backend makes. The www site has auto-deploy off; the backend calls its deploy hook (`DEPLOY_HOOK_URL`, comma-separated list).
 
 `public/_redirects` holds the equivalent rules for Netlify/Cloudflare Pages; Render and Vercel ignore it.
