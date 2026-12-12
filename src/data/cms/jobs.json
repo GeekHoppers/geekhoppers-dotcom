@@ -1,0 +1,32 @@
+{
+  "jobs": [
+    {
+      "slug": "graduate-software-developer-java",
+      "title": "Graduate Software Developer - Java",
+      "department": "Engineering",
+      "location": "Noida, Uttar Pradesh, India",
+      "type": "Full-time",
+      "stipend": null,
+      "summary": "Start your software development career at Geek Hoppers! Join a 6–8 month training program in Java and Adobe Experience Manager (AEM), with exposure to AEM Sites, Assets and Forms, followed by an opportunity for Full-Time Employment based on performance.",
+      "description": "## About the Opportunity\n\nGeek Hoppers is looking for enthusiastic and passionate aspiring Software Developers with a strong foundation in Java programming and an eagerness to learn enterprise-level technologies.\n\nThis opportunity is designed for recent graduates who want to build a career in Java development and Adobe Experience Manager (AEM).\n\n### Training & Employment Structure\n\n- **Training Duration:** 6–8 Months.\n- **Training Focus:** Core Java, Advanced Java, OOPs, SQL, Web Technologies and Adobe Experience Manager.\n- **Technology Exposure:** AEM Sites, AEM Assets, AEM Forms and related Adobe Experience Cloud technologies.\n- **Employment Opportunity:** Transition to a Full-Time Employee (FTE) role upon successful completion of the training program and performance evaluation.\n\n### Key Responsibilities\n\n- Develop and maintain applications using Java and related technologies.\n- Learn and work with Adobe Experience Manager (AEM).\n- Contribute to AEM Sites development, including components, templates and content management.\n- Work on Digital Asset Management (DAM) using AEM Assets.\n- Gain exposure to AEM Forms and enterprise digital experience solutions.\n- Develop and integrate REST APIs and backend services.\n- Work with databases, debugging tools and version control systems.\n- Collaborate with senior developers and team members on real-world projects.\n- Follow coding standards, software development practices and Agile methodologies.\n\n### What We Offer\n\n- Structured technical training and mentorship.\n- Hands-on exposure to enterprise-level projects.\n- Opportunity to work with Java and Adobe Experience Manager.\n- Professional development and career growth opportunities.\n- Potential Full-Time Employment after successful completion of training.",
+      "requirements": "B.Tech / B.E. / BCA / MCA or equivalent degree in Computer Science, IT or a related discipline.   \n2026 graduates or candidates graduating in subsequent years.   \nStrong understanding of Core Java and Object-Oriented Programming (OOPs).   \nKnowledge of Data Structures and Algorithms fundamentals.   \nBasic understanding of SQL and relational databases.   \nFamiliarity with HTML, CSS and JavaScript.   \nGood problem-solving and analytical skills.   \nStrong willingness to learn new technologies.   \nGood communication and collaboration skills.   \nAbility to work from the Noida office.",
+      "niceToHave": "Basic knowledge of Advanced Java.   \nFamiliarity with Spring Boot or Hibernate.   \nUnderstanding of REST APIs and web services.   \nExposure to Git and GitHub.   \nBasic knowledge of CMS platforms.   \nAwareness of Adobe Experience Manager (AEM).   \nPersonal projects, internships or relevant technical certifications.",
+      "sortOrder": 0,
+      "updatedAt": "2026-12-12T17:25:48.822Z"
+    },
+    {
+      "slug": "software-developer-intern",
+      "title": "Software Developer Intern",
+      "department": null,
+      "location": "Noida — on-site only",
+      "type": "Internship",
+      "stipend": null,
+      "summary": null,
+      "description": "Geek Hoppers is looking for a Software Developer Intern to join our engineering team in Noida. You'll work directly with senior engineers across real client projects — web applications, AI-driven workflows, and enterprise Adobe Experience Manager (AEM) builds — getting hands-on experience with production code from day one instead of toy assignments. This is a good fit if you have strong fundamentals, are comfortable being challenged, and want to grow fast in a small, senior-led team.",
+      "requirements": "- Solid understanding of core Java and object-oriented programming\n- Familiarity with data structures and algorithms\n- Basic exposure to Spring Boot or willingness to learn it quickly\n- Comfortable in a fast-paced, small-team environment\n- Currently pursuing or recently completed a degree in Computer Science / IT or a related field",
+      "niceToHave": "- Exposure to AEM, Python, or LLM/AI tooling\n- Personal projects or a GitHub profile showing real code\n- Prior internship experience",
+      "sortOrder": 0,
+      "updatedAt": "2026-12-12T17:20:36.070Z"
+    }
+  ]
+}
