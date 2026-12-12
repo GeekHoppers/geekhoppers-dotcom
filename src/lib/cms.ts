@@ -19,8 +19,9 @@ export type CmsJob = {
   stipend: string | null;
   summary: string | null;
   description: string;
-  requirements: string[];
-  niceToHave: string[];
+  /** Markdown (rich text). Older snapshots held string[]; renderMarkdown accepts both. */
+  requirements: string | string[];
+  niceToHave: string | string[];
   sortOrder: number;
   updatedAt: string;
 };
